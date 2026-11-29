@@ -1,7 +1,11 @@
 package io.github.goldengoose.lwjgl3;
 
+import com.badlogic.gdx.Graphics;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3WindowAdapter;
+import org.lwjgl.glfw.GLFW;
 import io.github.goldengoose.Cog;
 
 /** Launches the desktop (LWJGL3) application. */
@@ -28,7 +32,27 @@ public class Lwjgl3Launcher {
         //// useful for testing performance, but can also be very stressful to some hardware.
         //// You may also need to configure GPU drivers to fully disable Vsync; this can cause screen tearing.
 
-        configuration.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
+        // fullscreen completley messes up macs so just use a big window on mac instead
+        // starts maximised, and if u resize it it stays the same shape as ur monitor
+        // (maximised is a tiny bit shorter cos of the menu bar/dock but thats fine)
+        // windows + linux still get proper fullscreen
+        if (System.getProperty("os.name", "").toLowerCase().contains("mac")) {
+            Graphics.DisplayMode display = Lwjgl3ApplicationConfiguration.getDisplayMode();
+            int width = Math.round(display.width * 0.85f);
+            int height = Math.round(display.height * 0.85f);
+            configuration.setWindowedMode(width, height);
+            configuration.setResizable(true);
+            configuration.setMaximized(true);
+            configuration.setWindowListener(new Lwjgl3WindowAdapter() {
+                @Override
+                public void created(Lwjgl3Window window) {
+                    // libgdx doesnt have a setting for this so have to call glfw
+                    GLFW.glfwSetWindowAspectRatio(window.getWindowHandle(), display.width, display.height);
+                }
+            });
+        } else {
+            configuration.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
+        }
         //// You can change these files; they are in lwjgl3/src/main/resources/ .
         //// They can also be loaded from the root of assets/ .
         configuration.setWindowIcon("icon128.png", "icon64.png", "icon48.png", "icon32.png", "icon24.png", "icon16.png");
