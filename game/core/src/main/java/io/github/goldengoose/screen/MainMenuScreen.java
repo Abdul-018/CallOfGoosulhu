@@ -2,6 +2,7 @@ package io.github.goldengoose.screen;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -22,6 +23,9 @@ import io.github.goldengoose.assets.CogFonts;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import static io.github.goldengoose.assets.Assets.TUT_BUTTON;
+import static io.github.goldengoose.assets.Assets.DIFF_BUTTON;
+
+import io.github.goldengoose.ui.DifficultyMenu;
 import io.github.goldengoose.ui.TutMenu;
 import com.badlogic.gdx.graphics.g2d.Batch;
 
@@ -44,8 +48,11 @@ public class MainMenuScreen implements Screen {
     private BitmapFont menuFont;
     private TutMenu tutMenu;
     private Actor tutorialActor;
+    private Actor difficultyActor;
     private Table mainTable;
     private ImageButton tutButton;
+    private ImageButton diffButton;
+    private DifficultyMenu difficultyMenu;
 
     public MainMenuScreen(final Cog game) {
         this.game = game;
@@ -74,17 +81,34 @@ public class MainMenuScreen implements Screen {
         TextButton quitButton = new TextButton("QUIT", UiStyles.button(menuFont));
         Texture tutTexture = new Texture(Gdx.files.internal(TUT_BUTTON));
         tutTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        Texture diffTexture = new Texture(Gdx.files.internal(DIFF_BUTTON));
+        tutTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+
 
         tutButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(tutTexture)));
+        diffButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(diffTexture)));
 
         Texture emptyTomeTexture = new Texture(Gdx.files.internal(Assets.SPELL_TOME_EMPTY));
         tutMenu = new TutMenu(emptyTomeTexture);
+        difficultyMenu = new DifficultyMenu(emptyTomeTexture);
 
         tutorialActor = new Actor() {
             @Override
             public void draw(Batch batch, float parentAlpha) {
                 if (tutMenu.isOpen()) {
                     tutMenu.draw((SpriteBatch) batch, stage.getViewport());
+                }
+            }
+        };
+        difficultyActor = new Actor() {
+            @Override
+            public void draw(Batch batch, float parentAlpha) {
+                if (difficultyMenu.isOpen()) {
+                    if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
+                        difficultyMenu.cycleDifficulty();
+                    }
+                    difficultyMenu.draw((SpriteBatch) batch, stage.getViewport());
+
                 }
             }
         };
@@ -113,6 +137,13 @@ public class MainMenuScreen implements Screen {
                 tutorialControls.setVisible(true);
             }
         });
+        diffButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                difficultyMenu.setOpen(true);
+            }
+        });
+
 
         playButton.addListener(new ChangeListener() {
             @Override
@@ -145,9 +176,15 @@ public class MainMenuScreen implements Screen {
 
         tutButton.setSize(80, 80);
         tutButton.setPosition(20, 20);
+
+        diffButton.setSize(80, 80);
+        diffButton.setPosition(690, 20); // May need to change
+
         stage.addActor(tutButton);
+        stage.addActor(diffButton);
 
         stage.addActor(tutorialActor);
+        stage.addActor(difficultyActor);
         stage.addActor(tutorialControls);
     }
 

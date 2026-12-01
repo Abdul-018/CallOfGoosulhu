@@ -38,6 +38,8 @@ public class Assets {
     public static final String VIGNETTE_1 = "ui/vignette_1.png";
     public static final String VIGNETTE_2 = "ui/vignette_2.png";
     public static final String TITLE_SCREEN = "ui/title_screen.png";
+    public static final String DIFFICULTY_MENU = "ui/difficulty_menu.png";
+    public static final String DIFF_BUTTON = "difficulty-button.png";
 
 
     //---------------------------------------------------------------------------------//
