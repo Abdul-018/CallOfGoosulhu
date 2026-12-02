@@ -24,6 +24,8 @@ public class PatienceSystem {
 
         for (Goose goose : geese) {
             if (goose.isTrapped()) continue;
+            // if theres a wall in the way it shouldnt be able to hurt u, took me way too long to work out this was the bug
+            if (!goose.hasLineOfSight()) continue;
             if (goose.isSwarming()) {
                 pressure += 1f;
             } else if (goose.isChasing()){
