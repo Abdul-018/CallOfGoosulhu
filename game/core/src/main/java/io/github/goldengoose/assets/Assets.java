@@ -150,6 +150,8 @@ public class Assets {
         manager.load(BUBBLE_WHAT, Texture.class);
         manager.load(BUBBLE_COFFEE, Texture.class);
         manager.load(TITLE_SCREEN, Texture.class);
+        manager.load(DIFF_BUTTON, Texture.class);
+        manager.load(DIFFICULTY_MENU, Texture.class);
         loadAudio();
         manager.finishLoading();
     }
