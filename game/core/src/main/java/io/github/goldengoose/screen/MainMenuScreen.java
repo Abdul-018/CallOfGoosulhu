@@ -89,8 +89,10 @@ public class MainMenuScreen implements Screen {
         diffButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(diffTexture)));
 
         Texture emptyTomeTexture = new Texture(Gdx.files.internal(Assets.SPELL_TOME_EMPTY));
+        Texture difficultyTexture= new Texture(Gdx.files.internal(Assets.DIFFICULTY_MENU));
+
         tutMenu = new TutMenu(emptyTomeTexture);
-        difficultyMenu = new DifficultyMenu(emptyTomeTexture);
+        difficultyMenu = new DifficultyMenu(difficultyTexture);
 
         tutorialActor = new Actor() {
             @Override
