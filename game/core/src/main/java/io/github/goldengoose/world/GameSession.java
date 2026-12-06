@@ -166,6 +166,22 @@ public class GameSession implements Disposable {
     public Animation<TextureRegion> getPrompt() { return prompt; }
     public void setDebug(boolean debug) { this.debug = debug; }
 
+    public static Difficulty difficulty = Difficulty.EASY;
+
+
+    public enum Difficulty{
+        EASY,
+        MEDIUM,
+        HARD
+    }
+
+    public static void cycleDifficulty(){
+        difficulty = Difficulty.values()[
+            (difficulty.ordinal()+1) % Difficulty.values().length
+        ];
+    }
+
+
     @Override
     public void dispose() {
         for (Area area : areas.values()) {

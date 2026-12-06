@@ -24,6 +24,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import static io.github.goldengoose.assets.Assets.TUT_BUTTON;
 import static io.github.goldengoose.assets.Assets.DIFF_BUTTON;
+import io.github.goldengoose.world.GameSession;
 
 import io.github.goldengoose.ui.DifficultyMenu;
 import io.github.goldengoose.ui.TutMenu;
@@ -107,7 +108,7 @@ public class MainMenuScreen implements Screen {
             public void draw(Batch batch, float parentAlpha) {
                 if (difficultyMenu.isOpen()) {
                     if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
-                        difficultyMenu.cycleDifficulty();
+                        GameSession.cycleDifficulty();
                     }
                     difficultyMenu.draw((SpriteBatch) batch, stage.getViewport());
 

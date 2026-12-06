@@ -19,7 +19,7 @@ import io.github.goldengoose.ui.Hud;
 import io.github.goldengoose.ui.PauseMenu;
 import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.ui.TomeMenu;
-import io.github.goldengoose.ui.DifficultyMenu;
+//import io.github.goldengoose.ui.DifficultyMenu;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.*;
@@ -59,7 +59,7 @@ public class GameScreen implements Screen {
     private final Rectangle viewRect = new Rectangle();
     private final GameSession session;
     private final TentacleFade tentacleFade;
-    private final DifficultyMenu difficultyMenu;
+    //private final DifficultyMenu difficultyMenu;
 
     private boolean paused = true;
     private boolean tomeOpen = false;
@@ -78,7 +78,7 @@ public class GameScreen implements Screen {
         hud = new Hud(game.assets, 5 * 60);
         tentacleFade = new TentacleFade(game.assets);
 
-        difficultyMenu = new DifficultyMenu(game.assets.getTexture(Assets.DIFFICULTY_MENU));
+        //difficultyMenu = new DifficultyMenu(game.assets.getTexture(Assets.DIFFICULTY_MENU));
 
         multiplexer.addProcessor(pauseMenu.getStage());
         multiplexer.addProcessor(session.getSpellTome().getInputProcessor());
