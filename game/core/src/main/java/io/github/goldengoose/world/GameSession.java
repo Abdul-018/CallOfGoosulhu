@@ -63,6 +63,9 @@ public class GameSession implements Disposable {
         spellTome = new SpellTome(assets.getTexture(Assets.SPELL_TOME));
         spellTome.addSpell(new PentagramTrapSpell(this, assets));
         spellTome.addSpell(new ElderSignSpell(this, assets));
+        spellTome.addSpell(new PentagramTrapSpell(this, assets));
+        spellTome.addSpell(new ElderSignSpell(this, assets));
+
 
         TextureRegion[] keyFrames = TextureRegion.split(assets.getTexture(Assets.INTERACT_KEY), 16, 16)[0];
         prompt = new Animation<>(0.5f, keyFrames);
