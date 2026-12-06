@@ -189,13 +189,13 @@ public class MainMenuScreen implements Screen {
         tutButton.setPosition(20, 20);
 
         diffButton.setSize(80, 80);
-        diffButton.setPosition(690, 20); // May need to change
+        diffButton.setPosition(496, 20); // May need to change
 
         playButton.setSize(80, 80);
-        playButton.setPosition(200, 20);
+        playButton.setPosition(208, 20);
         
         quitButton.setSize(80, 80);
-        quitButton.setPosition(400, 20);
+        quitButton.setPosition(352, 20);
 
 
 
