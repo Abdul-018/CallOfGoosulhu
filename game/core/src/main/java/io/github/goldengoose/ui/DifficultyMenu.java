@@ -35,7 +35,7 @@ public class DifficultyMenu{
 
     private final Texture texture;
     private boolean open = false;
-    private Difficulty difficulty = Difficulty.EASY;
+    public static Difficulty difficulty = Difficulty.EASY;
 
     private Color easyColor;
     private Color mediumColor;

@@ -25,6 +25,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
+import io.github.goldengoose.ui.DifficultyMenu;
 import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.DepthRenderer;
@@ -89,6 +90,7 @@ public class StartCutsceneScreen implements Screen {
     private final Vector2 goosePos = new Vector2();
     private float time = 0f;
     private boolean finished = false;
+
 
     public StartCutsceneScreen(final Cog game) {
         this.game = game;

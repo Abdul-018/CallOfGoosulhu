@@ -166,6 +166,7 @@ public class GameSession implements Disposable {
     public Animation<TextureRegion> getPrompt() { return prompt; }
     public void setDebug(boolean debug) { this.debug = debug; }
 
+
     @Override
     public void dispose() {
         for (Area area : areas.values()) {
