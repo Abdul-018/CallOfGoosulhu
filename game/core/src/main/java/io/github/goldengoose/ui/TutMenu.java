@@ -85,16 +85,18 @@ public class TutMenu {
             layout.setText(titleFont, "Controls", INK, pageWidth, Align.center, true);
             titleFont.draw(batch, layout, leftPageX, pageTop);
             float leftBodyTop = pageTop - layout.height - 6f;
-
-            String controls = "WASD - Movement\n\nT - Open Tome\n\nArrows - Turn pages";            layout.setText(bodyFont, controls, INK, pageWidth, Align.left, true);
+        
+            bodyFont.getData().setLineHeight(40);
+            String controls = "\nMove Up . . . . . . . . . . .W\nMove Left . . . . . . . . . .A\nMove Down . . . . . . . . S\nMove Right . . . . . . . . .D\nOpen Spell Tome . . . .T\nPage Forward . . . . .->\nPage Back . . . . . . . . . <-\nUse Spell . . Left Click"; layout.setText(bodyFont, controls, INK, pageWidth, Align.left, true);
             bodyFont.draw(batch, layout, leftPageX, (leftBodyTop + pageBottom + layout.height) / 2f);
 
             layout.setText(titleFont, "Goal", INK, pageWidth, Align.center, true);
             titleFont.draw(batch, layout, rightPageX, pageTop);
             float rightBodyTop = pageTop - layout.height - 6f;
 
-            String goal = "Find a way out, dispersing geese on your way.";
-            layout.setText(bodyFont, goal, INK, pageWidth, Align.left, true);
+            bodyFont.getData().setLineHeight(25);
+            String goal = "\nExplore the campus\n---\nDisperse geese using spells\n---\nStay away from geese to avoid losing patience\n---\nFind an escape portal before the timer runs out";
+            layout.setText(bodyFont, goal, INK, pageWidth, Align.center, true);
             bodyFont.draw(batch, layout, rightPageX, (rightBodyTop + pageBottom + layout.height) / 2f);
 
             arrowFont.setColor(INK);
@@ -105,17 +107,18 @@ public class TutMenu {
             titleFont.draw(batch, layout, leftPageX, pageTop);
             float leftBodyTop = pageTop - layout.height - 6f;
 
-            String mechanics = "Tall Grass:\nHides you from geese\n\nMud Puddles:\nSlow you down";
+            String mechanics = "Tall Grass:\n\nPrevents you from being spotted by geese\n\n\nMud Puddles:\n\nSlows player movement speed";
             layout.setText(bodyFont, mechanics, INK, pageWidth, Align.left, true);
             bodyFont.draw(batch, layout, leftPageX, (leftBodyTop + pageBottom + layout.height) / 2f);
 
-            layout.setText(titleFont, "Watch Out!", INK, pageWidth, Align.center, true);
-            titleFont.draw(batch, layout, rightPageX, pageTop);
-            float rightBodyTop = pageTop - layout.height - 6f;
+            //layout.setText(titleFont, "Watch Out!", INK, pageWidth, Align.center, true);
+            //titleFont.draw(batch, layout, rightPageX, pageTop);
+            //float rightBodyTop = pageTop - layout.height - 6f;
 
-            String warnings = "Patience:\nDrops near geese.\nIf it runs out you become a goose!\n\nTimer:\nYou have 5 minutes to escape!";
-            layout.setText(bodyFont, warnings, INK, pageWidth, Align.left, true);
-            bodyFont.draw(batch, layout, rightPageX, (rightBodyTop + pageBottom + layout.height) / 2f);
+            //String warnings = "Patience:\nDepletes when geese are nearby\nIf it runs out you turn into a goose!\n\nTimer:\nYou have 5 minutes to find the escape portal!";
+            //layout.setText(bodyFont, warnings, INK, pageWidth, Align.left, true);
+            //float warning_text_y =  ((rightBodyTop + pageBottom + layout.height) / 2f)+65;
+            //bodyFont.draw(batch, layout, rightPageX, warning_text_y);
 
             arrowFont.setColor(INK);
             arrowFont.draw(batch, "<<<", x + 5f * SCALE_X, y + 10f * SCALE_Y, pageWidth, Align.left, false);
