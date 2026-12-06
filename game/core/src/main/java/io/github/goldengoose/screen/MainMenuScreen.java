@@ -24,6 +24,8 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import static io.github.goldengoose.assets.Assets.TUT_BUTTON;
 import static io.github.goldengoose.assets.Assets.DIFF_BUTTON;
+import static io.github.goldengoose.assets.Assets.PLAY_BUTTON;
+import static io.github.goldengoose.assets.Assets.QUIT_BUTTON;
 import io.github.goldengoose.world.GameSession;
 
 import io.github.goldengoose.ui.DifficultyMenu;
@@ -36,6 +38,9 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 public class MainMenuScreen implements Screen {
     private static final float MENU_HEIGHT = 480f;
     private static final float MENU_WIDTH = 640f;
+    private static final float MENU_MID = MENU_WIDTH /2;
+    private final int BUTTON_WIDTH = 100;
+    private final int BUTTON_HEIGHT = 100;
 
     private static final Color TEXT_COLOR = Color.valueOf("b5212d");
     private static final Color OUTLINE_COLOR = Color.valueOf("d6b2b5");
@@ -54,6 +59,8 @@ public class MainMenuScreen implements Screen {
     private ImageButton tutButton;
     private ImageButton diffButton;
     private DifficultyMenu difficultyMenu;
+    private ImageButton playButton;
+    private ImageButton quitButton;
 
     public MainMenuScreen(final Cog game) {
         this.game = game;
@@ -78,16 +85,21 @@ public class MainMenuScreen implements Screen {
         }
 
         Label title = new Label("Call of Goosulhu", UiStyles.label(menuFont));
-        TextButton playButton = new TextButton("PLAY", UiStyles.button(menuFont));
-        TextButton quitButton = new TextButton("QUIT", UiStyles.button(menuFont));
+        //TextButton playButton = new TextButton("PLAY", UiStyles.button(menuFont));
+        //TextButton quitButton = new TextButton("QUIT", UiStyles.button(menuFont));
         Texture tutTexture = new Texture(Gdx.files.internal(TUT_BUTTON));
         tutTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         Texture diffTexture = new Texture(Gdx.files.internal(DIFF_BUTTON));
-        tutTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
-
+        diffTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        Texture playTexture = new Texture(Gdx.files.internal(PLAY_BUTTON));
+        playTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        Texture quitTexture = new Texture(Gdx.files.internal(QUIT_BUTTON));
+        quitTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 
         tutButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(tutTexture)));
         diffButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(diffTexture)));
+        playButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(playTexture)));
+        quitButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(quitTexture)));
 
         Texture emptyTomeTexture = new Texture(Gdx.files.internal(Assets.SPELL_TOME_EMPTY));
         Texture difficultyTexture= new Texture(Gdx.files.internal(Assets.DIFFICULTY_MENU));
@@ -146,8 +158,7 @@ public class MainMenuScreen implements Screen {
                 difficultyMenu.setOpen(true);
             }
         });
-
-
+        
         playButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -166,8 +177,8 @@ public class MainMenuScreen implements Screen {
         mainTable.setFillParent(true);
         mainTable.add(title).colspan(2).expandY().top().padTop(6);
         mainTable.row();
-        mainTable.add(playButton).padBottom(10);
-        mainTable.add(quitButton).padBottom(10);
+        //mainTable.add(playButton).padBottom(10);
+        //mainTable.add(quitButton).padBottom(10);
 
         Texture bgTexture = new Texture(Gdx.files.internal(Assets.TITLE_SCREEN));
         bgTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
@@ -177,14 +188,26 @@ public class MainMenuScreen implements Screen {
 
         stage.addActor(mainTable);
 
-        tutButton.setSize(80, 80);
+        
+
+        tutButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         tutButton.setPosition(20, 20);
 
-        diffButton.setSize(80, 80);
-        diffButton.setPosition(690, 20); // May need to change
+        diffButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
+        diffButton.setPosition(MENU_WIDTH+30, 20); // May need to change
+
+        playButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
+        playButton.setPosition(MENU_MID-80, 20);
+        
+        quitButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
+        quitButton.setPosition(MENU_MID+120, 17);
+
+
 
         stage.addActor(tutButton);
         stage.addActor(diffButton);
+        stage.addActor(playButton);
+        stage.addActor(quitButton);
 
         stage.addActor(tutorialActor);
         stage.addActor(difficultyActor);

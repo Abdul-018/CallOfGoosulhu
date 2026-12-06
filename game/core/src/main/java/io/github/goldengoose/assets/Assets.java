@@ -40,7 +40,8 @@ public class Assets {
     public static final String TITLE_SCREEN = "ui/title_screen.png";
     public static final String DIFF_BUTTON = "difficulty-button.png";
     public static final String DIFFICULTY_MENU = "difficulty-menu.png";
-
+    public static final String PLAY_BUTTON = "play-button.png";
+    public static final String QUIT_BUTTON = "quit-button.png";
 
     //---------------------------------------------------------------------------------//
     // ANIMATION
@@ -152,6 +153,8 @@ public class Assets {
         manager.load(TITLE_SCREEN, Texture.class);
         manager.load(DIFF_BUTTON, Texture.class);
         manager.load(DIFFICULTY_MENU, Texture.class);
+        manager.load(PLAY_BUTTON, Texture.class);
+        manager.load(QUIT_BUTTON, Texture.class);
         loadAudio();
         manager.finishLoading();
     }
