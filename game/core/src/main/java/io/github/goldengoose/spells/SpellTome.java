@@ -34,10 +34,15 @@ public class SpellTome {
     private static final float BAR_OFFSET_Y = 57f;
     private static final float BAR_SIZE = 60f;
 
-    private static final float WHEEL_INNER_RADIUS = 45f;
-    private static final float WHEEL_OUTER_RADIUS = 135f;
-    private static final float WHEEL_ICON_RADIUS = 90f;
+    // Radial wheel layout dimensions (scaled relative to REFERENCE_WIDTH)
+    private static final float WHEEL_INNER_RADIUS = 52f;
+    private static final float WHEEL_OUTER_RADIUS = 142f;
+    private static final float WHEEL_ICON_RADIUS = 97f;
     private static final float WHEEL_ICON_SIZE = 36f;
+    // Angular gap in degrees between adjacent spell slices
+    private static final float WHEEL_SLICE_GAP = 6.5f;
+    // Thickness of the golden-bronze trim and cyan hover selection border
+    private static final float WHEEL_BORDER_THICKNESS = 2.5f;
 
     private final Texture texture;
     private final List<Spell> spells = new ArrayList<>();
@@ -58,21 +63,30 @@ public class SpellTome {
 
     public void setVisible(boolean visible) {
         this.visible = visible;
+        // Making sure that the radial wheel closes if the tome HUD is hidden
         if (!visible) {
             wheelOpen = false;
         }
     }
 
+    /**
+     * @return true if the radial spell selection wheel is currently open
+     */
     public boolean isWheelOpen() {
         return wheelOpen;
     }
 
+    /**
+     * Calculates which slice of the wheel the mouse cursor is hovering over.
+     * @param hud the HUD viewport used to unproject screen coordinates
+     */
     private void updateWheelHover(Viewport hud) {
         if (!wheelOpen || spells.isEmpty()) {
             hoveredWheelIndex = -1;
             return;
         }
 
+        // Convert screen space mouse coordinates to HUD world coordinates
         touchPos.set(Gdx.input.getX(), Gdx.input.getY());
         hud.unproject(touchPos);
 
@@ -82,6 +96,7 @@ public class SpellTome {
         float dy = touchPos.y - centerY;
         float dist = (float) Math.hypot(dx, dy);
 
+        // Ignore selection if the cursor is inside the central dead zone
         float scale = hud.getWorldWidth() / REFERENCE_WIDTH;
         if (dist < WHEEL_INNER_RADIUS * scale * 0.6f) {
             hoveredWheelIndex = -1;
@@ -119,13 +134,22 @@ public class SpellTome {
             shapes.rect(barX, barY, barSize, barSize * cooldownPercent);
         }
 
+        // Update cursor hover state and render the radial wheel slices when open
         if (wheelOpen && !spells.isEmpty()) {
             updateWheelHover(hud);
             drawWheelShapes(shapes, hud, scale);
         }
     }
 
+    /**
+     * Draws the spell wheel with spaced wedges and a bronze trim,
+     * a bright cyan border on the hovered slice and a shrinking translucent grey cooldown overlay.
+     * @param shapes active filled ShapeRenderer
+     * @param hud HUD viewport
+     * @param scale responsive UI scale factor
+     */
     private void drawWheelShapes(ShapeRenderer shapes, Viewport hud, float scale) {
+        // Enable alpha blending for translucent wheel slices
         Gdx.gl.glEnable(GL20.GL_BLEND);
         Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 
@@ -133,34 +157,64 @@ public class SpellTome {
         float centerY = hud.getWorldHeight() / 2f;
         float outerR = WHEEL_OUTER_RADIUS * scale;
         float innerR = WHEEL_INNER_RADIUS * scale;
+        float border = WHEEL_BORDER_THICKNESS * scale;
 
         int count = spells.size();
         float sliceAngle = 360f / count;
+        float gap = (count > 1) ? Math.min(WHEEL_SLICE_GAP, sliceAngle * 0.25f) : 0f;
+
+        // Draw outer backing ring with thin gold border
+        shapes.setColor(0.55f, 0.48f, 0.34f, 0.45f);
+        shapes.circle(centerX, centerY, outerR + border * 1.4f, 48);
+        shapes.setColor(0.06f, 0.06f, 0.07f, 0.65f);
+        shapes.circle(centerX, centerY, outerR + border * 0.6f, 48);
 
         for (int i = 0; i < count; i++) {
             float centerAngle = 90f - i * sliceAngle;
-            float startAngle = centerAngle - sliceAngle / 2f;
-            float sweep = Math.max(1f, sliceAngle - 2.5f);
-
-            if (i == hoveredWheelIndex) {
-                shapes.setColor(0.85f, 0.65f, 0.15f, 0.85f);
-            } else if (i == selectedSpell) {
-                shapes.setColor(0.25f, 0.35f, 0.55f, 0.80f);
-            } else {
-                shapes.setColor(0.10f, 0.10f, 0.14f, 0.75f);
-            }
-
-            shapes.arc(centerX, centerY, outerR, startAngle + 1.25f, sweep, 24);
-
+            float startAngle = centerAngle - sliceAngle / 2f + gap / 2f;
+            float sweep = Math.max(1f, sliceAngle - gap);
             float cd = spells.get(i).getCooldownPercent();
+
+            // Draw slice border
+            if (i == hoveredWheelIndex) {
+                shapes.setColor(0.55f, 0.92f, 0.98f, 0.95f);
+            } else if (i == selectedSpell) {
+                shapes.setColor(0.72f, 0.62f, 0.40f, 0.75f);
+            } else {
+                shapes.setColor(0.45f, 0.40f, 0.30f, 0.55f);
+            }
+            shapes.arc(centerX, centerY, outerR, startAngle, sweep, 28);
+
+            // dark interior wedge inset to leave a clean border outline
+            float insetAngleDeg = (border / outerR) * MathUtils.radiansToDegrees;
+            float innerSweep = Math.max(1f, sweep - insetAngleDeg * 2f);
+            float innerStart = startAngle + insetAngleDeg;
+            float innerOuterR = outerR - border;
+
+            if (i == hoveredWheelIndex && cd <= 0f) {
+                shapes.setColor(0.14f, 0.17f, 0.19f, 0.90f);
+            } else {
+                shapes.setColor(0.09f, 0.09f, 0.10f, 0.88f);
+            }
+            shapes.arc(centerX, centerY, innerOuterR, innerStart, innerSweep, 28);
+
+            // Draw a translucent grey overlay that decreases in diameter as cooldown finishes
             if (cd > 0f) {
-                shapes.setColor(0.85f, 0.15f, 0.15f, 0.55f);
-                shapes.arc(centerX, centerY, outerR * cd, startAngle + 1.25f, sweep, 24);
+                float cdRadius = innerR + (innerOuterR - innerR) * cd;
+                shapes.setColor(0.32f, 0.32f, 0.35f, 0.45f);
+                shapes.arc(centerX, centerY, cdRadius, innerStart, innerSweep, 28);
             }
         }
 
-        shapes.setColor(0.08f, 0.08f, 0.10f, 0.92f);
-        shapes.circle(centerX, centerY, innerR, 32);
+        // Draw the central hub with a double ring
+        shapes.setColor(0.55f, 0.48f, 0.34f, 0.65f);
+        shapes.circle(centerX, centerY, innerR, 40);
+        shapes.setColor(0.07f, 0.07f, 0.08f, 0.95f);
+        shapes.circle(centerX, centerY, innerR - border * 0.8f, 40);
+        shapes.setColor(0.45f, 0.40f, 0.30f, 0.45f);
+        shapes.circle(centerX, centerY, innerR - border * 2.2f, 40);
+        shapes.setColor(0.07f, 0.07f, 0.08f, 0.95f);
+        shapes.circle(centerX, centerY, innerR - border * 2.8f, 40);
     }
 
     public void drawSprites(SpriteBatch batch, Viewport hud) {
@@ -188,11 +242,18 @@ public class SpellTome {
             );
         }
 
+        // Draw spell icons around the wheel when open
         if (wheelOpen && !spells.isEmpty()) {
             drawWheelSprites(batch, hud, scale);
         }
     }
 
+    /**
+     * Draws each unlocked spells icon positioned at the center of its wheel slice
+     * @param batch active SpriteBatch
+     * @param hud HUD viewport
+     * @param scale responsive UI scale factor
+     */
     private void drawWheelSprites(SpriteBatch batch, Viewport hud, float scale) {
         float centerX = hud.getWorldWidth() / 2f;
         float centerY = hud.getWorldHeight() / 2f;
@@ -208,20 +269,23 @@ public class SpellTome {
             float angleDeg = 90f - i * sliceAngle;
             float angleRad = angleDeg * MathUtils.degreesToRadians;
 
-            float boost = (i == hoveredWheelIndex) ? 1.2f : 1.0f;
+            // Slightly enlarge the icon currently hovered by the cursor
+            float boost = (i == hoveredWheelIndex) ? 1.15f : 1.0f;
             float size = WHEEL_ICON_SIZE * scale * boost;
 
             float iconX = centerX + MathUtils.cos(angleRad) * iconOrbit - size / 2f;
             float iconY = centerY + MathUtils.sin(angleRad) * iconOrbit - size / 2f;
 
+            // Dim the spell icon while on cooldown
             if (spell.getCooldownPercent() > 0f) {
-                batch.setColor(0.5f, 0.5f, 0.5f, 0.85f);
+                batch.setColor(0.55f, 0.55f, 0.55f, 0.85f);
             } else {
                 batch.setColor(Color.WHITE);
             }
 
             batch.draw(icon, iconX, iconY, size, size);
         }
+        // Reset batch tint so subsequent UI sprites render normally
         batch.setColor(Color.WHITE);
     }
 
@@ -231,6 +295,7 @@ public class SpellTome {
      * @return true if spell activated
      */
     public boolean activateSelectedSpell(Vector2 worldPos) {
+        // Prevent casting spells into the world while selecting from the radial wheel
         if (wheelOpen) return false;
 
         Spell spell = getSelectedSpell();
@@ -260,8 +325,8 @@ public class SpellTome {
 
     /**
      * Changes the currently selected spell
-     * @param i the "ID" of the spell to choose. ID is just the order
-     * @return true if spell change happened, false if there was no spell at that id;
+     * @param i the ID of the spell to choose i.e. the order
+     * @return true if spell change happened false if there was no spell at that id
      */
     public boolean selectSpell(int i) {
         if (spells.isEmpty()) return false;
@@ -303,14 +368,10 @@ public class SpellTome {
             public boolean keyDown(int keycode) {
                 if (!visible || spells.isEmpty()) return false;
 
+                // Open the wheel while tab is held down
                 if (keycode == Input.Keys.TAB) {
                     wheelOpen = true;
                     return true;
-                }
-
-                if (keycode >= Input.Keys.NUM_1 && keycode <= Input.Keys.NUM_9) {
-                    int index = keycode - Input.Keys.NUM_1;
-                    return selectSpell(index);
                 }
 
                 if (keycode == Input.Keys.RIGHT) {
@@ -328,6 +389,7 @@ public class SpellTome {
 
             @Override
             public boolean keyUp(int keycode) {
+                // Equip the hovered spell and close the wheel when tab is released
                 if (keycode == Input.Keys.TAB && wheelOpen) {
                     if (hoveredWheelIndex >= 0) {
                         selectSpell(hoveredWheelIndex);
@@ -342,11 +404,13 @@ public class SpellTome {
             public boolean touchDown(int screenX, int screenY, int pointer, int button) {
                 if (!visible || spells.isEmpty()) return false;
 
+                // Allow opening the wheel with the middle mouse button
                 if (button == Input.Buttons.MIDDLE) {
                     wheelOpen = true;
                     return true;
                 }
 
+                // Confirm selection and close the wheel on leftclick while open
                 if (wheelOpen && button == Input.Buttons.LEFT) {
                     if (hoveredWheelIndex >= 0) {
                         selectSpell(hoveredWheelIndex);
@@ -360,6 +424,7 @@ public class SpellTome {
 
             @Override
             public boolean touchUp(int screenX, int screenY, int pointer, int button) {
+                // Equip the hovered spell and close the wheel when middle mouse is released
                 if (button == Input.Buttons.MIDDLE && wheelOpen) {
                     if (hoveredWheelIndex >= 0) {
                         selectSpell(hoveredWheelIndex);
