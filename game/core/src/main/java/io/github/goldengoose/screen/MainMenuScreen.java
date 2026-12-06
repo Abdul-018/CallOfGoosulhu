@@ -38,6 +38,9 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 public class MainMenuScreen implements Screen {
     private static final float MENU_HEIGHT = 480f;
     private static final float MENU_WIDTH = 640f;
+    private static final float MENU_MID = MENU_WIDTH /2;
+    private final int BUTTON_WIDTH = 100;
+    private final int BUTTON_HEIGHT = 100;
 
     private static final Color TEXT_COLOR = Color.valueOf("b5212d");
     private static final Color OUTLINE_COLOR = Color.valueOf("d6b2b5");
@@ -185,17 +188,19 @@ public class MainMenuScreen implements Screen {
 
         stage.addActor(mainTable);
 
-        tutButton.setSize(80, 80);
+        
+
+        tutButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         tutButton.setPosition(20, 20);
 
-        diffButton.setSize(80, 80);
-        diffButton.setPosition(496, 20); // May need to change
+        diffButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
+        diffButton.setPosition(MENU_WIDTH+30, 20); // May need to change
 
-        playButton.setSize(80, 80);
-        playButton.setPosition(208, 20);
+        playButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
+        playButton.setPosition(MENU_MID-80, 20);
         
-        quitButton.setSize(80, 80);
-        quitButton.setPosition(352, 20);
+        quitButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
+        quitButton.setPosition(MENU_MID+120, 17);
 
 
 
