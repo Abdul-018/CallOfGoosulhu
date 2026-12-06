@@ -12,7 +12,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.assets.CogFonts;
-import io.github.goldengoose.ui.DifficultyMenu.Difficulty;
+import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.util.Utilities;
 
 
@@ -35,7 +35,6 @@ public class DifficultyMenu{
 
     private final Texture texture;
     private boolean open = false;
-    public static Difficulty difficulty = Difficulty.EASY;
 
     private Color easyColor;
     private Color mediumColor;
@@ -52,38 +51,6 @@ public class DifficultyMenu{
     public boolean isOpen() {
         return open; 
     }
-
-    public enum Difficulty{
-        EASY,
-        MEDIUM,
-        HARD
-    }
-
-    public void Difficulty(){
-        switch(difficulty){
-            case EASY:
-                //game.setDifficulty(easy);
-                break;
-            case MEDIUM:
-                //game.setDifficulty(medium);
-                break;
-            case HARD:
-                //game.setDifficulty(hard);
-                break;
-        }
-    }
-
-    public Difficulty getDifficulty() {
-        return difficulty;
-    }
-
-    public void cycleDifficulty(){
-        difficulty = Difficulty.values()[
-            (difficulty.ordinal()+1) % Difficulty.values().length
-        ];
-    }
-
-
 
     public void draw(SpriteBatch batch, Viewport hud) {
 
@@ -132,11 +99,11 @@ public class DifficultyMenu{
 
     public void update(){
 
-        if (difficulty == Difficulty.EASY){
+        if (GameSession.difficulty == GameSession.Difficulty.EASY){
             easyColor = SELECTED;
             mediumColor = INK;
             hardColor = INK;
-        }else if(difficulty == Difficulty.MEDIUM){
+        }else if(GameSession.difficulty == GameSession.Difficulty.MEDIUM){
             easyColor = INK;
             mediumColor = SELECTED;
             hardColor = INK;
@@ -145,16 +112,10 @@ public class DifficultyMenu{
             mediumColor = INK;
             hardColor = SELECTED;
         }
-
-
-
     }
-
-
 
     public void dispose() {
         titleFont.dispose();
     }
-
 
 }

@@ -29,6 +29,7 @@ import io.github.goldengoose.ui.DifficultyMenu;
 import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.DepthRenderer;
+import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.audio.AudioManager;
 import io.github.goldengoose.player.Player;
 
@@ -93,6 +94,7 @@ public class StartCutsceneScreen implements Screen {
 
 
     public StartCutsceneScreen(final Cog game) {
+        System.out.println("DIFFICULTY: "+GameSession.difficulty);
         this.game = game;
         this.audio = game.audio;
 
