@@ -47,6 +47,7 @@ public class Player extends Entity {
 
     public static final int[] STEP_FRAMES = {1, 4};
     private static final float PULL_SPIN = 720f;
+    public static final float TELEPORT_TIME = 0.35f;
     //------------
     // END CONSTANTS
     //------------
@@ -63,6 +64,7 @@ public class Player extends Entity {
     private boolean transformed = false;
     private boolean inMud = false;
     private float pulling = 0f;
+    private float teleportTimer = 0f;
 
     private CollisionMap collision;
     private AudioManager audio;
@@ -124,8 +126,12 @@ public class Player extends Entity {
 
     @Override
     public void update(float deltaTime) {
+        if (teleportTimer > 0f) teleportTimer = Math.max(0f, teleportTimer - deltaTime);
+
         float speed = inMud ? MUD_SPEED : SPEED;
-        velocity.set(InputManager.getHorizontal(), InputManager.getVertical()).nor();
+        // cant walk about while ur teleporting
+        if (isTeleporting()) velocity.setZero();
+        else velocity.set(InputManager.getHorizontal(), InputManager.getVertical()).nor();
         moveBy(velocity.x * speed * deltaTime, velocity.y * speed * deltaTime, collision);
 
         moving = !velocity.isZero();
@@ -193,6 +199,20 @@ public class Player extends Entity {
 
     public boolean isHidden() {
         return hidingCount > 0;
+    }
+
+    /** starts the teleport, ur invulnerable and cant move till the white flash fades */
+    public void beginTeleport() {
+        teleportTimer = TELEPORT_TIME;
+    }
+
+    public boolean isTeleporting() {
+        return teleportTimer > 0f;
+    }
+
+    /** 1 right when u teleport, down to 0 once its done, used for the white flash */
+    public float getTeleportProgress() {
+        return teleportTimer / TELEPORT_TIME;
     }
 
     @Override

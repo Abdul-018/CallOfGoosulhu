@@ -13,6 +13,7 @@ import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.spells.ElderSignSpell;
 import io.github.goldengoose.spells.PentagramTrapSpell;
+import io.github.goldengoose.spells.PortalSpell;
 import io.github.goldengoose.spells.SpellTome;
 import io.github.goldengoose.hidden_events.HiddenEventsHandler;
 import io.github.goldengoose.audio.AudioManager;
@@ -42,6 +43,7 @@ public class GameSession implements Disposable {
     private final PatienceSystem patienceSystem = new PatienceSystem();
     private final ObjectiveSystem objectiveSystem = new ObjectiveSystem();
     private final AudioManager audio;
+    private final PortalManager portals;
     private KeyState keyState = KeyState.NONE;
 
     private final Map<String, Area> areas = new HashMap<>();
@@ -66,6 +68,8 @@ public class GameSession implements Disposable {
         spellTome.addSpell(new PentagramTrapSpell(this, assets));
         spellTome.addSpell(new ElderSignSpell(this, assets));
 
+        spellTome.addSpell(new PortalSpell(this, assets));
+        portals = new PortalManager(this, assets);
 
         TextureRegion[] keyFrames = TextureRegion.split(assets.getTexture(Assets.INTERACT_KEY), 16, 16)[0];
         prompt = new Animation<>(0.5f, keyFrames);
@@ -87,13 +91,15 @@ public class GameSession implements Disposable {
         audio.setListener(player.position.x + player.getWidth() / 2f, player.position.y + player.getHeight() / 2f);
         audio.update(delta);
         timer.update(delta);
-        patienceSystem.update(delta, currentArea.getWorld().getGeese());
+        patienceSystem.update(delta, currentArea.getWorld().getGeese(), player.isTeleporting());
         objectiveSystem.update(delta, keyState, currentArea.getName(), player.getPosition());
         pulseTime += delta;
         checkDoors();
+        portals.update(delta);
     }
 
     public void draw(SpriteBatch batch) {
+        portals.draw(batch);
         if (overlappingDoor != null) {
             batch.setColor(1f, 1f, 1f, 1f);
 
@@ -141,15 +147,24 @@ public class GameSession implements Disposable {
         return playerCentre.dst2(nearestX, nearestY) <= DOOR_RANGE * DOOR_RANGE;
     }
 
+    private Area getOrCreateArea(String areaName) {
+        return areas.computeIfAbsent(areaName, name -> new Area(name, this, assets, worldViewport));
+    }
+
     private void enter(String areaName, String spawnName) {
+        getOrCreateArea(areaName).getSpawn(spawnName, tmp);
+        enterAt(areaName, tmp.x, tmp.y);
+    }
+
+    /** same as enter but drops u at an exact spot instead of a named spawn, portals need this */
+    public void enterAt(String areaName, float x, float y) {
         if (currentArea != null) currentArea.getWorld().removePlayer();
 
-        currentArea = areas.computeIfAbsent(areaName, name -> new Area(name, this, assets, worldViewport));
+        currentArea = getOrCreateArea(areaName);
         player.setCollision(currentArea.getCollision());
 
         currentArea.getWorld().addPlayer();
-        currentArea.getSpawn(spawnName, tmp);
-        player.setPosition(tmp.x, tmp.y);
+        player.setPosition(x, y);
         audio.playAreaMusic(areaName);
         player.setAudio(audio);
         player.setInMud(false);
@@ -167,6 +182,7 @@ public class GameSession implements Disposable {
     public void setKeyState(KeyState state) { keyState = state; }
     public AudioManager getAudio() { return audio; }
     public Animation<TextureRegion> getPrompt() { return prompt; }
+    public PortalManager getPortals() { return portals; }
     public void setDebug(boolean debug) { this.debug = debug; }
 
     public static Difficulty difficulty = Difficulty.EASY;

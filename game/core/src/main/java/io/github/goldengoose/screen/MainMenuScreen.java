@@ -33,6 +33,7 @@ import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.ui.DifficultyMenu;
 import io.github.goldengoose.ui.TutMenu;
 import com.badlogic.gdx.graphics.g2d.Batch;
+import com.badlogic.gdx.utils.Align;
 
 /**
  * The title screen, with Play, Quit and the tutorial book button.
@@ -235,9 +236,19 @@ public class MainMenuScreen implements Screen {
         stage.addActor(difficultyControls);
     }
 
+    private void hover(ImageButton button) {
+        button.setTransform(true);
+        button.setOrigin(Align.center);
+        button.setScale(button.isOver() ? 1.1f : 1f);
+    }
+
     @Override
     public void render(float delta) {
         ScreenUtils.clear(Color.BLACK);
+        hover(tutButton);
+        hover(diffButton);
+        hover(playButton);
+        hover(quitButton);
         stage.act(delta);
         stage.draw();
     }
