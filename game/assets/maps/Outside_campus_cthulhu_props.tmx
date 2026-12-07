@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="90" height="90" tilewidth="32" tileheight="32" infinite="0" nextlayerid="21" nextobjectid="3601">
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="90" height="90" tilewidth="32" tileheight="32" infinite="0" nextlayerid="21" nextobjectid="3657">
  <properties>
   <property name="based_on" value="Outside_campus_MAIN.tmx"/>
   <property name="theme" value="cthulhu"/>
@@ -85,7 +85,7 @@
 117,115,117,114,115,115,114,118,113,113,116,114,113,116,113,113,114,115,116,118,116,114,8,117,116,8,115,113,118,8,117,107,117,8,115,8,107,114,118,114,8,113,115,118,6,37,1,1,1,2,19,1,19,1,1,1,2,1,1,1,2,1,1,1,1,19,1,1,1,1,594,580,611,117,114,113,114,113,118,113,115,118,117,116,115,118,116,114,116,115,
 118,118,117,113,115,116,118,117,116,113,114,113,118,113,116,115,117,116,118,114,113,116,115,114,115,113,117,118,107,117,113,118,8,117,8,117,115,118,113,118,114,107,8,107,21,1,1,2,19,1,2,1,1,580,610,581,19,19,1,19,2,1,2,1,1,19,1,1,19,580,610,611,114,113,114,114,116,116,116,114,118,113,115,115,117,117,118,116,116,118,
 114,113,116,114,116,115,113,115,113,114,116,116,117,118,117,115,117,115,118,118,118,113,117,115,8,115,114,117,8,107,114,117,115,114,113,118,116,8,107,116,113,117,107,107,21,1,1,1,2,2,19,1,580,611,118,609,581,1,2,1,19,19,1,19,1,580,610,610,610,611,118,115,115,117,114,114,117,113,115,114,115,115,117,113,114,113,118,115,118,117,
-117,116,113,117,114,116,113,117,118,113,115,116,118,116,115,116,115,113,118,113,117,115,116,8,107,118,117,113,115,117,8,114,118,113,117,8,117,113,115,114,117,114,115,577,597,2,1,1,19,580,610,610,611,118,118,118,593,19,1,1,2,1,2,1,580,611,118,118,118,118,115,117,113,115,116,117,115,116,118,115,114,115,118,114,114,116,116,117,113,116,
+117,116,113,117,114,116,113,117,118,113,115,116,118,116,115,116,115,113,118,113,117,115,116,8,107,118,117,113,115,117,8,114,118,113,117,8,117,113,115,114,117,114,115,6,597,2,1,1,19,580,610,610,611,118,118,118,593,19,1,1,2,1,2,1,580,611,118,118,118,118,115,117,113,115,116,117,115,116,118,115,114,115,118,114,114,116,116,117,113,116,
 118,118,115,114,114,113,118,113,115,116,114,117,114,115,114,117,113,117,116,113,113,117,117,118,115,116,117,114,113,115,114,114,117,116,114,115,118,116,117,115,115,116,113,609,610,610,581,594,580,611,115,116,113,115,118,114,609,581,594,594,594,594,594,594,595,114,117,115,116,115,116,114,115,117,114,117,115,113,116,118,115,115,116,114,116,113,116,113,118,117,
 114,117,116,117,114,117,115,115,117,115,117,117,114,114,118,116,116,114,118,115,114,118,115,113,113,114,114,114,118,116,117,117,113,117,117,115,113,117,116,115,113,116,118,117,115,115,609,610,611,114,118,115,116,115,116,114,115,609,610,610,581,594,594,580,611,113,117,115,117,115,116,117,117,118,116,115,115,114,114,118,116,118,116,116,114,118,118,118,118,114,
 116,113,114,118,118,115,114,117,118,117,117,115,115,117,115,117,114,116,118,116,114,114,116,114,116,114,117,114,117,113,118,118,114,113,118,117,115,114,117,113,114,117,115,114,114,118,118,118,115,115,115,118,116,118,116,117,118,114,115,117,609,610,610,611,114,116,113,118,116,116,116,114,115,115,118,114,115,115,115,118,116,113,113,116,118,115,113,115,117,113,
@@ -178,8 +178,8 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,49,50,50,50,69,98,68,50,69,66,104,85,97,104,99,52,83,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,985,986,986,986,986,986,986,50,50,50,50,50,50,69,85,66,97,105,85,98,66,97,104,105,106,99,85,98,67,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,985,1005,1002,1002,1002,1002,1002,1002,85,97,99,105,85,98,66,97,52,82,82,82,82,82,53,98,106,99,66,104,66,68,51,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,1002,1002,988,1018,82,82,82,82,82,82,82,82,83,0,0,0,0,0,65,104,97,98,97,85,99,98,67,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,988,1018,1019,0,0,0,0,0,0,0,0,0,0,0,0,0,0,985,1005,98,105,106,66,106,988,1018,83,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,1002,1002,988,1018,82,82,82,82,82,82,82,82,83,0,0,0,0,0,65,104,97,98,97,85,99,87,83,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,988,1018,1019,0,0,0,0,0,0,0,0,0,0,0,0,0,0,985,1005,98,105,106,66,106,988,83,577,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,985,1005,1002,1002,988,1019,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1017,1018,1018,1018,989,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,988,1019,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,988,1019,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1017,989,1002,1004,986,987,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1001,1002,1002,1003,0,0,0,0,0,0,0,0,0,0,0,
@@ -1096,7 +1096,7 @@
   <object id="959" name="bench_side" gid="5435" x="1344" y="1888" width="32" height="96"/>
   <object id="960" name="weeds_1" gid="5421" x="1792" y="1888" width="32" height="64"/>
   <object id="961" name="rubble_heap" gid="5448" x="640" y="1984" width="128" height="96"/>
-  <object id="962" name="dead_tree" gid="5411" x="1445.69" y="1992.53" width="64" height="96"/>
+  <object id="962" name="dead_tree" gid="5411" x="1441.69" y="1979.86" width="64" height="96"/>
   <object id="963" name="flowers_small" gid="5418" x="800" y="2016" width="32" height="32"/>
   <object id="964" name="street_lamp_double_right" gid="5433" x="1280" y="2016" width="64" height="128"/>
   <object id="965" name="tree_round_small" gid="5403" x="672" y="2048" width="64" height="96"/>
@@ -1705,7 +1705,7 @@
   <object id="1656" name="boulder_pile" gid="5462" x="1154" y="546" width="158" height="138"/>
   <object id="1657" name="weeds_1" gid="5421" x="569" y="546" width="32" height="64"/>
   <object id="1658" name="weeds_2" gid="5422" x="1732" y="548" width="32" height="64"/>
-  <object id="1659" name="bush_round" gid="5414" x="1026" y="548" width="64" height="96"/>
+  <object id="1659" name="bush_round" gid="5414" x="1017.33" y="591.333" width="64" height="96"/>
   <object id="1660" name="dead_tree_small" gid="5413" x="2522" y="548" width="64" height="64"/>
   <object id="1661" name="dead_tree_2" gid="5412" x="2609" y="549" width="64" height="96"/>
   <object id="1662" name="weeds_1" gid="5421" x="517" y="553" width="32" height="64"/>
@@ -1755,7 +1755,6 @@
   <object id="1706" name="weeds_1" gid="5421" x="1951" y="588" width="32" height="64"/>
   <object id="1707" name="rock_1" gid="5423" x="631" y="588" width="32" height="32"/>
   <object id="1708" name="gravestone_1_worn" gid="5534" x="370" y="591" width="32" height="64"/>
-  <object id="1709" name="tyres" gid="5506" x="993" y="592" width="96" height="94"/>
   <object id="1710" name="weeds_2" gid="5422" x="1783" y="592" width="32" height="64"/>
   <object id="1711" name="weeds_1" gid="5421" x="1891" y="593" width="32" height="64"/>
   <object id="1712" name="weeds_2" gid="5422" x="2525" y="595" width="32" height="64"/>
@@ -1804,7 +1803,7 @@
   <object id="1756" name="tree_round_large" gid="5400" x="275" y="637" width="96" height="128"/>
   <object id="1757" name="weeds_1" gid="5421" x="1227" y="638" width="32" height="64"/>
   <object id="1758" name="stone_small" gid="5429" x="1635" y="639" width="32" height="32"/>
-  <object id="1759" name="tree_cone" gid="5405" x="566" y="641" width="64" height="128"/>
+  <object id="1759" name="tree_cone" gid="5405" x="617.333" y="659.667" width="64" height="128"/>
   <object id="1760" name="tree_round_small" gid="5403" x="182" y="641" width="64" height="96"/>
   <object id="1761" name="container_green_2_worn" gid="5526" x="2461" y="643" width="104" height="86"/>
   <object id="1762" name="bush_round" gid="5414" x="2591" y="645" width="64" height="96"/>
@@ -1822,7 +1821,7 @@
   <object id="1774" name="tree_round_large" gid="5400" x="2735" y="666" width="96" height="128"/>
   <object id="1775" name="tree_cone_2" gid="5406" x="80" y="666" width="64" height="128"/>
   <object id="1776" name="tree_round_small" gid="5403" x="22" y="668" width="64" height="96"/>
-  <object id="1777" name="bush_round" gid="5414" x="518" y="669" width="64" height="96"/>
+  <object id="1777" name="bush_round" gid="5414" x="512.667" y="679.667" width="64" height="96"/>
   <object id="1778" name="rock_6" gid="5428" x="597" y="669" width="32" height="32"/>
   <object id="1779" name="rock_6" gid="5428" x="2532" y="670" width="32" height="32"/>
   <object id="1780" name="dead_tree" gid="5411" x="323" y="671" width="64" height="96"/>
@@ -1862,8 +1861,8 @@
   <object id="1814" name="dead_tree_small" gid="5413" x="2797" y="731" width="64" height="64"/>
   <object id="1815" name="ladder_worn" gid="5537" x="2258" y="734" width="28" height="54"/>
   <object id="1816" name="stone_small" gid="5429" x="170" y="736" width="32" height="32"/>
-  <object id="1817" name="rubbish_pile_cone" gid="5447" x="502" y="738" width="64" height="64"/>
-  <object id="1818" name="cabin_worn" gid="5522" x="2290" y="739" width="142" height="132"/>
+  <object id="1817" name="rubbish_pile_cone" gid="5447" x="462" y="724.667" width="64" height="64"/>
+  <object id="1818" name="cabin_worn" gid="5522" x="2292.67" y="744.333" width="142" height="132"/>
   <object id="1819" name="tree_cone_2" gid="5406" x="282" y="742" width="64" height="128"/>
   <object id="1820" name="weeds_2" gid="5422" x="570" y="742" width="32" height="64"/>
   <object id="1821" name="weeds_2" gid="5422" x="2836" y="746" width="32" height="64"/>
@@ -1875,11 +1874,11 @@
   <object id="1827" name="rock_5" gid="5427" x="2290" y="758" width="32" height="32"/>
   <object id="1828" name="rock_4" gid="5426" x="299" y="762" width="32" height="32"/>
   <object id="1829" name="weeds_2" gid="5422" x="2789" y="762" width="32" height="64"/>
-  <object id="1830" name="weeds_1" gid="5421" x="530" y="762" width="32" height="64"/>
+  <object id="1830" name="weeds_1" gid="5421" x="531.333" y="750.667" width="32" height="64"/>
   <object id="1831" name="litter_can" gid="5444" x="591" y="766" width="32" height="32"/>
   <object id="1832" name="weeds_2" gid="5422" x="2827" y="766" width="32" height="64"/>
   <object id="1833" name="weeds_2" gid="5422" x="2684" y="767" width="32" height="64"/>
-  <object id="1834" name="weeds_2" gid="5422" x="461" y="772" width="32" height="64"/>
+  <object id="1834" name="weeds_2" gid="5422" x="436.333" y="744.667" width="32" height="64"/>
   <object id="1835" name="dead_tree" gid="5411" x="2719" y="772" width="64" height="96"/>
   <object id="1836" name="weeds_1" gid="5421" x="2648" y="773" width="32" height="64"/>
   <object id="1837" name="tree_round_small" gid="5403" x="2565" y="774" width="64" height="96"/>
@@ -2031,7 +2030,7 @@
   <object id="1984" name="litter_can" gid="5444" x="2317" y="1026" width="32" height="32"/>
   <object id="1985" name="weeds_2" gid="5422" x="2362" y="1026" width="32" height="64"/>
   <object id="1986" name="weeds_2" gid="5422" x="2460" y="1036" width="32" height="64"/>
-  <object id="1988" name="tree_round_small" gid="5403" x="236" y="1042" width="64" height="96"/>
+  <object id="1988" name="tree_round_small" gid="5403" x="232.667" y="1091.33" width="64" height="96"/>
   <object id="1989" name="stone_small" gid="5429" x="18" y="1049" width="32" height="32"/>
   <object id="1990" name="pothole" gid="5450" x="423" y="1051" width="64" height="64"/>
   <object id="1991" name="stone_small" gid="5429" x="2788" y="1051" width="32" height="32"/>
@@ -2041,7 +2040,6 @@
   <object id="1995" name="dead_tree_2" gid="5412" x="47" y="1059" width="64" height="96"/>
   <object id="1996" name="weeds_1" gid="5421" x="231" y="1064" width="32" height="64"/>
   <object id="1997" name="rock_3" gid="5425" x="2360" y="1065" width="32" height="32"/>
-  <object id="1998" name="signpost_3_worn" gid="5546" x="2266" y="1068" width="40" height="84"/>
   <object id="1999" name="bush_round" gid="5414" x="178" y="1072" width="64" height="96"/>
   <object id="2000" name="stone_small" gid="5429" x="32" y="1077" width="32" height="32"/>
   <object id="2001" name="weeds_2" gid="5422" x="348" y="1081" width="32" height="64"/>
@@ -2052,7 +2050,6 @@
   <object id="2006" name="bush_round" gid="5414" x="2293" y="1090" width="64" height="96"/>
   <object id="2007" name="weeds_1" gid="5421" x="2251" y="1092" width="32" height="64"/>
   <object id="2008" name="litter_paper" gid="5445" x="604" y="1104" width="32" height="32"/>
-  <object id="2009" name="hazard_barrels_worn" gid="5536" x="229" y="1107" width="92" height="58"/>
   <object id="2010" name="mushrooms_2" gid="5420" x="2363" y="1108" width="32" height="32"/>
   <object id="2011" name="stone_small" gid="5429" x="100" y="1111" width="32" height="32"/>
   <object id="2012" name="stone_small" gid="5429" x="386" y="1113" width="32" height="32"/>
@@ -2206,7 +2203,7 @@
   <object id="2165" name="stone_small" gid="5429" x="2275" y="1459" width="32" height="32"/>
   <object id="2166" name="weeds_1" gid="5421" x="304" y="1461" width="32" height="64"/>
   <object id="2167" name="rock_3" gid="5425" x="2419" y="1463" width="32" height="32"/>
-  <object id="2168" name="bush_round" gid="5414" x="2309" y="1463" width="64" height="96"/>
+  <object id="2168" name="bush_round" gid="5414" x="2305" y="1453.67" width="64" height="96"/>
   <object id="2169" name="dead_tree_2" gid="5412" x="2621" y="1464" width="64" height="96"/>
   <object id="2170" name="weeds_1" gid="5421" x="376" y="1470" width="32" height="64"/>
   <object id="2171" name="dead_tree" gid="5411" x="2678" y="1470" width="64" height="96"/>
@@ -2490,7 +2487,7 @@
   <object id="2453" name="weeds_2" gid="5422" x="176" y="1996" width="32" height="64"/>
   <object id="2454" name="barrel_wood_worn" gid="5514" x="547" y="2000" width="26" height="40"/>
   <object id="2455" name="rock_4" gid="5426" x="2341" y="2001" width="32" height="32"/>
-  <object id="2456" name="rubble_heap" gid="5448" x="394" y="2004" width="128" height="96"/>
+  <object id="2456" name="rubble_heap" gid="5448" x="386.667" y="2004.67" width="128" height="96"/>
   <object id="2457" name="dead_tree_large" gid="5410" x="198" y="2005" width="128" height="128"/>
   <object id="2458" name="weeds_2" gid="5422" x="2807" y="2006" width="32" height="64"/>
   <object id="2459" name="rock_6" gid="5428" x="2545" y="2011" width="32" height="32"/>
@@ -2544,9 +2541,9 @@
   <object id="2507" name="weeds_2" gid="5422" x="569" y="2099" width="32" height="64"/>
   <object id="2508" name="weeds_2" gid="5422" x="2774" y="2100" width="32" height="64"/>
   <object id="2509" name="litter_paper" gid="5445" x="2439" y="2101" width="32" height="32"/>
-  <object id="2510" name="litter_can" gid="5444" x="2503" y="2103" width="32" height="32"/>
+  <object id="2510" name="litter_can" gid="5444" x="2505.67" y="2112.33" width="32" height="32"/>
   <object id="2511" name="tree_cone" gid="5405" x="380" y="2103" width="64" height="128"/>
-  <object id="2512" name="stone_small" gid="5429" x="2466" y="2104" width="32" height="32"/>
+  <object id="2512" name="stone_small" gid="5429" x="2453.33" y="2112.67" width="32" height="32"/>
   <object id="2513" name="weeds_1" gid="5421" x="2351" y="2104" width="32" height="64"/>
   <object id="2514" name="weeds_1" gid="5421" x="216" y="2105" width="32" height="64"/>
   <object id="2515" name="dead_tree_2" gid="5412" x="2804" y="2107" width="64" height="96"/>
@@ -2846,7 +2843,7 @@
   <object id="2812" name="dead_tree" gid="5411" x="2624" y="2477" width="64" height="96"/>
   <object id="2813" name="stone_small" gid="5429" x="955" y="2478" width="32" height="32"/>
   <object id="2814" name="litter_paper" gid="5445" x="1462" y="2481" width="32" height="32"/>
-  <object id="2815" name="weeds_1" gid="5421" x="885" y="2481" width="32" height="64"/>
+  <object id="2815" name="weeds_1" gid="5421" x="885" y="2480.33" width="32" height="64"/>
   <object id="2816" name="cone_worn" gid="5523" x="627" y="2481" width="26" height="46"/>
   <object id="2817" name="rock_3" gid="5425" x="1280" y="2482" width="32" height="32"/>
   <object id="2818" name="rubble_rocks" gid="5449" x="1908" y="2482" width="64" height="64"/>
@@ -2860,7 +2857,6 @@
   <object id="2826" name="weeds_2" gid="5422" x="519" y="2488" width="32" height="64"/>
   <object id="2827" name="pothole" gid="5450" x="2134" y="2489" width="64" height="64"/>
   <object id="2828" name="weeds_2" gid="5422" x="2765" y="2491" width="32" height="64"/>
-  <object id="2829" name="stone_small" gid="5429" x="1659" y="2493" width="32" height="32"/>
   <object id="2830" name="litter_paper" gid="5445" x="1881" y="2493" width="32" height="32"/>
   <object id="2831" name="rock_6" gid="5428" x="2847" y="2494" width="32" height="32"/>
   <object id="2832" name="litter_paper" gid="5445" x="1977" y="2494" width="32" height="32"/>
@@ -3371,6 +3367,7 @@
   <object id="3337" name="dead_tree_small" gid="5413" x="545" y="2879" width="64" height="64"/>
   <object id="3338" name="dead_tree" gid="5411" x="1354" y="2879" width="64" height="96"/>
   <object id="3339" name="tree_round_small_2" gid="5404" x="2140" y="2880" width="64" height="96"/>
+  <object id="3654" name="bush_round" gid="5414" x="258.667" y="1049.33" width="64" height="96"/>
  </objectgroup>
  <layer id="8" name="Fences (map bounds)" width="90" height="90">
   <properties>
@@ -3476,12 +3473,9 @@
   <object id="989" name="ian_wand_front" x="1025.13" y="2062.63">
    <point/>
   </object>
-  <object id="1018" x="1900" y="1784"/>
-  <object id="1024" name="keyCard" x="1595.42" y="959.128" width="36.8526" height="32.148"/>
   <object id="1030" name="ron_cooke_exit" x="1728.08" y="1776.1">
    <point/>
   </object>
-  <object id="1034" name="bread_dispenser" x="1494.08" y="1112.25" width="58.25" height="55.9167"/>
  </objectgroup>
  <objectgroup id="20" name="GooseSpawns">
   <object id="990" x="736.545" y="2111.67">
@@ -3563,7 +3557,7 @@
    </properties>
   </object>
  </objectgroup>
- <objectgroup id="5" name="Collision" visible="0">
+ <objectgroup id="5" name="Collision">
   <object id="3510" name="Dead tree small" type="tree" x="918" y="690" width="22" height="13"/>
   <object id="3511" name="Dead tree small" type="tree" x="1430" y="690" width="22" height="13"/>
   <object id="3512" name="Planter box" type="prop" x="1924" y="686" width="58" height="17"/>
@@ -3576,7 +3570,6 @@
   <object id="3519" name="Tree cone 2" type="tree" x="1076" y="754" width="24" height="13"/>
   <object id="3520" name="Tree round small" type="tree" x="1468" y="752" width="8" height="13"/>
   <object id="3521" name="Tree round small" type="tree" x="1244" y="784" width="8" height="13"/>
-  <object id="3522" name="Street lamp" type="tree" x="1638" y="786" width="22" height="13"/>
   <object id="3523" name="Street lamp double left" type="tree" x="2122" y="850" width="18" height="13"/>
   <object id="3524" name="Street lamp double left" type="tree" x="1354" y="1234" width="18" height="13"/>
   <object id="3525" name="Tree cone 2" type="tree" x="1989" y="270" width="24" height="13"/>
@@ -3597,17 +3590,16 @@
   <object id="3540" name="Rubble rocks" type="prop" x="396" y="428" width="36" height="21"/>
   <object id="3541" name="Tree cone" type="tree" x="269" y="508" width="24" height="13"/>
   <object id="3542" name="Rubble rocks" type="prop" x="2071" y="508" width="36" height="21"/>
-  <object id="3543" name="Boulder pile" type="prop" x="1186" y="506" width="124" height="39"/>
+  <object id="3543" name="Boulder pile" type="prop" x="1190" y="507.333" width="117.333" height="36.3333"/>
   <object id="3544" name="Pit" type="hole" x="718" y="520" width="52" height="36"/>
   <object id="3545" name="Pit" type="hole" x="1645" y="524" width="52" height="36"/>
-  <object id="3546" name="Rubble rocks" type="prop" x="1861" y="552" width="36" height="21"/>
+  <object id="3546" name="Rubble rocks" type="prop" x="1859.67" y="544.667" width="36" height="21"/>
   <object id="3547" name="Pit" type="hole" x="2003" y="559" width="52" height="36"/>
   <object id="3548" name="Tree cone 2" type="tree" x="302" y="728" width="24" height="13"/>
   <object id="3549" name="Dead tree" type="tree" x="296" y="792" width="24" height="13"/>
   <object id="3550" name="Dead tree small" type="tree" x="2560" y="807" width="22" height="13"/>
   <object id="3551" name="Rubble rocks" type="prop" x="344" y="836" width="36" height="21"/>
   <object id="3552" name="Dead tree 2" type="tree" x="2564" y="894" width="24" height="13"/>
-  <object id="3553" name="Barrier small" type="prop" x="2258" y="981" width="12" height="13"/>
   <object id="3554" name="Tree round large 2" type="tree" x="313" y="986" width="8" height="13"/>
   <object id="3555" name="Pit" type="hole" x="429" y="1005" width="52" height="36"/>
   <object id="3556" name="Rubble rocks" type="prop" x="2523" y="1155" width="36" height="21"/>
@@ -3622,7 +3614,7 @@
   <object id="3565" name="Tree round small" type="tree" x="2567" y="1803" width="8" height="13"/>
   <object id="3566" name="Dead tree small" type="tree" x="293" y="1871" width="22" height="13"/>
   <object id="3567" name="Dead tree" type="tree" x="301" y="1956" width="24" height="13"/>
-  <object id="3568" name="Rubble heap" type="prop" x="440" y="1976" width="50" height="27"/>
+  <object id="3568" name="Rubble heap" type="prop" x="419.333" y="1960.67" width="71.3333" height="37"/>
   <object id="3569" name="Tree cone" type="tree" x="2550" y="2030" width="24" height="13"/>
   <object id="3570" name="Pit" type="hole" x="2423" y="1999" width="52" height="36"/>
   <object id="3571" name="Dead tree small" type="tree" x="306" y="2046" width="22" height="13"/>
@@ -3631,7 +3623,7 @@
   <object id="3574" name="Dead tree large" type="tree" x="276" y="2370" width="22" height="13"/>
   <object id="3575" name="Pit" type="hole" x="1301" y="2375" width="52" height="36"/>
   <object id="3576" name="Rubble rocks" type="prop" x="2470" y="2407" width="36" height="21"/>
-  <object id="3577" name="Rubble rocks" type="prop" x="1667" y="2433" width="36" height="21"/>
+  <object id="3577" name="Rubble rocks" type="prop" x="1663.67" y="2431.67" width="36" height="21"/>
   <object id="3578" name="Dead tree large" type="tree" x="2558" y="2442" width="22" height="13"/>
   <object id="3579" name="Rubble rocks" type="prop" x="1401" y="2442" width="36" height="21"/>
   <object id="3580" name="Tree cone" type="tree" x="304" y="2461" width="24" height="13"/>
@@ -3640,7 +3632,9 @@
   <object id="3583" name="Pit" type="hole" x="1694" y="2468" width="52" height="36"/>
   <object id="3584" name="Dead tree 2" type="tree" x="2548" y="2504" width="24" height="13"/>
   <object id="3585" name="Rubble rocks" type="prop" x="381" y="2498" width="36" height="21"/>
-  <object id="3586" name="Barrier small" type="prop" x="536" y="2518" width="12" height="13"/>
+  <object id="3586" name="Barrier small" type="prop" x="536" y="2518" width="12" height="13">
+   <polygon points="0,0 12,0 12,13 0,13"/>
+  </object>
   <object id="3587" name="Dead tree 2" type="tree" x="791" y="2546" width="24" height="13"/>
   <object id="3588" name="Tree cone 2" type="tree" x="1382" y="2551" width="24" height="13"/>
   <object id="3589" name="Dead tree large" type="tree" x="1492" y="2552" width="22" height="13"/>
@@ -3655,101 +3649,33 @@
   <object id="3598" name="Tree cone 2" type="tree" x="1615" y="2575" width="24" height="13"/>
   <object id="3599" name="Tree round small 2" type="tree" x="1041" y="2576" width="22" height="13"/>
   <object id="3600" name="Dead tree" type="tree" x="2022" y="2577" width="24" height="13"/>
-  <object id="1036" name="Lake 1" type="water" x="2144" y="1696" width="160" height="32"/>
-  <object id="1037" name="Lake 2" type="water" x="2080" y="1728" width="256" height="32"/>
-  <object id="1038" name="Lake 3" type="water" x="2016" y="1760" width="320" height="32"/>
-  <object id="1039" name="Lake 4" type="water" x="1984" y="1792" width="288" height="32"/>
-  <object id="1040" name="Lake 5" type="water" x="1920" y="1824" width="288" height="32"/>
-  <object id="1041" name="Lake 6" type="water" x="1856" y="1856" width="352" height="32"/>
-  <object id="1042" name="Lake 7" type="water" x="1632" y="1888" width="576" height="32"/>
-  <object id="1043" name="Lake 8" type="water" x="1568" y="1920" width="640" height="32"/>
-  <object id="1044" name="Lake 9" type="water" x="1536" y="1952" width="704" height="32"/>
-  <object id="1045" name="Lake 10" type="water" x="1504" y="1984" width="768" height="32"/>
-  <object id="1046" name="Lake 11" type="water" x="1472" y="2016" width="832" height="32"/>
-  <object id="1047" name="Lake 12" type="water" x="1472" y="2048" width="864" height="64"/>
-  <object id="1048" name="Lake 13" type="water" x="1440" y="2112" width="896" height="32"/>
-  <object id="1049" name="Lake 14" type="water" x="1440" y="2144" width="864" height="32"/>
-  <object id="1050" name="Lake 15" type="water" x="1440" y="2176" width="288" height="32"/>
-  <object id="1051" name="Lake 16" type="water" x="1760" y="2176" width="480" height="32"/>
-  <object id="1052" name="Lake 17" type="water" x="1408" y="2208" width="288" height="32"/>
-  <object id="1053" name="Lake 18" type="water" x="1792" y="2208" width="320" height="32"/>
-  <object id="1054" name="Lake 19" type="water" x="1376" y="2240" width="224" height="32"/>
-  <object id="1055" name="Lake 20" type="water" x="1792" y="2240" width="288" height="32"/>
-  <object id="1056" name="Lake 21" type="water" x="1472" y="2272" width="96" height="32"/>
-  <object id="1057" name="Lake 22" type="water" x="1824" y="2272" width="256" height="32"/>
-  <object id="1058" name="Lake 23" type="water" x="1920" y="2304" width="128" height="32"/>
   <object id="708" name="Ian Wand" type="building" x="1345" y="1886">
    <polygon points="0,0 -128,128 -480,128 -608,0 -608,-576 -480,-704 -128,-704 0,-576"/>
   </object>
   <object id="709" name="Ron Cooke Hub" type="building" x="2208" y="1408">
    <polygon points="-4,-13 -349.948,336.241 -577.688,336.154 -672.142,241.977 -672,-192 -608,-256 -64,-256 0,-192"/>
   </object>
-  <object id="711" name="Top wall 1" type="wall" x="644" y="774">
-   <polygon points="0,0 2,25 53,25 41,-4 29,-16 17,-6 8,-6"/>
-  </object>
-  <object id="714" name="Top wall 7" type="wall" x="1038" y="718">
-   <polygon points="0,0 -6,4 -12,45 13,47 13,4"/>
-  </object>
-  <object id="715" name="Top wall 3" type="wall" x="718" y="654">
-   <polygon points="0,0 -8,6 -8,45 9,47 9,38 3,35 3,14 7,8 5,0"/>
-  </object>
-  <object id="716" name="Top wall 4" type="wall" x="871" y="783">
-   <polygon points="0,0 15,16 34,16 52,0 54,-43 40,-59 28,-65 9,-59 -4,-44 -4,0"/>
-  </object>
-  <object id="717" name="Top wall 11" type="wall" x="1722" y="646">
-   <polygon points="0,0 -12,4 -22,16 -22,33 -26,36 -26,43 -20,49 -7,51 -2,56 0,73 -10,78 -25,98 -33,97 -31,76 -38,76 -39,72 -50,76 -56,117 -25,119 -24,131 -2,153 13,153 35,131 35,94 21,78 7,71 7,62 14,53 31,49 37,43 37,36 33,33 35,20 23,4 15,0"/>
-  </object>
-  <object id="718" name="Top wall 12" type="wall" x="1764" y="733">
-   <polygon points="0,0 6,16 12,21 12,30 17,30 18,34 37,34 38,30 43,30 45,19 51,18 53,1 64,-1 62,44 82,66 101,66 121,44 122,30 151,32 153,15 149,3 165,2 166,-2 171,-2 171,-11 177,-16 182,-30 192,-29 190,-2 215,0 217,-4 217,-52 209,-73 176,-75 169,-90 142,-90 132,-73 128,-57 128,-32 134,-19 132,4 129,9 122,9 107,-9 95,-15 80,-15 77,-31 89,-49 111,-56 117,-64 115,-89 38,-90 36,-72 26,-71 14,-59 0,-25"/>
-  </object>
-  <object id="1059" name="Top wall 12b" type="wall" x="2175" y="703">
-   <polygon points="0,0 1,-6 20,-4 25,1 29,28 39,31 35,56 27,57 18,45 10,41 -13,43 -29,61 -27,74 -31,77 -31,84 -9,96 8,96 22,92 32,84 32,77 28,74 31,60 61,60 58,40 60,19 53,19 52,15 44,19 34,16 34,7 41,-2 54,-4 61,-10 60,-39 42,-55 15,-51 2,-33 -5,-33 -6,-39 -14,-45 -53,-43 -60,-29 -60,0"/>
-  </object>
-  <object id="719" name="Top wall 10" type="wall" x="1478" y="643">
-   <polygon points="0,0 0,24 17,26 17,17 11,14 13,1"/>
-  </object>
-  <object id="720" name="Top wall 8" type="wall" x="1122" y="777">
-   <polygon points="0,0 20,22 39,22 54,6 63,6 64,18 89,20 91,3 87,-2 87,-13 90,-20 113,-14 118,-9 122,18 127,20 127,-3 131,-9 147,-14 157,-22 153,-49 143,-61 131,-66 131,-73 161,-84 166,-64 174,-55 174,-46 179,-46 180,-42 199,-42 200,-46 205,-46 208,-58 218,-57 218,-46 226,-43 226,-32 234,-25 234,22 241,22 241,-25 248,-32 257,-32 278,-10 293,-10 315,-32 315,-49 323,-50 342,-41 346,-14 351,-12 351,-35 355,-41 378,-52 379,-52 379,-63 378,-63 379,-77 367,-93 359,-97 333,-96 333,-103 343,-108 337,-112 343,-129 334,-129 333,-134 306,-134 305,-129 300,-129 304,-116 290,-117 290,-114 300,-107 302,-98 310,-95 310,-84 302,-83 289,-91 282,-91 260,-75 255,-61 248,-61 239,-67 227,-66 230,-76 243,-78 253,-86 253,-93 249,-96 251,-109 239,-125 231,-129 206,-127 203,-134 176,-134 166,-117 162,-96 154,-95 155,-109 143,-125 106,-134 94,-121 98,-103 94,-86 104,-78 113,-78 118,-73 118,-64 108,-61 98,-49 98,-32 93,-23 82,-23 81,-27 70,-23 68,-4 60,-3 59,-37 45,-53 33,-59 14,-53 0,-37"/>
-  </object>
-  <object id="1060" name="Top wall 8b" type="wall" x="1643" y="733">
-   <polygon points="0,0 1,48 -7,49 -8,55 -17,55 -18,47 -29,49 -34,39 -37,38 -39,38 -40,45 -51,43 -53,66 -30,66 -29,60 -22,60 -21,66 18,66 16,49 8,48 8,1 18,-2 18,-47 6,-55 -8,-51 -8,0"/>
-  </object>
-  <object id="721" name="Top wall 9" type="wall" x="1130" y="643">
-   <polygon points="0,0 21,6 28,15 30,46 24,49 24,56 51,60 54,52 61,52 60,88 77,90 77,81 71,78 71,57 75,54 73,43 54,49 42,43 39,27 51,9 75,0"/>
-  </object>
-  <object id="722" name="Top wall 6" type="wall" x="994" y="644">
-   <polygon points="0,0 0,37 22,59 37,59 59,37 60,19 82,22 66,64 66,89 72,109 78,110 78,119 83,119 84,123 103,123 104,119 109,119 109,110 115,105 121,89 121,64 107,30 95,18 89,17 89,2 60,6 57,-1"/>
-  </object>
-  <object id="723" name="Top wall 5" type="wall" x="916" y="643">
-   <polygon points="0,0 -1,5 -6,5 -2,18 -16,17 -16,20 -6,27 -4,36 4,39 4,50 0,54 16,63 12,80 36,93 40,120 45,122 45,99 49,93 65,88 75,80 75,73 71,70 73,57 65,45 53,37 27,38 27,31 37,26 31,22 37,5 28,5 27,0"/>
-  </object>
-  <object id="724" name="Top wall 2" type="wall" x="689" y="643">
-   <polygon points="0,0 -11,0 -11,28 -18,31 -29,29 -29,36 -35,37 -31,50 -45,49 -35,59 -35,66 -25,71 -25,82 -29,86 -21,92 -12,92 -4,86 -10,80 -10,71 -5,64 8,58 2,54 8,37 -2,36 -2,27 6,26 6,17 0,14"/>
-  </object>
   <object id="726" name="Tree 4" type="tree" x="1281" y="869" width="27" height="24"/>
   <object id="727" name="Tree 16" type="tree" x="1030.36" y="2186" width="18.4719" height="19"/>
-  <object id="728" name="Tree 18" type="tree" x="824" y="2218" width="48" height="19"/>
-  <object id="729" name="Junk pile 1" type="prop" x="2124" y="904" width="104" height="52"/>
-  <object id="730" name="Junk pile 2" type="prop" x="650.667" y="1928.33" width="101.333" height="45.3333"/>
-  <object id="731" name="Wrecked car 2" type="prop" x="1158" y="2128" width="116" height="76"/>
+  <object id="728" name="Tree 18" type="tree" x="840.667" y="2220.67" width="13.3333" height="15"/>
+  <object id="729" name="Junk pile 1" type="prop" x="2135.33" y="914" width="84" height="34.6667"/>
+  <object id="730" name="Junk pile 2" type="prop" x="670" y="1935" width="82.6663" height="38"/>
+  <object id="731" name="Wrecked car 2" type="prop" x="1152" y="2152.67" width="122" height="40.6667"/>
   <object id="732" name="Wrecked car 1" type="prop" x="646" y="1168" width="116" height="76"/>
   <object id="733" name="Tree 13" type="tree" x="650" y="1738" width="45" height="19"/>
-  <object id="734" name="Tree 1" type="tree" x="650" y="798" width="49" height="63"/>
-  <object id="735" name="Tree 10" type="tree" x="682" y="1386" width="45" height="19"/>
+  <object id="735" name="Tree 10" type="tree" x="690" y="1392.67" width="31" height="12.3333"/>
   <object id="736" name="Tree 17" type="tree" x="682" y="2218" width="45" height="19"/>
   <object id="737" name="Tree 6" type="tree" x="1226" y="966.782" width="45" height="19"/>
   <object id="738" name="Tree 7" type="tree" x="2186" y="1034" width="45" height="19"/>
-  <object id="739" name="Tree 11" type="tree" x="682" y="1514" width="45" height="19"/>
-  <object id="740" name="Planter 1" type="tree" x="708" y="1058" width="56" height="55.2508"/>
-  <object id="741" name="Planter 2" type="tree" x="868" y="1058" width="56" height="54.709"/>
+  <object id="739" name="Tree 11" type="tree" x="688.667" y="1522.67" width="30.3333" height="13.6667"/>
   <object id="742" name="Tree 9" type="tree" x="2008.8" y="1130" width="13.42" height="19"/>
   <object id="743" name="Tree 12" type="tree" x="666.254" y="1642" width="9.24121" height="19"/>
   <object id="744" name="Tree 15" type="tree" x="698.254" y="2026" width="10.3248" height="19"/>
-  <object id="745" name="Tree 2" type="tree" x="2154" y="810" width="45" height="19"/>
+  <object id="745" name="Tree 2" type="tree" x="2168" y="815.333" width="12.3333" height="14.3333"/>
   <object id="746" name="Tree 5" type="tree" x="1559" y="906" width="19" height="19"/>
   <object id="747" name="Tree 14" type="tree" x="697.441" y="1802" width="12.2211" height="19"/>
   <object id="748" name="Tree 8" type="tree" x="1977.46" y="1066" width="12.4331" height="19"/>
-  <object id="750" name="Dead tree" type="tree" x="1458" y="1960" width="28" height="19"/>
+  <object id="750" name="Dead tree" type="tree" x="1458" y="1965.33" width="28" height="13.6667"/>
   <object id="751" name="Street lamp 1" type="lamp" x="1352" y="808" width="16" height="16"/>
   <object id="752" name="Street lamp 9" type="lamp" x="1672" y="1064" width="16" height="16"/>
   <object id="753" name="Street lamp 10" type="lamp" x="2024" y="1064" width="16" height="16"/>
@@ -3766,19 +3692,16 @@
   <object id="765" name="Bench 6" type="prop" x="1636" y="1764.73" width="56" height="23.267"/>
   <object id="766" name="Bench 7" type="prop" x="1796" y="1765.4" width="56" height="22.6002"/>
   <object id="767" name="Bench 9" type="prop" x="935.14" y="2055.36" width="49.7205" height="20.6413"/>
-  <object id="769" name="Hedge 2" type="bush" x="644" y="1574" width="56" height="22"/>
-  <object id="772" name="Toxic barrel 2" type="prop" x="1316" y="2142" width="24" height="30"/>
-  <object id="773" name="Toxic barrel 1" type="prop" x="1860" y="1822" width="24" height="30"/>
+  <object id="772" name="Toxic barrel 2" type="prop" x="1316" y="2159.33" width="24" height="12.6667"/>
+  <object id="773" name="Toxic barrel 1" type="prop" x="1860" y="1833.33" width="24" height="18.6667"/>
   <object id="776" name="Bush 2" type="bush" x="646" y="1288" width="19" height="19"/>
-  <object id="783" name="Rock 1" type="prop" x="1220" y="904" width="24" height="18"/>
-  <object id="785" name="Rock 2" type="prop" x="1028" y="968" width="24" height="18"/>
-  <object id="788" name="Bin lorry" type="prop" x="1650" y="880" width="228" height="142"/>
+  <object id="788" name="Bin lorry" type="prop" x="1650" y="933.333" width="228" height="74"/>
   <object id="789" name="Dumpster 1" type="prop" x="1732" y="1110" width="54" height="40"/>
   <object id="790" name="Dumpster 2" type="prop" x="1796" y="1110" width="54" height="40"/>
   <object id="791" name="Dumpster 3" type="prop" x="1860" y="1110" width="54" height="40"/>
   <object id="793" name="Hole 1" type="hole" x="1314" y="1070.72" width="90" height="39.2833"/>
   <object id="794" name="Hole 2" type="hole" x="868" y="1135.96" width="90" height="38.0402"/>
-  <object id="795" name="Hole 3" type="hole" x="1730" y="1804" width="60" height="44"/>
+  <object id="795" name="Hole 3" type="hole" x="1733" y="1811" width="53" height="30"/>
   <object id="796" name="Bench 1" type="bench" x="1348" y="1336" width="26" height="70"/>
   <object id="797" name="Bench 2" type="bench" x="1348" y="1432" width="26" height="70"/>
   <object id="798" name="Bench 3" type="bench" x="1348" y="1528" width="27.5604" height="70"/>
@@ -3790,28 +3713,15 @@
   <object id="804" name="Street lamp 6" type="lamp" x="1033" y="1044" width="14" height="12"/>
   <object id="805" name="Street lamp 7" type="lamp" x="1417" y="1044" width="14" height="12"/>
   <object id="806" name="Street lamp 11" type="lamp" x="1219" y="1108" width="14" height="12"/>
-  <object id="807" name="Street lamp 14" type="lamp" x="1347" y="1266" width="14" height="12"/>
   <object id="808" name="Street lamp 12" type="lamp" x="1443" y="1236" width="14" height="12"/>
   <object id="809" name="Street lamp 13" type="lamp" x="1556.81" y="1157.86" width="14" height="12"/>
-  <object id="810" name="Street lamp 2" type="lamp" x="1955" y="852" width="14" height="12"/>
-  <object id="811" name="Street lamp 3" type="lamp" x="2115" y="882" width="14" height="12"/>
-  <object id="812" name="Street lamp 23" type="lamp" x="1283" y="2004" width="14" height="12"/>
+  <object id="810" name="Street lamp 2" type="lamp" x="1955" y="852" width="20" height="12"/>
+  <object id="812" name="Street lamp 23" type="lamp" x="1283" y="2004" width="26" height="12"/>
   <object id="813" name="Tree 3" type="tree" x="1588" y="848" width="20" height="16"/>
-  <object id="814" name="Planter 3" type="prop" x="1506" y="1718.26" width="89.1665" height="29.7386"/>
   <object id="815" name="Street lamp 21" type="lamp" x="1577" y="1780" width="14" height="12"/>
-  <object id="816" name="Rock pile 1" type="prop" x="1446" y="1726" width="51" height="31"/>
-  <object id="817" name="Rock pile 2" type="prop" x="1094" y="2110" width="51" height="31"/>
-  <object id="838" x="1487" y="1289"/>
+  <object id="816" name="Rock pile 1" type="prop" x="1452" y="1733.33" width="35" height="20.3333"/>
+  <object id="817" name="Rock pile 2" type="prop" x="1102" y="2115.33" width="34.3333" height="18.3333"/>
   <object id="1028" x="1482.89" y="914.025" width="15.5068" height="13.595"/>
-  <object id="1061" name="Car stack 1" type="wall" x="864" y="581">
-   <polygon points="0,0 4,3 4,54 14,58 111,58 125,52 128,42 131,42 131,-2 130,-1 130,14 121,14 119,-33 123,-36 123,-63 119,-69 73,-91 38,-91 22,-85 2,-65"/>
-  </object>
-  <object id="1062" name="Car stack 3" type="wall" x="2174" y="631">
-   <polygon points="0,0 16,6 111,6 129,-4 130,-24 133,-24 133,-53 132,-51 132,-38 124,-37 73,-65 34,-65 9,-43 0,-43 -1,-46 -1,2"/>
-  </object>
-  <object id="1063" name="Car stack 2" type="wall" x="1348" y="598">
-   <polygon points="0,0 0,23 4,31 31,33 34,37 54,33 103,33 123,23 124,7 127,7 127,-44 120,-42 109,-60 97,-70 67,-78 54,-78 8,-66 0,-50 0,-33 8,-28 8,-19 1,-12 -7,-12 -7,-1"/>
-  </object>
   <object id="3340" name="World edge (top)" type="wall" x="320" y="314" width="2240" height="6"/>
   <object id="3341" name="World edge (left)" type="wall" x="314" y="320" width="6" height="2240"/>
   <object id="3342" name="World edge (right)" type="wall" x="2560" y="320" width="6" height="2240"/>
@@ -3824,65 +3734,50 @@
   <object id="3349" name="Ring gravestone 1" type="prop" x="373" y="577" width="27" height="14"/>
   <object id="3350" name="Ring gravestone 2" type="prop" x="444" y="587" width="27" height="14"/>
   <object id="3351" name="Ring gravestone 1" type="prop" x="524" y="567" width="27" height="14"/>
-  <object id="3352" name="Ring statue cthulhu tall" type="prop" x="416" y="473" width="35" height="42"/>
-  <object id="3353" name="Ring dead tree large" type="tree" x="535" y="368" width="38" height="14"/>
+  <object id="3352" name="Ring statue cthulhu tall" type="prop" x="416" y="467.667" width="35" height="47.3333"/>
+  <object id="3353" name="Ring dead tree large" type="tree" x="533" y="347.333" width="44" height="24"/>
   <object id="3354" name="Ring dead tree small" type="tree" x="339" y="329" width="19" height="14"/>
-  <object id="3355" name="Ring container brown 2" type="prop" x="949" y="398" width="87" height="42"/>
+  <object id="3355" name="Ring container brown 2" type="prop" x="944.333" y="380.667" width="95" height="59.3333"/>
   <object id="3356" name="Ring car flipped green" type="prop" x="1165" y="374" width="108" height="42"/>
-  <object id="3357" name="Ring crate stack" type="prop" x="1356" y="389" width="32" height="48"/>
-  <object id="3358" name="Ring tyres" type="prop" x="1000" y="550" width="81" height="42"/>
-  <object id="3359" name="Ring junk pile" type="prop" x="1064" y="484" width="99" height="42"/>
+  <object id="3357" name="Ring crate stack" type="prop" x="1356" y="407.667" width="32" height="29.3333"/>
   <object id="3360" name="Ring barrel wood" type="prop" x="1494" y="390" width="22" height="14"/>
-  <object id="3361" name="Ring hazard barrels" type="prop" x="1243" y="560" width="77" height="42"/>
-  <object id="3363" name="Ring billboard" type="prop" x="1264" y="462" width="124" height="42"/>
-  <object id="3364" name="Ring statue cthulhu" type="prop" x="1892" y="466" width="35" height="48"/>
   <object id="3366" name="Ring gravestone 1" type="prop" x="1877" y="433" width="27" height="14"/>
   <object id="3367" name="Ring dead tree" type="tree" x="1818" y="363" width="19" height="14"/>
   <object id="3368" name="Ring dead tree 2" type="tree" x="2000" y="387" width="19" height="14"/>
-  <object id="3369" name="Ring cabin" type="prop" x="2301" y="697" width="119" height="42"/>
-  <object id="3370" name="Ring container green 2" type="prop" x="2469" y="601" width="87" height="42"/>
-  <object id="3371" name="Ring container brown" type="prop" x="2426" y="752" width="87" height="42"/>
+  <object id="3369" name="Ring cabin" type="prop" x="2298.33" y="671" width="131" height="68"/>
+  <object id="3370" name="Ring container green 2" type="prop" x="2464.33" y="583" width="91.6667" height="60"/>
+  <object id="3371" name="Ring container brown" type="prop" x="2418.67" y="747.333" width="98.3333" height="42"/>
   <object id="3372" name="Ring container tall brown" type="prop" x="2267" y="855" width="66" height="42"/>
   <object id="3373" name="Ring log pile" type="prop" x="2385" y="877" width="81" height="42"/>
   <object id="3374" name="Ring crate stack" type="prop" x="2526" y="827" width="32" height="48"/>
-  <object id="3375" name="Ring hazard barrels" type="prop" x="2335" y="960" width="77" height="42"/>
   <object id="3376" name="Ring barrel wood" type="prop" x="2505" y="974" width="22" height="14"/>
-  <object id="3377" name="Ring water tower 2" type="prop" x="2441" y="538" width="81" height="42"/>
-  <object id="3378" name="Ring ladder" type="prop" x="2260" y="719" width="24" height="14"/>
-  <object id="3379" name="Ring shack" type="prop" x="2339" y="1393" width="153" height="42"/>
-  <object id="3380" name="Ring washing line" type="prop" x="2366" y="1502" width="215" height="42"/>
   <object id="3381" name="Ring barrel wood" type="prop" x="2526" y="1306" width="22" height="14"/>
   <object id="3383" name="Ring dumpster dark" type="prop" x="2273" y="1381" width="49" height="42"/>
-  <object id="3384" name="Ring junk pile" type="prop" x="2478" y="1439" width="99" height="42"/>
   <object id="3385" name="Ring log pile" type="prop" x="2490" y="1551" width="81" height="42"/>
-  <object id="3386" name="Ring bench" type="prop" x="2259" y="1897" width="54" height="42"/>
-  <object id="3387" name="Ring street lamp single" type="tree" x="2352" y="1898" width="10" height="14"/>
-  <object id="3389" name="Ring security booth" type="prop" x="520" y="2375" width="108" height="42"/>
+  <object id="3386" name="Ring bench" type="prop" x="2259" y="1915.67" width="54" height="19.3333"/>
+  <object id="3387" name="Ring street lamp single" type="tree" x="2352" y="1898" width="15.3333" height="14"/>
+  <object id="3389" name="Ring security booth" type="prop" x="511.333" y="2321.67" width="124.667" height="95.3333"/>
   <object id="3390" name="Ring container green" type="prop" x="681" y="2311" width="87" height="42"/>
-  <object id="3391" name="Ring container brown 2" type="prop" x="842" y="2382" width="87" height="42"/>
-  <object id="3392" name="Ring hazard barrels" type="prop" x="973" y="2287" width="77" height="42"/>
+  <object id="3391" name="Ring container brown 2" type="prop" x="835.333" y="2371" width="94.6667" height="53"/>
   <object id="3393" name="Ring dumpster blue full" type="prop" x="1098" y="2361" width="47" height="42"/>
-  <object id="3395" name="Ring crate stack" type="prop" x="764" y="2468" width="32" height="48"/>
-  <object id="3396" name="Ring warning sign" type="prop" x="669" y="2496" width="34" height="42"/>
-  <object id="3398" name="Ring car flipped grey" type="prop" x="921" y="2497" width="108" height="42"/>
-  <object id="3400" name="Ring power pole" type="prop" x="334" y="1323" width="20" height="14"/>
-  <object id="3401" name="Ring power pole" type="prop" x="375" y="1486" width="20" height="14"/>
-  <object id="3402" name="Ring power pole" type="prop" x="359" y="1689" width="20" height="14"/>
-  <object id="3403" name="Ring power pole" type="prop" x="339" y="1849" width="20" height="14"/>
-  <object id="3404" name="Ring wind turbine" type="prop" x="420" y="1502" width="150" height="42"/>
+  <object id="3395" name="Ring crate stack" type="prop" x="763.333" y="2486" width="34.6667" height="28.6667"/>
+  <object id="3396" name="Ring warning sign" type="prop" x="677.667" y="2509.33" width="14.6667" height="30"/>
+  <object id="3398" name="Ring car flipped grey" type="prop" x="910.333" y="2487.67" width="128.667" height="42"/>
+  <object id="3400" name="Ring power pole" type="prop" x="342" y="1323" width="12" height="18"/>
+  <object id="3401" name="Ring power pole" type="prop" x="380.333" y="1485.33" width="20" height="14"/>
+  <object id="3402" name="Ring power pole" type="prop" x="364.333" y="1687" width="16.6667" height="16"/>
+  <object id="3403" name="Ring power pole" type="prop" x="354.333" y="1876.33" width="28.6667" height="7.33333"/>
+  <object id="3404" name="Ring wind turbine" type="prop" x="472.667" y="1495.33" width="20" height="39.3333"/>
   <object id="3405" name="Ring satellite dish" type="prop" x="509" y="1290" width="60" height="42"/>
-  <object id="3406" name="Ring ac unit" type="prop" x="435" y="1838" width="44" height="42"/>
-  <object id="3407" name="Ring container tall brown" type="prop" x="520" y="1754" width="66" height="42"/>
+  <object id="3406" name="Ring ac unit" type="prop" x="431" y="1846" width="50" height="34"/>
+  <object id="3407" name="Ring container tall brown" type="prop" x="514" y="1669.33" width="62.6667" height="122"/>
   <object id="3408" name="Ring warning sign" type="prop" x="418" y="1378" width="34" height="42"/>
   <object id="3409" name="Ring barrel wood" type="prop" x="549" y="1986" width="22" height="14"/>
-  <object id="3410" name="Ring water tower" type="prop" x="483" y="1647" width="124" height="42"/>
+  <object id="3410" name="Ring water tower" type="prop" x="478.333" y="1552.33" width="138" height="76"/>
   <object id="3413" name="Ring dumpster open" type="prop" x="438" y="873" width="54" height="42"/>
   <object id="3414" name="Ring dumpster green full" type="prop" x="547" y="931" width="47" height="42"/>
-  <object id="3417" name="Ring signpost 3" type="prop" x="2270" y="1026" width="34" height="42"/>
-  <object id="3419" name="Ring bench side" type="prop" x="1659" y="2323" width="27" height="14"/>
-  <object id="3422" name="Ring bush round" type="prop" x="1286" y="394" width="24" height="12"/>
-  <object id="3423" name="Ring bush round" type="prop" x="1046" y="536" width="24" height="12"/>
-  <object id="3430" name="Ring bush round" type="prop" x="508" y="1574" width="24" height="12"/>
+  <object id="3419" name="Ring bench side" type="prop" x="1659" y="2273.67" width="27" height="63.3333"/>
+  <object id="3423" name="Ring bush round" type="prop" x="1037.33" y="579.333" width="24" height="12"/>
   <object id="3431" name="Ring bush round" type="prop" x="480" y="1366" width="24" height="12"/>
   <object id="3433" name="Ring bush round" type="prop" x="322" y="930" width="24" height="12"/>
   <object id="3434" name="Ring bush round" type="prop" x="584" y="584" width="24" height="12"/>
@@ -3896,8 +3791,8 @@
   <object id="3448" name="Ring tree round small" type="tree" x="415" y="339" width="19" height="14"/>
   <object id="3449" name="Ring dead tree" type="tree" x="1970" y="331" width="19" height="14"/>
   <object id="3450" name="Ring tree round small" type="tree" x="1053" y="308" width="19" height="14"/>
-  <object id="3451" name="Ring tree round large" type="tree" x="320" y="1480" width="29" height="14"/>
-  <object id="3452" name="Ring tree round large" type="tree" x="1504" y="340" width="29" height="14"/>
+  <object id="3451" name="Ring tree round large" type="tree" x="326" y="1475.33" width="15.6667" height="18.6667"/>
+  <object id="3452" name="Ring tree round large" type="tree" x="1508" y="333.333" width="17.6667" height="14.6667"/>
   <object id="3453" name="Ring tree round large" type="tree" x="853" y="327" width="29" height="14"/>
   <object id="3455" name="Ring tree cone 2" type="tree" x="1214" y="327" width="19" height="14"/>
   <object id="3456" name="Ring tree round large 2" type="tree" x="2544" y="732" width="29" height="14"/>
@@ -3908,9 +3803,9 @@
   <object id="3463" name="Ring tree cone 2" type="tree" x="504" y="322" width="19" height="14"/>
   <object id="3466" name="Ring dead tree 2" type="tree" x="641" y="522" width="19" height="14"/>
   <object id="3468" name="Ring tree round small 2" type="tree" x="2273" y="2220" width="19" height="14"/>
-  <object id="3471" name="Ring dead tree large" type="tree" x="424" y="1218" width="38" height="14"/>
-  <object id="3474" name="Ring tree cone" type="tree" x="588" y="626" width="19" height="14"/>
-  <object id="3475" name="Ring dead tree small" type="tree" x="2104" y="2298" width="19" height="14"/>
+  <object id="3471" name="Ring dead tree large" type="tree" x="416" y="1194" width="58" height="28.6667"/>
+  <object id="3474" name="Ring tree cone" type="tree" x="639.333" y="644.667" width="19" height="14"/>
+  <object id="3475" name="Ring dead tree small" type="tree" x="2106.67" y="2298.67" width="19" height="14"/>
   <object id="3476" name="Ring bush round" type="prop" x="1236" y="2488" width="24" height="12"/>
   <object id="3477" name="Ring tree cone" type="tree" x="402" y="2088" width="19" height="14"/>
   <object id="3479" name="Ring tree round small" type="tree" x="2307" y="1856" width="19" height="14"/>
@@ -3920,7 +3815,56 @@
   <object id="3497" name="Ring bush round" type="prop" x="510" y="1237" width="24" height="12"/>
   <object id="3498" name="Ring planter dead" type="prop" x="2341" y="1038" width="15" height="14"/>
   <object id="3502" name="Ring bush round" type="prop" x="426" y="2065" width="24" height="12"/>
-  <object id="3504" name="Ring planter dead" type="prop" x="1824" y="2341" width="15" height="14"/>
+  <object id="3604" x="2550" y="1868.67">
+   <polygon points="0,0 0.666667,15.3333 20,16 20,-1.33333"/>
+  </object>
+  <object id="3605" x="2076" y="2346.67" width="20.6667" height="8.66667"/>
+  <object id="3606" x="1864.67" y="2347.33" width="22" height="8.66667"/>
+  <object id="3607" x="2262" y="2290" width="24.6667" height="11.3333"/>
+  <object id="3608" x="2310" y="2198" width="21.3333" height="12.6667"/>
+  <object id="3609" x="1570.67" y="2356" width="25.3333" height="11.3333"/>
+  <object id="3611" x="496" y="1628.67" width="94.6667" height="48"/>
+  <object id="3612" x="368" y="1302.67" width="29.3333" height="10.6667"/>
+  <object id="3613" x="656.667" y="949.333" width="30.6667" height="10"/>
+  <object id="3614" x="652" y="850.667" width="35.3333" height="11.3333"/>
+  <object id="3615" x="382.667" y="886.667" width="28" height="12"/>
+  <object id="3616" x="525.333" y="668.667" width="34.6667" height="9.33333"/>
+  <object id="3617" x="513.333" y="396.667" width="30" height="9.33333"/>
+  <object id="3618" x="372.667" y="476" width="32.6667" height="11.3333"/>
+  <object id="3619" x="844" y="365.333" width="30.6667" height="16.6667"/>
+  <object id="3620" x="866.667" y="550" width="123.333" height="88"/>
+  <object id="3621" x="882" y="789.333" width="29.3333" height="9.33333"/>
+  <object id="3622" x="1010" y="689.333" width="30" height="13.3333"/>
+  <object id="3623" x="1140" y="789.333" width="28.6667" height="10"/>
+  <object id="3624" x="1162" y="682" width="10.6667" height="17.3333"/>
+  <object id="3625" x="1081.33" y="488.667" width="82" height="32"/>
+  <object id="3626" x="1164.67" y="440.667" width="140" height="35.3333"/>
+  <object id="3627" x="1310" y="451.333" width="34.6667" height="48.6667"/>
+  <object id="3628" x="726.667" y="1069.33" width="15.3333" height="15.3333"/>
+  <object id="3629" x="888" y="1067.33" width="14.6667" height="16"/>
+  <object id="3630" x="2338" y="1268.67" width="160.667" height="123.333"/>
+  <object id="3631" x="2323.33" y="1442" width="28.6667" height="9.33333"/>
+  <object id="3632" x="2307.33" y="1504.67" width="54" height="23.3333"/>
+  <object id="3633" x="2464" y="1516" width="18.6667" height="19.3333"/>
+  <object id="3634" x="2492.67" y="1440.67" width="65.3333" height="31.3333"/>
+  <object id="3635" x="2311.33" y="1078.67" width="25.3333" height="8"/>
+  <object id="3637" x="2548.67" y="972.667" width="30" height="10.6667"/>
+  <object id="3638" x="2502.67" y="895.333" width="32" height="10"/>
+  <object id="3639" x="2468" y="804" width="29.3333" height="8"/>
+  <object id="3640" x="1352.67" y="567.333" width="113.333" height="57.3333"/>
+  <object id="3641" x="1296" y="724" width="32" height="10.6667"/>
+  <object id="3643" x="1718.67" y="720" width="18.6667" height="14"/>
+  <object id="3644" x="1636" y="780.667" width="24.6667" height="15.3333"/>
+  <object id="3645" x="1900" y="492" width="20.6667" height="18.6667"/>
+  <object id="3646" x="1830" y="710" width="16" height="20.6667"/>
+  <object id="3647" x="1838.67" y="788" width="34.6667" height="8"/>
+  <object id="3648" x="1778" y="756.667" width="32.6667" height="8.66667"/>
+  <object id="3649" x="2183.33" y="592.667" width="113.333" height="40"/>
+  <object id="3650" x="2472.22" y="523.227" width="22.0868" height="32.5281" rotation="0.920988"/>
+  <object id="3651" x="2258" y="714" width="26.6667" height="19.3333"/>
+  <object id="3655" x="2146.67" y="1712">
+   <polygon points="0,0 166.667,-1.33333 176,10.6667 175.333,52.6667 163.333,64.6667 117.333,68 107.333,94.6667 51.3333,98.6667 47.3333,222 78.6667,229.333 83.3333,290.667 136,292 148.667,322.667 172,328.667 176.667,411.333 148.667,420.667 134,444 85.3333,454 72.6667,482 -43.3333,484 -54.6667,513.333 -80,517.333 -82,572.667 -108,582 -116.667,606.667 -205.333,610 -225.333,576.667 -296.667,580 -313.333,552 -335.333,544.667 -344,488.667 -369.333,477.333 -379.333,450.667 -426,450 -436,478 -460.667,486.667 -471.333,512 -554.667,514.667 -564,538.667 -592.667,552 -601.333,577.333 -652,576 -670.667,547.333 -753.333,544.667 -758.667,526.667 -740.667,506 -718,492 -708,412 -685.333,404 -676.667,318 -653.333,311.333 -642.667,284 -620.667,279.333 -611.333,252.667 -586.667,245.333 -576,220 -526,216.667 -517.333,196 -511.333,188.667 -305.333,186.667 -292,156.667 -240,154.667 -228.667,125.333 -180,125.333 -164.667,94 -139.333,88 -132.667,60.6667 -80,60 -69.3333,30.6667 -16.6667,28.6667"/>
+  </object>
  </objectgroup>
  <objectgroup id="6" name="Building Footprints" visible="0">
   <object id="97" name="Ian Wand Building" type="building_footprint" x="795" y="1362">
