@@ -181,6 +181,11 @@ public class Goose extends Entity {
         return gooseAI.isChasing();
     }
 
+    // true if theres no wall in the way between this goose and the player
+    public boolean hasLineOfSight() {
+        return gooseAI.hasLineOfSight();
+    }
+
     public void renderDebug(ShapeRenderer shapes) {
         gooseAI.renderDebug(shapes);
     }

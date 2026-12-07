@@ -315,7 +315,8 @@ public class GooseAI {
         return facingDirection.dot(toPlayer) >= VISION_DOT_THRESHOLD;
     }
 
-    private boolean hasLineOfSight() {
+    // PatienceSystem uses this too now, geese were draining ur patience through walls which was so annoying
+    public boolean hasLineOfSight() {
         CollisionMap collision = goose.getCollision(); // <- I'm realising I'm calling this a lot, might be worth doing it once?
         if (collision == null) return true;
 
