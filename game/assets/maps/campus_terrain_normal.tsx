@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.12.2" name="campus_terrain_normal" tilewidth="32" tileheight="32" tilecount="560" columns="16">
- <image source="../combined_tilesets/campus_terrain_normal_32x32.png" width="512" height="1120"/>
+<tileset version="1.10" tiledversion="1.12.2" name="campus_terrain_normal" tilewidth="32" tileheight="32" tilecount="2016" columns="16">
+ <image source="../combined_tilesets/campus_terrain_normal_32x32.png" width="512" height="4032"/>
  <wangsets>
   <wangset name="Mud" type="corner" tile="135">
    <wangcolor name="Mud" color="#5c543a" tile="135" probability="1" />

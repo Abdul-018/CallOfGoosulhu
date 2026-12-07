@@ -20,9 +20,15 @@
   <image source="../props/bin_broken.png" width="32" height="32"/>
  </tile>
  <tile id="6">
+  <properties>
+   <property name="ground" type="bool" value="true"/>
+  </properties>
   <image source="../props/litter_can.png" width="32" height="32"/>
  </tile>
  <tile id="7">
+  <properties>
+   <property name="ground" type="bool" value="true"/>
+  </properties>
   <image source="../props/litter_paper.png" width="32" height="32"/>
  </tile>
  <tile id="8">
@@ -38,6 +44,9 @@
   <image source="../props/rubble_rocks.png" width="64" height="64"/>
  </tile>
  <tile id="12">
+  <properties>
+   <property name="ground" type="bool" value="true"/>
+  </properties>
   <image source="../props/pothole.png" width="64" height="64"/>
  </tile>
  <tile id="13">
