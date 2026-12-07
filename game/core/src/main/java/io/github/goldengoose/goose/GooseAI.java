@@ -143,7 +143,8 @@ public class GooseAI {
         }
 
         // Geese can no longer hear/see the player when they are hiding in the tall grass (isHidden())
-        boolean playerHidden = goose.getPlayer().isHidden();
+        // same goes for when theyre mid teleport
+        boolean playerHidden = goose.getPlayer().isHidden() || goose.getPlayer().isTeleporting();
         boolean detected = !playerHidden && (canSeePlayer() || canHearPlayer(true)) && hasLineOfSight();
 
         // TODO: Once we determine how player makes noise, replace true with variable:

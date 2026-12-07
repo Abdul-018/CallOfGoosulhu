@@ -18,11 +18,13 @@ public class PatienceSystem {
 
     private float patience = 1.0f;
 
-    public void update(float delta, List<Goose> geese) {
+    public void update(float delta, List<Goose> geese, boolean playerTeleporting) {
         // Patience scales with number of geese surrounding player
         float pressure = 0f;
 
         for (Goose goose : geese) {
+            // no patience loss mid teleport, ur invulnerable till the flash goes
+            if (playerTeleporting) break;
             if (goose.isTrapped()) continue;
             // if theres a wall in the way it shouldnt be able to hurt u, took me way too long to work out this was the bug
             if (!goose.hasLineOfSight()) continue;

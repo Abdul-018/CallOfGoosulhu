@@ -22,6 +22,10 @@ public class Assets {
     public static final String ELDER_SIGN = "elder_sign_sheet.png";
     public static final String PENTAGRAM_SPELL = "pentagram_spell.png";
     public static final String ELDER_SIGN_SPELL = "elder_sign_spell.png";
+    public static final String PORTAL_BLUE = "portal_blue_sheet.png";
+    public static final String PORTAL_ORANGE = "portal_orange_sheet.png";
+    public static final String PORTAL_SPELL_BLUE = "portal_spell_blue.png";
+    public static final String PORTAL_SPELL_ORANGE = "portal_spell_orange.png";
     public static final String SPELL_TOME = "spell_tome_w_writing.png";
     public static final String SPELL_TOME_EMPTY = "spell_tome.png";
     public static final String TUT_BUTTON = "tutorial-button.png";
@@ -66,6 +70,7 @@ public class Assets {
     public static final String SFX_SPLASH = "audio/sfx/bread_splash.wav";
     public static final String SFX_PORTAL_PULL = "pull.wav";
     public static final String SFX_PORTAL_OPEN = "audio/sfx/womanGasping.wav";
+    public static final String SFX_TELEPORT = "audio/sfx/teleport.wav";
 
 
     public static final String MUSIC_OUTSIDE = "audio/music/outside.wav";
@@ -105,7 +110,7 @@ public class Assets {
 
     private static final String[] SOUNDS = {
         SFX_PENTAGRAM_TRIGGER, SFX_SPELL_FAIL, SFX_ELDER_SIGN_SPELL, SFX_DISPENSER, SFX_BREAD_DISPENSED, SFX_DOOR, SFX_SPLASH,
-        SFX_PORTAL_OPEN, SFX_PORTAL_PULL
+        SFX_PORTAL_OPEN, SFX_PORTAL_PULL, SFX_TELEPORT
     };
 
     private static final String[] MUSIC_TRACKS = {
@@ -129,6 +134,10 @@ public class Assets {
         manager.load(ELDER_SIGN, Texture.class);
         manager.load(PENTAGRAM_SPELL, Texture.class);
         manager.load(ELDER_SIGN_SPELL, Texture.class);
+        manager.load(PORTAL_BLUE, Texture.class);
+        manager.load(PORTAL_ORANGE, Texture.class);
+        manager.load(PORTAL_SPELL_BLUE, Texture.class);
+        manager.load(PORTAL_SPELL_ORANGE, Texture.class);
         manager.load(SPELL_TOME, Texture.class);
         manager.load(SPELL_TOME_EMPTY, Texture.class);
         manager.load(BREAD_DISPENSER, TextureAtlas.class);

@@ -382,6 +382,11 @@ public class SpellTome {
                         (selectedSpell - 1 + spells.size()) % spells.size()
                     );
                     return true;
+                } else if (keycode == Input.Keys.UP || keycode == Input.Keys.DOWN) {
+                    // up/down picks the portal colour, only if portal is the one selected
+                    if (!(getSelectedSpell() instanceof PortalSpell portal)) return false;
+                    if (visible) portal.setColour(keycode == Input.Keys.UP ? Portal.Colour.BLUE : Portal.Colour.ORANGE);
+                    return true;
                 }
 
                 return false;
