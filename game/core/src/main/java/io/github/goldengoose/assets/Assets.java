@@ -42,6 +42,7 @@ public class Assets {
     public static final String DIFFICULTY_MENU = "difficulty-menu.png";
     public static final String PLAY_BUTTON = "play-button.png";
     public static final String QUIT_BUTTON = "quit-button.png";
+    public static final String INVENTORY_SLOT = "ui/inventory-slot.png";
 
     //---------------------------------------------------------------------------------//
     // ANIMATION

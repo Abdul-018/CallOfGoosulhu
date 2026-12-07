@@ -31,6 +31,7 @@ public class Hud implements Disposable {
     private final KeyCard keyCard;
     private final Texture[] vignettes;
     private final Texture damageVignette;
+    private final InventoryUi inventoryUi;
     private float secondsLeft, patience = 1f, clock;
     private boolean draining;
     private float damageStrength;
@@ -44,6 +45,7 @@ public class Hud implements Disposable {
         vignettes = new Texture[] {
             assets.getTexture(Assets.VIGNETTE_0), assets.getTexture(Assets.VIGNETTE_1), assets.getTexture(Assets.VIGNETTE_2) };
         damageVignette = makeDamageVignette();
+        inventoryUi = new InventoryUi(assets);
     }
 
     /** Call every frame while the game isn't paused. (FR_TIMER_COUNTDOWN) */
@@ -78,6 +80,8 @@ public class Hud implements Disposable {
 
         float glassY = height - margin - Hourglass.HEIGHT * pixel;
         hourglass.draw(batch, margin, glassY, pixel);
+        inventoryUi.draw(batch, 200, 200, pixel);
+
         int seconds = MathUtils.ceil(secondsLeft);
 
         if (secondsLeft <= 29f) {
