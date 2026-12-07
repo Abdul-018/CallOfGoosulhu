@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.util.Utilities;
+import com.badlogic.gdx.utils.ScreenUtils;
 
 /**
  * The tutorial book, opened with the ? button on the main menu and pause menu. Two pages covering
@@ -72,6 +73,7 @@ public class TutMenu {
         float x = (screenWidth - width) / 2f;
         float y = (screenHeight - height) / 2f;
 
+        ScreenUtils.clear(Color.BLACK);
         batch.draw(texture, x, y, width, height);
 
         float pageWidth = (PAGE_WIDTH - PAGE_PADDING * 2) * SCALE_X;
