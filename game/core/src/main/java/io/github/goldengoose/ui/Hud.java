@@ -80,7 +80,10 @@ public class Hud implements Disposable {
 
         float glassY = height - margin - Hourglass.HEIGHT * pixel;
         hourglass.draw(batch, margin, glassY, pixel);
-        inventoryUi.draw(batch, 200, 200, pixel);
+
+        for (int x = 0; x<5;x++){
+            inventoryUi.draw(batch, (x*180), 23, pixel);
+        }
 
         int seconds = MathUtils.ceil(secondsLeft);
 

@@ -16,14 +16,11 @@ public class InventoryUi implements Disposable {
     }
 
     public void draw(SpriteBatch batch, float x, float y, float pixel) {
-        for (int i = 0; i<Inventory.SIZE;i++){
-            batch.draw(inventorySlotTexture, x+WIDTH, y, WIDTH * pixel, HEIGHT * pixel);
-        }
-        
+        batch.draw(inventorySlotTexture, x, y, WIDTH*pixel, (HEIGHT * pixel) + 50);
     }
 
     @Override
     public void dispose() {
-        inventorySlotTexture.dispose();
+        //inventorySlotTexture.dispose();
     }
 }

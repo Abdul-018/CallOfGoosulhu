@@ -156,6 +156,7 @@ public class Assets {
         manager.load(DIFFICULTY_MENU, Texture.class);
         manager.load(PLAY_BUTTON, Texture.class);
         manager.load(QUIT_BUTTON, Texture.class);
+        manager.load(INVENTORY_SLOT, Texture.class);
         loadAudio();
         manager.finishLoading();
     }
