@@ -83,18 +83,21 @@ public class DifficultyMenu{
         float leftPageX = x + (LEFT_PAGE_X + PAGE_PADDING) * SCALE_X;
         float rightPageX = x + (PAGE_X + PAGE_PADDING) * SCALE_X;
 
+        layout.setText(titleFont, "Name", INK, pageWidth, Align.left, true);
+        titleFont.draw(batch, layout, leftPageX, pageTop-25);
 
-        layout.setText(titleFont, "Select a difficulty", INK, pageWidth, Align.center, true);
-        titleFont.draw(batch, layout, leftPageX, pageTop);
 
-        layout.setText(titleFont, "Easy", easyColor, pageWidth, Align.center, true);
+        layout.setText(titleFont, "Difficulty", INK, pageWidth, Align.left, true);
         titleFont.draw(batch, layout, rightPageX, pageTop-25);
 
-        layout.setText(titleFont, "Medium", mediumColor, pageWidth, Align.center, true);
+        layout.setText(titleFont, "Easy", easyColor, pageWidth, Align.left, true);
         titleFont.draw(batch, layout, rightPageX, pageTop-75);
 
-        layout.setText(titleFont, "Hard", hardColor, pageWidth, Align.center, true);
+        layout.setText(titleFont, "Medium", mediumColor, pageWidth, Align.left, true);
         titleFont.draw(batch, layout, rightPageX, pageTop-125);
+
+        layout.setText(titleFont, "Hard", hardColor, pageWidth, Align.left, true);
+        titleFont.draw(batch, layout, rightPageX, pageTop-175);
 
 
 
