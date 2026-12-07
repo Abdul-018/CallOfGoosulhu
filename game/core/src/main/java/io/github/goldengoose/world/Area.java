@@ -116,6 +116,7 @@ public class Area implements Disposable {
         world.renderGround(batch);
         Player player = world.getPlayer();
         depthRenderer.setGrassFade(player.getPosition().x + player.getWidth() / 2f, player.getPosition().y, grassStrength);
+        depthRenderer.setCoverFocus(player.getPosition().x, player.getPosition().y, player.getWidth(), player.getHeight(), player.getSortY());
         depthRenderer.render(batch, world.getDepthEntities(), view);
         batch.end();
 

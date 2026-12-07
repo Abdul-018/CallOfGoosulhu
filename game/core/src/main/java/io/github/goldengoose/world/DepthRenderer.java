@@ -21,12 +21,23 @@ import java.util.Map;
 
 /** Draws the map's tall objects and the entities in depth order, so whatever is lower on screen is in front. */
 public class DepthRenderer {
-    private record YSortedTile(TiledMapTile tile, float x, float y, float scaleX, float scaleY, boolean flipX, boolean flipY, float sortY, boolean grassLayer) {}
+    private record YSortedTile(TiledMapTile tile, float x, float y, float scaleX, float scaleY, boolean flipX, boolean flipY, float sortY, boolean grassLayer, int group) {}
 
     // Tiles that are not sorted based on Y
     private final int[] flatLayers;
     // Tiles that are sorted based on Y, duh
     private final List<YSortedTile> ySortedTiles = new ArrayList<>();
+
+    // Things the player can walk behind: a prop, or one column of tiles. Each is {x0, y0, x1, y1, lowest sortY, 1 if tiles}
+    private final List<float[]> groups = new ArrayList<>();
+    private boolean[] covering = new boolean[0];
+    // How see-through anything in front of the player is drawn
+    private static final float COVER_ALPHA = 0.5f;
+    // Tile objects are drawn a column at a time, so look this far either side of the player to catch the whole tree
+    private static final float TILE_COVER_MARGIN = 32f;
+    private final Rectangle coverFocus = new Rectangle();
+    private float coverSortY;
+    private boolean coverActive = false;
     // Grass within this distance of the player is as transparent as it gets
     private static final float GRASS_FADE_INNER = 25f;
     // Grass further away from the player than this is solid;
@@ -81,12 +92,14 @@ public class DepthRenderer {
                 }
                 int base = y;
                 float sortY = base * th + gapAtBottom(layer, x, base);
+                int group = groups.size();
                 while (y < layer.getHeight() && layer.getCell(x, y) != null) {
                     TiledMapTileLayer.Cell cell = layer.getCell(x, y);
                     ySortedTiles.add(new YSortedTile(cell.getTile(), x * tw, y * th, 1f, 1f,
-                        cell.getFlipHorizontally(), cell.getFlipVertically(), sortY, grassLayer));
+                        cell.getFlipHorizontally(), cell.getFlipVertically(), sortY, grassLayer, group));
                     y++;
                 }
+                groups.add(new float[] {x * tw, base * th, (x + 1) * tw, y * th, sortY, 1f});
             }
         }
     }
@@ -96,10 +109,41 @@ public class DepthRenderer {
             if (!(object instanceof TiledMapTileMapObject prop)) continue;
 
             TiledMapTile tile = prop.getTile();
+            // Flat things on the floor (stones, litter, holes) are always drawn under everyone
+            if (tile.getProperties().get("ground", false, Boolean.class)) {
+                ySortedTiles.add(new YSortedTile(tile, prop.getX(), prop.getY(), prop.getScaleX(), prop.getScaleY(),
+                    prop.isFlipHorizontally(), prop.isFlipVertically(), Float.POSITIVE_INFINITY, false, -1));
+                continue;
+            }
             float sortOffset = tile.getProperties().get("sortOffset", 0f, Float.class);
+            float sortY = prop.getY() + sortOffset;
+            TextureRegion region = tile.getTextureRegion();
+            float w = region.getRegionWidth() * prop.getScaleX();
+            float h = region.getRegionHeight() * prop.getScaleY();
 
+            int group = groups.size();
+            groups.add(new float[] {prop.getX(), prop.getY(), prop.getX() + w, prop.getY() + h, sortY, 0f});
             ySortedTiles.add(new YSortedTile(tile, prop.getX(), prop.getY(), prop.getScaleX(), prop.getScaleY(),
-                prop.isFlipHorizontally(), prop.isFlipVertically(), prop.getY() + sortOffset, false));
+                prop.isFlipHorizontally(), prop.isFlipVertically(), sortY, false, group));
+        }
+    }
+
+    /** Where the player is drawn; anything drawn over them becomes see-through so they can be seen behind it. */
+    public void setCoverFocus(float x, float y, float width, float height, float sortY) {
+        coverFocus.set(x, y, width, height);
+        coverSortY = sortY;
+        coverActive = true;
+    }
+
+    private void updateCovering() {
+        if (covering.length != groups.size()) covering = new boolean[groups.size()];
+        for (int i = 0; i < groups.size(); i++) {
+            float[] g = groups.get(i);
+            float margin = g[5] > 0f ? TILE_COVER_MARGIN : 0f;
+            covering[i] = coverActive
+                && g[4] < coverSortY
+                && g[0] < coverFocus.x + coverFocus.width + margin && g[2] > coverFocus.x - margin
+                && g[1] < coverFocus.y + coverFocus.height && g[3] > coverFocus.y;
         }
     }
 
@@ -131,6 +175,7 @@ public class DepthRenderer {
     /** Draws y sorted tiles and entities */
     public void render(SpriteBatch batch, List<Entity> entities, Rectangle view) {
         entities.sort((a, b) -> Float.compare(b.getSortY(), a.getSortY()));
+        updateCovering();
 
         int next = 0;
         for (YSortedTile tile : ySortedTiles) {
@@ -170,6 +215,14 @@ public class DepthRenderer {
                 return;
             }
 
+        }
+
+        // In front of the player and over them: draw it see-through
+        if (!tile.grassLayer() && tile.group() >= 0 && covering[tile.group()]) {
+            batch.setColor(1f, 1f, 1f, COVER_ALPHA);
+            batch.draw(region, x, y, width, height);
+            batch.setColor(1f, 1f, 1f, 1f);
+            return;
         }
 
         batch.draw(region, x, y, width, height);
