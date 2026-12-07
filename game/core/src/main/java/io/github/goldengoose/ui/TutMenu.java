@@ -73,6 +73,7 @@ public class TutMenu {
         float x = (screenWidth - width) / 2f;
         float y = (screenHeight - height) / 2f;
 
+        batch.flush();
         ScreenUtils.clear(Color.BLACK);
         batch.draw(texture, x, y, width, height);
 
@@ -112,15 +113,6 @@ public class TutMenu {
             String mechanics = "Tall Grass:\n\nPrevents you from being spotted by geese\n\n\nMud Puddles:\n\nSlows player movement speed";
             layout.setText(bodyFont, mechanics, INK, pageWidth, Align.left, true);
             bodyFont.draw(batch, layout, leftPageX, (leftBodyTop + pageBottom + layout.height) / 2f);
-
-            //layout.setText(titleFont, "Watch Out!", INK, pageWidth, Align.center, true);
-            //titleFont.draw(batch, layout, rightPageX, pageTop);
-            //float rightBodyTop = pageTop - layout.height - 6f;
-
-            //String warnings = "Patience:\nDepletes when geese are nearby\nIf it runs out you turn into a goose!\n\nTimer:\nYou have 5 minutes to find the escape portal!";
-            //layout.setText(bodyFont, warnings, INK, pageWidth, Align.left, true);
-            //float warning_text_y =  ((rightBodyTop + pageBottom + layout.height) / 2f)+65;
-            //bodyFont.draw(batch, layout, rightPageX, warning_text_y);
 
             arrowFont.setColor(INK);
             arrowFont.draw(batch, "<<<", x + 5f * SCALE_X, y + 10f * SCALE_Y, pageWidth, Align.left, false);

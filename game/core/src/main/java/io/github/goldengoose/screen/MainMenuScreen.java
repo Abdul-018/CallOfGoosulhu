@@ -85,8 +85,7 @@ public class MainMenuScreen implements Screen {
         }
 
         Label title = new Label("Call of Goosulhu", UiStyles.label(menuFont));
-        //TextButton playButton = new TextButton("PLAY", UiStyles.button(menuFont));
-        //TextButton quitButton = new TextButton("QUIT", UiStyles.button(menuFont));
+        
         Texture tutTexture = new Texture(Gdx.files.internal(TUT_BUTTON));
         tutTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         Texture diffTexture = new Texture(Gdx.files.internal(DIFF_BUTTON));
@@ -133,15 +132,24 @@ public class MainMenuScreen implements Screen {
         tutorialControls.setFillParent(true);
         tutorialControls.bottom();
 
+        difficultyActor.setSize(0, 0);
+        Table difficultyControls = new Table();
+        difficultyControls.setFillParent(true);
+        difficultyControls.bottom();
+
         TextButton backButton = new TextButton("BACK", UiStyles.button(menuFont));
         tutorialControls.add(backButton).padBottom(20);
+        difficultyControls.add(backButton).padBottom(20);
         tutorialControls.setVisible(false);
+        difficultyControls.setVisible(false);
 
         backButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 tutMenu.setOpen(false);
+                difficultyMenu.setOpen(false);
                 tutorialControls.setVisible(false);
+                difficultyControls.setVisible(false);
             }
         });
 
@@ -156,6 +164,7 @@ public class MainMenuScreen implements Screen {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 difficultyMenu.setOpen(true);
+                difficultyControls.setVisible(true);
             }
         });
         
@@ -177,8 +186,6 @@ public class MainMenuScreen implements Screen {
         mainTable.setFillParent(true);
         mainTable.add(title).colspan(2).expandY().top().padTop(6);
         mainTable.row();
-        //mainTable.add(playButton).padBottom(10);
-        //mainTable.add(quitButton).padBottom(10);
 
         Texture bgTexture = new Texture(Gdx.files.internal(Assets.TITLE_SCREEN));
         bgTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
@@ -212,6 +219,7 @@ public class MainMenuScreen implements Screen {
         stage.addActor(tutorialActor);
         stage.addActor(difficultyActor);
         stage.addActor(tutorialControls);
+        stage.addActor(difficultyControls);
     }
 
     @Override

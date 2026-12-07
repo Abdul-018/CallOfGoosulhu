@@ -72,6 +72,7 @@ public class DifficultyMenu{
         float x = (screenWidth - width) / 2f;
         float y = (screenHeight - height) / 2f;
 
+        batch.flush();
         ScreenUtils.clear(Color.BLACK);
         batch.draw(texture, x, y, width, height);
 
