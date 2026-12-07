@@ -137,21 +137,30 @@ public class MainMenuScreen implements Screen {
         difficultyControls.setFillParent(true);
         difficultyControls.bottom();
 
-        TextButton backButton = new TextButton("BACK", UiStyles.button(menuFont));
-        tutorialControls.add(backButton).padBottom(20);
-        difficultyControls.add(backButton).padBottom(20);
+        TextButton tutorialBackButton = new TextButton("BACK", UiStyles.button(menuFont));
+        TextButton difficultyBackButton = new TextButton("BACK", UiStyles.button(menuFont));
+
+        tutorialControls.add(tutorialBackButton).padBottom(20);
+        difficultyControls.add(difficultyBackButton).padBottom(20);
         tutorialControls.setVisible(false);
         difficultyControls.setVisible(false);
 
-        backButton.addListener(new ChangeListener() {
+        tutorialBackButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 tutMenu.setOpen(false);
-                difficultyMenu.setOpen(false);
                 tutorialControls.setVisible(false);
+            }
+        });
+
+        difficultyBackButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                difficultyMenu.setOpen(false);
                 difficultyControls.setVisible(false);
             }
         });
+        
 
         tutButton.addListener(new ChangeListener() {
             @Override
