@@ -20,6 +20,8 @@ import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.ui.UiStyles;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.assets.CogFonts;
+import io.github.goldengoose.player.Inventory;
+
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import static io.github.goldengoose.assets.Assets.TUT_BUTTON;
@@ -61,6 +63,8 @@ public class MainMenuScreen implements Screen {
     private DifficultyMenu difficultyMenu;
     private ImageButton playButton;
     private ImageButton quitButton;
+
+
 
     public MainMenuScreen(final Cog game) {
         this.game = game;

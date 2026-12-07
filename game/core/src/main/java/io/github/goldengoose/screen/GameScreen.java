@@ -26,6 +26,7 @@ import io.github.goldengoose.world.*;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.graphics.Color;
+import io.github.goldengoose.player.Inventory;
 
 /**
  * UR_WIN: "The player must get to the escape portal by dispersing the obstructing geese, before the timer ends, to win." (See portal)
@@ -59,6 +60,8 @@ public class GameScreen implements Screen {
     private final Rectangle viewRect = new Rectangle();
     private final GameSession session;
     private final TentacleFade tentacleFade;
+
+    private final Inventory inventory;
     //private final DifficultyMenu difficultyMenu;
 
     private boolean paused = true;
@@ -78,6 +81,7 @@ public class GameScreen implements Screen {
         hud = new Hud(game.assets, 5 * 60);
         tentacleFade = new TentacleFade(game.assets);
 
+        inventory = new Inventory();
         //difficultyMenu = new DifficultyMenu(game.assets.getTexture(Assets.DIFFICULTY_MENU));
 
         multiplexer.addProcessor(pauseMenu.getStage());
@@ -107,6 +111,16 @@ public class GameScreen implements Screen {
             debug = !debug;
             session.setDebug(debug);
         }
+
+        if(Gdx.input.isKeyJustPressed(Input.Keys.SPACE)){
+            inventory.cycleInventory();
+        }
+
+        if(Gdx.input.isButtonJustPressed(Input.Buttons.RIGHT)){
+            System.out.println("USED");
+            //Do item action
+        }
+
 
         if (!paused) {
             session.update(delta);
