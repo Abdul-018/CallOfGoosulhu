@@ -9,14 +9,20 @@ public class InventoryUi implements Disposable {
     public static final int WIDTH = 50, HEIGHT = 33;
 
     private final Texture inventorySlotTexture;
+    private final Texture inventorySlotSelectedTexture;
 
     public InventoryUi(Assets assets) {
         inventorySlotTexture = assets.getTexture(Assets.INVENTORY_SLOT);
+        inventorySlotSelectedTexture = assets.getTexture(Assets.INVENTORY_SLOT_SELECTED);
         
     }
 
     public void draw(SpriteBatch batch, float x, float y, float pixel) {
         batch.draw(inventorySlotTexture, x, y, WIDTH*pixel, (HEIGHT * pixel) + 50);
+    }
+
+    public void drawSelected(SpriteBatch batch, float x, float y, float pixel) {
+        batch.draw(inventorySlotSelectedTexture, x, y, WIDTH*pixel, (HEIGHT * pixel) + 50);
     }
 
     @Override
