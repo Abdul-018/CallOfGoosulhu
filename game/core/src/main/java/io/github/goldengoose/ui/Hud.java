@@ -12,6 +12,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.spells.SpellTome;
 import io.github.goldengoose.world.KeyState;
+import io.github.goldengoose.player.Inventory;
 
 /** Hourglass timer, patience ring and vignette. (UR_GAME_TIMER, UR_PATIENCE) */
 public class Hud implements Disposable {
@@ -81,8 +82,12 @@ public class Hud implements Disposable {
         float glassY = height - margin - Hourglass.HEIGHT * pixel;
         hourglass.draw(batch, margin, glassY, pixel);
 
-        for (int x = 0; x<5;x++){
-            inventoryUi.draw(batch, (x*180), 23, pixel);
+        for (int x = 0; x<Inventory.SIZE;x++){
+            if (x != Inventory.currentItemIndex){
+                inventoryUi.draw(batch, (x*180), 23, pixel);
+            }else{
+                inventoryUi.drawSelected(batch, (x*180), 23, pixel);
+            }
         }
 
         int seconds = MathUtils.ceil(secondsLeft);

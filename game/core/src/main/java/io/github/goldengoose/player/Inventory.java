@@ -5,6 +5,7 @@ import java.util.ArrayList;
 public class Inventory {
     
     public static final int SIZE = 5;
+    public static int currentItemIndex = 0;
 
     private ArrayList<String> inventory;
 
@@ -40,9 +41,9 @@ public class Inventory {
         }
     }
 
-    public String getItem(int index){
-        if (index <= SIZE && inventory.get(index) != null){
-            return inventory.get(index);
+    public String getItem(){
+        if (currentItemIndex <= SIZE && !isEmpty() &&inventory.get(currentItemIndex) != null){
+            return inventory.get(currentItemIndex);
         }else{
             return null;
         }
@@ -52,6 +53,14 @@ public class Inventory {
         for (String x : inventory){
             System.out.println(x);
         }
+    }
+
+    public void cycleInventory(){
+        currentItemIndex += 1;
+        if (currentItemIndex >= SIZE){
+            currentItemIndex-=SIZE;
+        }
+
     }
 }
 
