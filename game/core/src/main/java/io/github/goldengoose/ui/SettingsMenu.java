@@ -15,9 +15,12 @@ import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.util.Utilities;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField;
+import io.github.goldengoose.player.Player;
 
-
-public class DifficultyMenu{
+public class SettingsMenu{
     private static final float REFERENCE_WIDTH = 800f;
     private static final float SCALE_X = 6f;
     private static final float SCALE_Y = 4.5f;
@@ -29,9 +32,10 @@ public class DifficultyMenu{
     private static final float LEFT_PAGE_X = 12f;
     private static final Color INK = new Color(0.23f, 0.15f, 0.2f, 1f);
     private static final Color SELECTED = new Color(219, 25, 25, 1f);
+    private static final Color TEXT_BOX_COLOR = new Color(0.5412f, 0.3922f, 0.1804f,.75f);
 
 
-    private final BitmapFont titleFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 22);
+    private final BitmapFont titleFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 30);
     private final GlyphLayout layout = new GlyphLayout();
 
     private final Texture texture;
@@ -41,8 +45,16 @@ public class DifficultyMenu{
     private Color mediumColor;
     private Color hardColor;
 
-    public DifficultyMenu(Texture texture) {
+    private Stage stage;
+    private Skin skin;
+    private TextField textField;
+
+    public SettingsMenu(Texture texture) {
         this.texture = texture;
+        stage = new Stage();
+        skin = new Skin(Gdx.files.internal("uiskin.json"));
+        textField = new TextField("", skin);
+
     }
 
     public void setOpen(boolean open) {
@@ -76,28 +88,45 @@ public class DifficultyMenu{
         ScreenUtils.clear(Color.BLACK);
         batch.draw(texture, x, y, width, height);
 
-        float pageWidth = (PAGE_WIDTH - PAGE_PADDING * 2) * SCALE_X;
-        float pageTop = y + (PAGE_Y + PAGE_HEIGHT - PAGE_PADDING) * SCALE_Y;
+        float pageWidth = 100+(PAGE_WIDTH - PAGE_PADDING * 2) * SCALE_X;
+        float pageTop = 200+y + (PAGE_Y + PAGE_HEIGHT - PAGE_PADDING) * SCALE_Y;
         float pageBottom = y + (PAGE_Y + PAGE_PADDING) * SCALE_Y;
 
-        float leftPageX = x + (LEFT_PAGE_X + PAGE_PADDING) * SCALE_X;
-        float rightPageX = x + (PAGE_X + PAGE_PADDING) * SCALE_X;
+        float leftPageX = 100+x + (LEFT_PAGE_X + PAGE_PADDING) * SCALE_X;
+        float rightPageX = 250+x + (PAGE_X + PAGE_PADDING) * SCALE_X;
 
-        layout.setText(titleFont, "Name", INK, pageWidth, Align.left, true);
-        titleFont.draw(batch, layout, leftPageX, pageTop-25);
+        layout.setText(titleFont, "Name", INK, pageWidth, Align.center, true);
+        titleFont.draw(batch, layout, leftPageX, pageTop);
 
+        textField.setPosition(leftPageX +25, pageTop-100);
+        
+        textField.setColor(TEXT_BOX_COLOR);
+        textField.setSize(200,50);
 
-        layout.setText(titleFont, "Difficulty", INK, pageWidth, Align.left, true);
-        titleFont.draw(batch, layout, rightPageX, pageTop-25);
+        textField.setTextFieldListener((textField,c)->{
+            if (c=='\n'){
+                stage.setKeyboardFocus(null);
+                System.out.println(Player.name);
+            }
+        });
+
+        stage.addActor(textField);
+        Gdx.input.setInputProcessor(stage);
+
+        stage.act(Gdx.graphics.getDeltaTime());
+        stage.draw();
+
+        layout.setText(titleFont, "Difficulty", INK, pageWidth, Align.center, true);
+        titleFont.draw(batch, layout, rightPageX, pageTop);
 
         layout.setText(titleFont, "Easy", easyColor, pageWidth, Align.left, true);
-        titleFont.draw(batch, layout, rightPageX, pageTop-75);
+        titleFont.draw(batch, layout, rightPageX, pageTop-100);
 
         layout.setText(titleFont, "Medium", mediumColor, pageWidth, Align.left, true);
-        titleFont.draw(batch, layout, rightPageX, pageTop-125);
+        titleFont.draw(batch, layout, rightPageX, pageTop-150);
 
         layout.setText(titleFont, "Hard", hardColor, pageWidth, Align.left, true);
-        titleFont.draw(batch, layout, rightPageX, pageTop-175);
+        titleFont.draw(batch, layout, rightPageX, pageTop-200);
 
 
 
@@ -118,10 +147,15 @@ public class DifficultyMenu{
             mediumColor = INK;
             hardColor = SELECTED;
         }
+
+        String nameInput = textField.getText();
+        Player.changeName(nameInput);
     }
 
     public void dispose() {
         titleFont.dispose();
+        stage.dispose();
+        skin.dispose();
     }
 
 }

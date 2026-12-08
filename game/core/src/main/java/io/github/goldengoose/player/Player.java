@@ -68,7 +68,7 @@ public class Player extends Entity {
     private AudioManager audio;
     private int lastFrameIndex = -1;
 
-    public String name;
+    public static String name;
 
     public Player(Texture texture) {
         this.texture = texture;
@@ -208,7 +208,7 @@ public class Player extends Entity {
         return transformed ? gooseSprite.getRegionHeight() : DRAW_HEIGHT;
     }
 
-    public void changeName(String newName){
-        this.name = newName;
+    public static void changeName(String newName){
+        name = newName;
     }
 }
