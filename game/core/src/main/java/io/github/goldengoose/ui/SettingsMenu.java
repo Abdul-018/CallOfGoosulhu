@@ -142,7 +142,7 @@ public class SettingsMenu{
         layout.setText(titleFont, "Hard", hardColor, pageWidth, Align.left, true);
         titleFont.draw(batch, layout, rightPageX, pageTop-200);
 
-        layout.setText(titleFont, "Esc to go back", hardColor, pageWidth, Align.center, true);
+        layout.setText(titleFont, "Esc to go back", INK, pageWidth, Align.center, true);
         titleFont.draw(batch, layout, 500, pageTop-450);
     }
 

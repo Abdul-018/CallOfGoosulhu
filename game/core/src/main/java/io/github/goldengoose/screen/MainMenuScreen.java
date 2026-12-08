@@ -246,7 +246,7 @@ public class MainMenuScreen implements Screen {
     public void render(float delta) {
         ScreenUtils.clear(Color.BLACK);
         hover(tutButton);
-        hover(diffButton);
+        hover(settingsButton);
         hover(playButton);
         hover(quitButton);
         stage.act(delta);
