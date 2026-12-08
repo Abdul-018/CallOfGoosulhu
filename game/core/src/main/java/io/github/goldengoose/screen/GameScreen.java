@@ -108,6 +108,8 @@ public class GameScreen implements Screen {
             paused = !paused;
             pauseMenu.setVisible(paused);
             pauseMenu.closeTutorial();
+            // help page hides the spell book so put it back
+            session.getSpellTome().setVisible(true);
         }
         if ((paused == tomeOpen) && InputManager.tome()) {
             tomeOpen = !tomeOpen;
