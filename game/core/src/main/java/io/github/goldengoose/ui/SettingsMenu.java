@@ -13,12 +13,14 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.world.GameSession;
+import io.github.goldengoose.world.GameSession.Difficulty;
 import io.github.goldengoose.util.Utilities;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import io.github.goldengoose.player.Player;
+import io.github.goldengoose.screen.MainMenuScreen;
 
 public class SettingsMenu{
     private static final float REFERENCE_WIDTH = 800f;
@@ -48,17 +50,32 @@ public class SettingsMenu{
     private Stage stage;
     private Skin skin;
     private TextField textField;
+    
+    private MainMenuScreen mainMenu;
 
-    public SettingsMenu(Texture texture) {
+    public SettingsMenu(Texture texture, MainMenuScreen mainMenu) {
         this.texture = texture;
+        this.mainMenu = mainMenu;
+
         stage = new Stage();
         skin = new Skin(Gdx.files.internal("uiskin.json"));
         textField = new TextField("", skin);
+
+        stage.addActor(textField);
 
     }
 
     public void setOpen(boolean open) {
         this.open = open;
+
+        if (open){
+            Gdx.input.setInputProcessor(stage);
+        }else{
+            stage.setKeyboardFocus(null);
+            Gdx.input.setInputProcessor(mainMenu.stage);
+            System.out.println(Player.name);
+            System.out.println(GameSession.difficulty);
+        }
     }
 
     public boolean isOpen() {
@@ -68,6 +85,13 @@ public class SettingsMenu{
     public void draw(SpriteBatch batch, Viewport hud) {
 
         if (!open) return;
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)){
+            setOpen(false);
+
+            return;
+        }
+
 
         update();
 
@@ -103,16 +127,6 @@ public class SettingsMenu{
         textField.setColor(TEXT_BOX_COLOR);
         textField.setSize(200,50);
 
-        textField.setTextFieldListener((textField,c)->{
-            if (c=='\n'){
-                stage.setKeyboardFocus(null);
-                System.out.println(Player.name);
-            }
-        });
-
-        stage.addActor(textField);
-        Gdx.input.setInputProcessor(stage);
-
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
 
@@ -128,8 +142,8 @@ public class SettingsMenu{
         layout.setText(titleFont, "Hard", hardColor, pageWidth, Align.left, true);
         titleFont.draw(batch, layout, rightPageX, pageTop-200);
 
-
-
+        layout.setText(titleFont, "Esc to go back", hardColor, pageWidth, Align.center, true);
+        titleFont.draw(batch, layout, 500, pageTop-450);
     }
 
     public void update(){
@@ -150,6 +164,13 @@ public class SettingsMenu{
 
         String nameInput = textField.getText();
         Player.changeName(nameInput);
+
+        textField.setTextFieldListener((textField,c)->{
+            if (c=='\n'){
+                stage.setKeyboardFocus(null);
+            }
+        });
+
     }
 
     public void dispose() {

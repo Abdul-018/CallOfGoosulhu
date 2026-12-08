@@ -21,6 +21,7 @@ import io.github.goldengoose.ui.UiStyles;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.player.Inventory;
+import io.github.goldengoose.player.Player;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
@@ -52,7 +53,7 @@ public class MainMenuScreen implements Screen {
 
     final Cog game;
 
-    private Stage stage;
+    public Stage stage;
     private BitmapFont menuFont;
     private TutMenu tutMenu;
     private Actor tutorialActor;
@@ -107,7 +108,7 @@ public class MainMenuScreen implements Screen {
         Texture emptyTomeTexture = new Texture(Gdx.files.internal(Assets.SPELL_TOME_EMPTY));
 
         tutMenu = new TutMenu(emptyTomeTexture);
-        SettingsMenu = new SettingsMenu(emptyTomeTexture);
+        SettingsMenu = new SettingsMenu(emptyTomeTexture,this);
 
         tutorialActor = new Actor() {
             @Override
@@ -125,7 +126,6 @@ public class MainMenuScreen implements Screen {
                         GameSession.cycleDifficulty();
                     }
                     SettingsMenu.draw((SpriteBatch) batch, stage.getViewport());
-
                 }
             }
         };
@@ -136,17 +136,17 @@ public class MainMenuScreen implements Screen {
         tutorialControls.bottom();
 
         settingsActor.setSize(0, 0);
-        Table settingsControls = new Table();
-        settingsControls.setFillParent(true);
-        settingsControls.bottom();
+        //Table settingsControls = new Table();
+        //settingsControls.setFillParent(true);
+        //settingsControls.bottom();
 
         TextButton tutorialBackButton = new TextButton("BACK", UiStyles.button(menuFont));
-        TextButton settingsBackButton = new TextButton("BACK", UiStyles.button(menuFont));
+        //TextButton settingsBackButton = new TextButton("BACK", UiStyles.button(menuFont));
 
         tutorialControls.add(tutorialBackButton).padBottom(20);
-        settingsControls.add(settingsBackButton).padBottom(20);
+        //settingsControls.add(settingsBackButton).padBottom(20);
         tutorialControls.setVisible(false);
-        settingsControls.setVisible(false);
+        //settingsControls.setVisible(false);
 
         tutorialBackButton.addListener(new ChangeListener() {
             @Override
@@ -156,13 +156,14 @@ public class MainMenuScreen implements Screen {
             }
         });
 
-        settingsBackButton.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                SettingsMenu.setOpen(false);
-                settingsControls.setVisible(false);
-            }
-        });
+        // settingsBackButton.addListener(new ChangeListener() {
+        //     @Override
+        //     public void changed(ChangeEvent event, Actor actor) {
+        //         SettingsMenu.setOpen(false);
+        //         settingsControls.setVisible(false);
+        //         System.out.println(Player.name);
+        //     }
+        // });
         
 
         tutButton.addListener(new ChangeListener() {
@@ -176,7 +177,7 @@ public class MainMenuScreen implements Screen {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 SettingsMenu.setOpen(true);
-                settingsControls.setVisible(true);
+                //settingsControls.setVisible(true);
             }
         });
         
@@ -231,7 +232,7 @@ public class MainMenuScreen implements Screen {
         stage.addActor(tutorialActor);
         stage.addActor(tutorialControls);
         stage.addActor(settingsActor);
-        stage.addActor(settingsControls);
+        //stage.addActor(settingsControls);
     }
 
     @Override
