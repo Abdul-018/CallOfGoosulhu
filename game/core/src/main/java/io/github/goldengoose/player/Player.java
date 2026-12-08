@@ -70,10 +70,13 @@ public class Player extends Entity {
     private AudioManager audio;
     private int lastFrameIndex = -1;
 
+    public static String name;
+
     public Player(Texture texture) {
         this.texture = texture;
         idleAnimations = createRowAnimations(texture, IDLE_ROW, IDLE_FRAME_TIME);
         walkAnimations = createRowAnimations(texture, WALK_ROW, WALK_FRAME_TIME);
+        name = "new_player";
     }
 
     /**
@@ -223,5 +226,9 @@ public class Player extends Entity {
     @Override
     public float getHeight() {
         return transformed ? gooseSprite.getRegionHeight() : DRAW_HEIGHT;
+    }
+
+    public static void changeName(String newName){
+        name = newName;
     }
 }
