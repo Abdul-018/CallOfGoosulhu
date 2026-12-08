@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.spells.SpellTome;
+import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.KeyState;
 import io.github.goldengoose.player.Inventory;
 
@@ -37,6 +38,8 @@ public class Hud implements Disposable {
     private boolean draining;
     private float damageStrength;
 
+    private final DifficultyOverlay difficultyOverlay;
+
     public Hud(Assets assets, float totalSeconds) {
         this.totalSeconds = totalSeconds;
         secondsLeft = totalSeconds;
@@ -47,6 +50,9 @@ public class Hud implements Disposable {
             assets.getTexture(Assets.VIGNETTE_0), assets.getTexture(Assets.VIGNETTE_1), assets.getTexture(Assets.VIGNETTE_2) };
         damageVignette = makeDamageVignette();
         inventoryUi = new InventoryUi(assets);
+        
+        difficultyOverlay = new DifficultyOverlay(assets);
+
     }
 
     /** Call every frame while the game isn't paused. (FR_TIMER_COUNTDOWN) */
@@ -108,6 +114,17 @@ public class Hud implements Disposable {
         float cardX = tome.getRight(viewport) - KeyCard.WIDTH * cardPixel;
         float cardY = tome.getTop(viewport) + 2 * cardPixel;   // 2 tome pixels of padding
         keyCard.draw(batch, keyState, cardX, cardY, cardPixel);
+
+        if (GameSession.difficulty == GameSession.Difficulty.EASY){
+            difficultyOverlay.drawEasy(batch);
+        }else if (GameSession.difficulty == GameSession.Difficulty.MEDIUM){
+            difficultyOverlay.drawMedium(batch);
+        }else{
+            difficultyOverlay.drawHard(batch);
+        }
+
+
+
         batch.end();
     }
 
