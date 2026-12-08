@@ -115,12 +115,14 @@ public class Hud implements Disposable {
         float cardY = tome.getTop(viewport) + 2 * cardPixel;   // 2 tome pixels of padding
         keyCard.draw(batch, keyState, cardX, cardY, cardPixel);
 
+        float iconSize = Hourglass.WIDTH * pixel;
+        float iconY = glassY - pixel - font.getLineHeight() - margin - iconSize;
         if (GameSession.difficulty == GameSession.Difficulty.EASY){
-            difficultyOverlay.drawEasy(batch);
+            difficultyOverlay.drawEasy(batch, margin, iconY, iconSize);
         }else if (GameSession.difficulty == GameSession.Difficulty.MEDIUM){
-            difficultyOverlay.drawMedium(batch);
+            difficultyOverlay.drawMedium(batch, margin, iconY, iconSize);
         }else{
-            difficultyOverlay.drawHard(batch);
+            difficultyOverlay.drawHard(batch, margin, iconY, iconSize);
         }
 
 
