@@ -297,6 +297,11 @@ public class GameScreen implements Screen {
             }
             return false;
         }
+        @Override
+        public boolean keyDown(int keycode) {
+            if (paused) return false;
+            return Inventory.selectByKey(keycode);
+        }
     };
 
     private void renderDebug() {
