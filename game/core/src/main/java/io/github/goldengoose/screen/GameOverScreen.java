@@ -18,6 +18,10 @@ import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.ui.UiStyles;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.audio.AudioManager;
+import io.github.goldengoose.player.Player;
+import io.github.goldengoose.world.Leaderboard;
+import io.github.goldengoose.world.Score;
+import com.badlogic.gdx.utils.Array;
 
 /**
  * Last screen after the end cutscene. Shows the win or lose message with Play Again and Menu buttons.
@@ -28,6 +32,7 @@ public class GameOverScreen implements Screen {
     private final boolean won;
     private Stage stage;
     private BitmapFont font;
+    private BitmapFont smallFont;
 
     public GameOverScreen(Cog game, boolean won) {
         this.game = game;
@@ -40,11 +45,25 @@ public class GameOverScreen implements Screen {
         Gdx.input.setInputProcessor(stage);
 
         font = Utilities.createFont(CogFonts.UNCIALANTIQUA, 64);
+        smallFont = Utilities.createFont(CogFonts.UNCIALANTIQUA, 32);
+
+        Leaderboard.addScore(Player.name, Score.get());
 
         String message = won ? "Congratulations, you won!\nThanks for playing!" : "Better Luck Next Time";
 
         Label title = new Label(message, UiStyles.label(font));
         title.setAlignment(Align.center);
+
+        Label yourScore = new Label("Your score: " + Score.get(), UiStyles.label(smallFont));
+
+        Array<Leaderboard.Entry> entries = Leaderboard.load();
+        String boardText = "Leaderboard";
+        int shown = Math.min(5, entries.size);
+        for (int i = 0; i < shown; i++) {
+            boardText += "\n" + (i + 1) + ". " + entries.get(i).name + "  -  " + entries.get(i).score;
+        }
+        Label board = new Label(boardText, UiStyles.label(smallFont));
+        board.setAlignment(Align.center);
         TextButton playAgain = new TextButton("PLAY AGAIN", UiStyles.button(font));
         TextButton menu = new TextButton("MENU", UiStyles.button(font));
 
@@ -64,7 +83,11 @@ public class GameOverScreen implements Screen {
 
         Table table = new Table();
         table.setFillParent(true);
-        table.add(title).padBottom(50).colspan(2);
+        table.add(title).padBottom(30).colspan(2);
+        table.row();
+        table.add(yourScore).padBottom(20).colspan(2);
+        table.row();
+        table.add(board).padBottom(40).colspan(2);
         table.row();
         table.add(playAgain).padRight(20);
         table.add(menu);
@@ -88,6 +111,7 @@ public class GameOverScreen implements Screen {
     public void dispose() {
         stage.dispose();
         font.dispose();
+        smallFont.dispose();
     }
 
     @Override public void pause() {}

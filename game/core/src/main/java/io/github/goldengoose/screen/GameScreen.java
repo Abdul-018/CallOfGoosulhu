@@ -85,6 +85,7 @@ public class GameScreen implements Screen {
         tentacleFade = new TentacleFade(game.assets);
 
         inventory = new Inventory();
+        Score.reset();
         //SettingsMenu = new SettingsMenu(game.assets.getTexture(Assets.DIFFICULTY_MENU));
 
         Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
@@ -152,6 +153,7 @@ public class GameScreen implements Screen {
             if (portal != null && !gameOver && portal.overlaps(player.getHitbox(playerFeet))) {
                 gameOver = true;
                 gameOverWon = true;
+                Score.add(MathUtils.floor(session.getTimer().getSecondsRemaining()) * 10);
                 pullTime = 0f;
                 pullStart.set(player.getPosition());
                 portal.getCenter(pullEnd);

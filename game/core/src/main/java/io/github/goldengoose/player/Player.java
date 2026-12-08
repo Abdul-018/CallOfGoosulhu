@@ -76,7 +76,9 @@ public class Player extends Entity {
         this.texture = texture;
         idleAnimations = createRowAnimations(texture, IDLE_ROW, IDLE_FRAME_TIME);
         walkAnimations = createRowAnimations(texture, WALK_ROW, WALK_FRAME_TIME);
-        name = "new_player";
+        if (name == null || name.trim().isEmpty()) {
+            name = "new_player";
+        }
     }
 
     /**
