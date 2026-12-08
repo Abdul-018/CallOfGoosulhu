@@ -45,6 +45,7 @@ public class MainMenuScreen implements Screen {
     private static final float MENU_MID = MENU_WIDTH /2;
     private final int BUTTON_WIDTH = 100;
     private final int BUTTON_HEIGHT = 100;
+    private static final float EDGE_GAP = 20f;
 
     private static final Color TEXT_COLOR = Color.valueOf("b5212d");
     private static final Color OUTLINE_COLOR = Color.valueOf("d6b2b5");
@@ -65,6 +66,8 @@ public class MainMenuScreen implements Screen {
     private SettingsMenu SettingsMenu;
     private ImageButton playButton;
     private ImageButton quitButton;
+    private Table tutorialControls;
+    private Table settingsControls;
 
 
 
@@ -126,28 +129,31 @@ public class MainMenuScreen implements Screen {
                     if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
                         GameSession.cycleDifficulty();
                     }
+                    if (Gdx.input.isKeyJustPressed(Input.Keys.UP)){
+                        GameSession.cycleDifficultyBack();
+                    }
                     SettingsMenu.draw((SpriteBatch) batch, stage.getViewport());
                 }
             }
         };
 
         tutorialActor.setSize(0, 0);
-        Table tutorialControls = new Table();
+        tutorialControls = new Table();
         tutorialControls.setFillParent(true);
         tutorialControls.bottom();
 
         settingsActor.setSize(0, 0);
-        //Table settingsControls = new Table();
-        //settingsControls.setFillParent(true);
-        //settingsControls.bottom();
+        settingsControls = new Table();
+        settingsControls.setFillParent(true);
+        settingsControls.bottom();
 
         TextButton tutorialBackButton = new TextButton("BACK", UiStyles.button(menuFont));
-        //TextButton settingsBackButton = new TextButton("BACK", UiStyles.button(menuFont));
+        TextButton settingsBackButton = new TextButton("BACK", UiStyles.button(menuFont));
 
         tutorialControls.add(tutorialBackButton).padBottom(20);
-        //settingsControls.add(settingsBackButton).padBottom(20);
+        settingsControls.add(settingsBackButton).padBottom(20);
         tutorialControls.setVisible(false);
-        //settingsControls.setVisible(false);
+        settingsControls.setVisible(false);
 
         tutorialBackButton.addListener(new ChangeListener() {
             @Override
@@ -157,14 +163,13 @@ public class MainMenuScreen implements Screen {
             }
         });
 
-        // settingsBackButton.addListener(new ChangeListener() {
-        //     @Override
-        //     public void changed(ChangeEvent event, Actor actor) {
-        //         SettingsMenu.setOpen(false);
-        //         settingsControls.setVisible(false);
-        //         System.out.println(Player.name);
-        //     }
-        // });
+        settingsBackButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                SettingsMenu.setOpen(false);
+                settingsControls.setVisible(false);
+            }
+        });
         
 
         tutButton.addListener(new ChangeListener() {
@@ -178,7 +183,7 @@ public class MainMenuScreen implements Screen {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 SettingsMenu.setOpen(true);
-                //settingsControls.setVisible(true);
+                settingsControls.setVisible(true);
             }
         });
         
@@ -212,16 +217,13 @@ public class MainMenuScreen implements Screen {
         
 
         tutButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-        tutButton.setPosition(20, 20);
 
         settingsButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-        settingsButton.setPosition(MENU_WIDTH+15, 20); // May need to change
 
         playButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-        playButton.setPosition(MENU_MID-80, 20);
         
         quitButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-        quitButton.setPosition(MENU_MID+120, 17);
+        layoutButtons();
 
 
 
@@ -233,7 +235,18 @@ public class MainMenuScreen implements Screen {
         stage.addActor(tutorialActor);
         stage.addActor(tutorialControls);
         stage.addActor(settingsActor);
-        //stage.addActor(settingsControls);
+        stage.addActor(settingsControls);
+    }
+
+    // so the buttons dont go off screen on diff monitors
+    private void layoutButtons() {
+        float width = stage.getViewport().getWorldWidth();
+        float gap = (width - 2 * EDGE_GAP - 4 * BUTTON_WIDTH) / 3f;
+
+        tutButton.setPosition(EDGE_GAP, 20);
+        playButton.setPosition(EDGE_GAP + BUTTON_WIDTH + gap, 20);
+        quitButton.setPosition(EDGE_GAP + 2 * (BUTTON_WIDTH + gap), 17);
+        settingsButton.setPosition(width - EDGE_GAP - BUTTON_WIDTH, 20);
     }
 
     private void hover(ImageButton button) {
@@ -245,6 +258,20 @@ public class MainMenuScreen implements Screen {
     @Override
     public void render(float delta) {
         ScreenUtils.clear(Color.BLACK);
+        if (tutMenu.isOpen() && Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            tutMenu.setOpen(false);
+        }
+        // settings closes itself on esc so just keep the back buttons in sync
+        tutorialControls.setVisible(tutMenu.isOpen());
+        settingsControls.setVisible(SettingsMenu.isOpen());
+
+        // hide these when a menu is open or u can click them through it
+        boolean menuOpen = tutMenu.isOpen() || SettingsMenu.isOpen();
+        tutButton.setVisible(!menuOpen);
+        settingsButton.setVisible(!menuOpen);
+        playButton.setVisible(!menuOpen);
+        quitButton.setVisible(!menuOpen);
+
         hover(tutButton);
         hover(settingsButton);
         hover(playButton);
@@ -256,6 +283,7 @@ public class MainMenuScreen implements Screen {
     @Override
     public void resize(int width, int height) {
         stage.getViewport().update(width, height, true);
+        layoutButtons();
     }
 
     @Override
