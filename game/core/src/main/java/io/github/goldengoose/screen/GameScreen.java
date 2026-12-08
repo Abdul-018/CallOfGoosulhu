@@ -64,6 +64,11 @@ public class GameScreen implements Screen {
     private final TentacleFade tentacleFade;
     private final Texture whitePixel;
 
+    private final Texture easyDifficultyTexture;
+    private final Texture mediumDifficultyTexture;
+    private final Texture hardDifficultyTexture;
+
+
     private final Inventory inventory;
     //private final SettingsMenu SettingsMenu;
 
@@ -95,6 +100,10 @@ public class GameScreen implements Screen {
         multiplexer.addProcessor(pauseMenu.getStage());
         multiplexer.addProcessor(session.getSpellTome().getInputProcessor());
         multiplexer.addProcessor(gameInput);
+
+        easyDifficultyTexture = game.assets.getTexture(Assets.EASY_DIFFICULTY_ICON);
+        mediumDifficultyTexture = game.assets.getTexture(Assets.MEDIUM_DIFFICULTY_ICON);
+        hardDifficultyTexture = game.assets.getTexture(Assets.HARD_DIFFICULTY_ICON);
     }
 
     @Override
