@@ -1,5 +1,8 @@
 package io.github.goldengoose.lighting;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -16,9 +19,6 @@ import com.badlogic.gdx.maps.tiled.TiledMapImageLayer;
 import com.badlogic.gdx.math.Ellipse;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.Viewport;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /** Adds eerie lovecraftianish lighting to the map (uses the "Lights" and "Roofs" layers from Tiled). (UR_ALTER_CAMPUS) */
 public class GameLighting {
@@ -39,7 +39,7 @@ public class GameLighting {
     private final List<Light> dynamicLights = new ArrayList<>();
 
     /** How dark it is away from the lights. */
-    private Color darkness = new Color(0.3f, 0.25f, 0.4f, 1f);
+    private Color darkness = new Color(0.3f*1.5f, 0.25f*1.5f, 0.4f*1.5f, 1f);
 
     /** Soft round glow pic, stretched and tinted for each light. */
     private final Texture glow = new Texture("lighting/glow.png");
