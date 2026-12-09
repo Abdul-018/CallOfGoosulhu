@@ -258,7 +258,7 @@ public class GameScreen implements Screen {
             Gdx.gl.glEnable(GL20.GL_BLEND);
             shapes.setProjectionMatrix(hudViewport.getCamera().combined);
             shapes.begin(ShapeRenderer.ShapeType.Filled);
-            shapes.setColor(0f, 0f, 0f, 0.5f);
+            shapes.setColor(0f, 0f, 0f, 0.75f);
             shapes.rect(0, 0, hudViewport.getWorldWidth(), hudViewport.getWorldHeight());
             shapes.end();
             pauseMenu.act(delta);

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class Inventory {
     
-    public static final int SIZE = 5;
+    public static final int SIZE = 3;
     public static int currentItemIndex = 0;
 
     private ArrayList<String> inventory;
