@@ -14,6 +14,7 @@ import io.github.goldengoose.spells.SpellTome;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.KeyState;
 import io.github.goldengoose.player.Inventory;
+import io.github.goldengoose.world.Score;
 
 /** Hourglass timer, patience ring and vignette. (UR_GAME_TIMER, UR_PATIENCE) */
 public class Hud implements Disposable {
@@ -109,6 +110,7 @@ public class Hud implements Disposable {
         font.setColor(Color.WHITE);
         float ringSize = PatienceRing.SIZE * pixel;
         ring.draw(batch, width - margin - ringSize, height - margin - ringSize, pixel);
+        font.draw(batch, "Score: " + Score.get(), 0, height - margin - ringSize - pixel, width - margin, Align.right, false);
 
         float cardPixel = tome.getPixel(viewport);
         float cardX = tome.getRight(viewport) - KeyCard.WIDTH * cardPixel;
