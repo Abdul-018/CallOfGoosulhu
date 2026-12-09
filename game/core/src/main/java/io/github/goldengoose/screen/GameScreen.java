@@ -17,6 +17,7 @@ import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.player.Player;
+import io.github.goldengoose.ui.HelpOverlay;
 import io.github.goldengoose.ui.Hud;
 import io.github.goldengoose.ui.PauseMenu;
 import io.github.goldengoose.ui.TentacleFade;
@@ -55,6 +56,7 @@ public class GameScreen implements Screen {
     private final Rectangle playerFeet = new Rectangle();
 
     private final PauseMenu pauseMenu;
+    private final HelpOverlay helpOverlay;
     private final TomeMenu tomeMenu;
     private final BitmapFont hudFont = Utilities.createFont(CogFonts.UNCIALANTIQUA, 24);
     private final BitmapFont objectiveFont = Utilities.smooth(Utilities.createFont(CogFonts.UNCIALANTIQUA, 40, 2f, Color.BLACK, Color.WHITE));
@@ -73,6 +75,7 @@ public class GameScreen implements Screen {
     //private final SettingsMenu SettingsMenu;
 
     private boolean paused = true;
+    private boolean helping = false;
     private boolean tomeOpen = false;
     private boolean debug = false;
     private boolean gameOver = false;
@@ -86,6 +89,8 @@ public class GameScreen implements Screen {
         this.game = game;
         session = new GameSession(game.assets, game.audio, worldViewport, "Outside_campus_cthulhu_props", "start");
         pauseMenu = new PauseMenu(game);
+        helpOverlay = new HelpOverlay(game, worldViewport);
+
         tomeMenu = new TomeMenu(game, game.assets.getTexture(Assets.SPELL_TOME_EMPTY), session.getSpellTome());
         hud = new Hud(game.assets, 5 * 60);
         tentacleFade = new TentacleFade(game.assets);
@@ -100,6 +105,7 @@ public class GameScreen implements Screen {
         whitePixel = new Texture(pixmap);
         pixmap.dispose();
         multiplexer.addProcessor(pauseMenu.getStage());
+        multiplexer.addProcessor(helpOverlay.getStage());
         multiplexer.addProcessor(session.getSpellTome().getInputProcessor());
         multiplexer.addProcessor(gameInput);
 
@@ -140,6 +146,12 @@ public class GameScreen implements Screen {
         if(Gdx.input.isButtonJustPressed(Input.Buttons.RIGHT)){
             System.out.println("USED");
             //Do item action
+        }
+
+        if(InputManager.help()){
+            //Open help menu
+            helping = !helping;
+            helpOverlay.setVisible(helping);
         }
 
 
@@ -259,6 +271,18 @@ public class GameScreen implements Screen {
             }
         }
 
+        if (helping) {
+            Gdx.gl.glEnable(GL20.GL_BLEND);
+            shapes.setProjectionMatrix(hudViewport.getCamera().combined);
+            shapes.begin(ShapeRenderer.ShapeType.Filled);
+            shapes.setColor(0f, 0f, 0f, 0.5f);
+            shapes.rect(0, 0, hudViewport.getWorldWidth(), hudViewport.getWorldHeight());
+            shapes.end();
+
+            helpOverlay.draw(game.batch);
+           
+        }
+
         if (tomeOpen) {
             game.batch.setProjectionMatrix(hudViewport.getCamera().combined);
             game.batch.begin();
@@ -337,12 +361,14 @@ public class GameScreen implements Screen {
         worldViewport.update(width, height);
         hudViewport.update(width, height, true);
         pauseMenu.resize(width, height);
+        helpOverlay.resize(width,height);
     }
 
     @Override
     public void dispose() {
         shapes.dispose();
         pauseMenu.dispose();
+        helpOverlay.dispose();
         tomeMenu.dispose();
         hudFont.dispose();
         objectiveFont.dispose();
