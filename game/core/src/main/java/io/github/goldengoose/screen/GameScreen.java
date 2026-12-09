@@ -64,6 +64,11 @@ public class GameScreen implements Screen {
     private final TentacleFade tentacleFade;
     private final Texture whitePixel;
 
+    private final Texture easyDifficultyTexture;
+    private final Texture mediumDifficultyTexture;
+    private final Texture hardDifficultyTexture;
+
+
     private final Inventory inventory;
     //private final SettingsMenu SettingsMenu;
 
@@ -96,6 +101,10 @@ public class GameScreen implements Screen {
         multiplexer.addProcessor(pauseMenu.getStage());
         multiplexer.addProcessor(session.getSpellTome().getInputProcessor());
         multiplexer.addProcessor(gameInput);
+
+        easyDifficultyTexture = game.assets.getTexture(Assets.EASY_DIFFICULTY_ICON);
+        mediumDifficultyTexture = game.assets.getTexture(Assets.MEDIUM_DIFFICULTY_ICON);
+        hardDifficultyTexture = game.assets.getTexture(Assets.HARD_DIFFICULTY_ICON);
     }
 
     @Override
@@ -109,6 +118,8 @@ public class GameScreen implements Screen {
             paused = !paused;
             pauseMenu.setVisible(paused);
             pauseMenu.closeTutorial();
+            // help page hides the spell book so put it back
+            session.getSpellTome().setVisible(true);
         }
         if ((paused == tomeOpen) && InputManager.tome()) {
             tomeOpen = !tomeOpen;
@@ -298,6 +309,11 @@ public class GameScreen implements Screen {
                 return true;
             }
             return false;
+        }
+        @Override
+        public boolean keyDown(int keycode) {
+            if (paused) return false;
+            return Inventory.selectByKey(keycode);
         }
     };
 

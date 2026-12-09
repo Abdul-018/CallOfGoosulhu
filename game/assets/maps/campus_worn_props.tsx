@@ -128,7 +128,7 @@
   <image source="../props/worn/water_tower_2_worn.png" width="96" height="180"/>
  </tile>
  <tile id="42">
-  <image source="../props/worn/water_tower_worn.png" width="148" height="184"/>
+  <image source="../props/worn/water_tower_worn.png" width="148" height="200"/>
  </tile>
  <tile id="43">
   <image source="../props/worn/wind_turbine_worn.png" width="178" height="224"/>
