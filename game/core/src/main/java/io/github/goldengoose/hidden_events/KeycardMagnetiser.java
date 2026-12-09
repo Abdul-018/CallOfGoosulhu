@@ -8,6 +8,7 @@ import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.world.Entity;
 import io.github.goldengoose.world.GameWorld;
 import io.github.goldengoose.world.KeyState;
+import io.github.goldengoose.world.Score;
 
 /**
  * Keycard magnetiser in Ron Cooke's staff room. If the player stands at it with the unmagnetised
@@ -50,6 +51,7 @@ public class KeycardMagnetiser extends HiddenEvent {
         if (world.getKeyState() == KeyState.UNMAGNETISED && InputManager.interact() && trigger()) {
             stateTime = 0f;
             world.setKeyState(KeyState.MAGNETISED);
+            Score.add(100);
         }
     }
 

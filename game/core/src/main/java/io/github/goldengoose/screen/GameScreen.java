@@ -76,6 +76,7 @@ public class GameScreen implements Screen {
     private boolean tomeOpen = false;
     private boolean debug = false;
     private boolean gameOver = false;
+    private float surviveTime = 0f;
     private float gameOverTimer = -1f;
     private boolean gameOverWon = false;
     private float endingTime = -1f;
@@ -147,6 +148,14 @@ public class GameScreen implements Screen {
             hud.update(delta, session.getTimer().getSecondsRemaining());
             hud.updatePatience(session.getPatienceSystem().getPatience());
 
+            if (!gameOver) {
+                surviveTime += delta;
+                while (surviveTime >= 1f) {
+                    surviveTime -= 1f;
+                    Score.add(2);
+                }
+            }
+
             if (session.getTimer().isTimeUp() && !gameOver) {
                 gameOver = true;
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
@@ -164,7 +173,6 @@ public class GameScreen implements Screen {
             if (portal != null && !gameOver && portal.overlaps(player.getHitbox(playerFeet))) {
                 gameOver = true;
                 gameOverWon = true;
-                Score.add(MathUtils.floor(session.getTimer().getSecondsRemaining()) * 10);
                 pullTime = 0f;
                 pullStart.set(player.getPosition());
                 portal.getCenter(pullEnd);

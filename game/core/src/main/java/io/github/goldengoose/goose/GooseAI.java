@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.world.CollisionMap;
+import io.github.goldengoose.world.Score;
 
 /**
  * UR_GEESE, FR_GOOSE_CHASE: "Geese will swarm and obstruct the player until they are fed or an item is used on them."
@@ -401,6 +402,7 @@ public class GooseAI {
         if (newBread.tryClaim(goose)) {
             bread = newBread;
             eating = false;
+            Score.add(5);
         }
     }
 
