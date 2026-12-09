@@ -10,9 +10,11 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.assets.Assets;
+import io.github.goldengoose.items.Item;
 import io.github.goldengoose.spells.SpellTome;
 import io.github.goldengoose.world.KeyState;
 import io.github.goldengoose.player.Inventory;
+import io.github.goldengoose.player.Player;
 
 /** Hourglass timer, patience ring and vignette. (UR_GAME_TIMER, UR_PATIENCE) */
 public class Hud implements Disposable {
@@ -36,6 +38,8 @@ public class Hud implements Disposable {
     private float secondsLeft, patience = 1f, clock;
     private boolean draining;
     private float damageStrength;
+    private final Texture coffeeTexture;
+    private final Texture whitePixel;
 
     public Hud(Assets assets, float totalSeconds) {
         this.totalSeconds = totalSeconds;
@@ -47,6 +51,12 @@ public class Hud implements Disposable {
             assets.getTexture(Assets.VIGNETTE_0), assets.getTexture(Assets.VIGNETTE_1), assets.getTexture(Assets.VIGNETTE_2) };
         damageVignette = makeDamageVignette();
         inventoryUi = new InventoryUi(assets);
+        coffeeTexture = assets.getTexture(Assets.COFFEE);
+        Pixmap pm = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
+        pm.setColor(Color.WHITE);
+        pm.fill();
+        whitePixel = new Texture(pm);
+        pm.dispose();
     }
 
     /** Call every frame while the game isn't paused. (FR_TIMER_COUNTDOWN) */
@@ -70,7 +80,7 @@ public class Hud implements Disposable {
     }
 
     /** Draws the whole HUD on top of the game. (UR_GAME_TIMER, UR_PATIENCE) */
-    public void draw(SpriteBatch batch, Viewport viewport, BitmapFont font, SpellTome tome, KeyState keyState) {
+    public void draw(SpriteBatch batch, Viewport viewport, BitmapFont font, SpellTome tome, KeyState keyState, Inventory inventory, Player player) {
         float width = viewport.getWorldWidth(), height = viewport.getWorldHeight();
         float pixel = Math.max(2, Math.round(height / HUD_SCALE));
         float margin = 3 * pixel;
@@ -82,12 +92,14 @@ public class Hud implements Disposable {
         float glassY = height - margin - Hourglass.HEIGHT * pixel;
         hourglass.draw(batch, margin, glassY, pixel);
 
-        for (int x = 0; x<Inventory.SIZE;x++){
-            if (x != Inventory.currentItemIndex){
-                inventoryUi.draw(batch, (x*180), 23, pixel);
-            }else{
-                inventoryUi.drawSelected(batch, (x*180), 23, pixel);
-            }
+        for (int x = 0; x < Inventory.SIZE; x++) {
+            boolean selected = (x == Inventory.currentItemIndex);
+            Item item = (inventory != null) ? inventory.getItemAt(x) : null;
+            inventoryUi.drawSlot(batch, (x * 180), 23, pixel, selected, item);
+        }
+
+        if (player != null && player.hasSpeedBoost()) {
+            drawSpeedBoostTimer(batch, font, pixel, player);
         }
 
         int seconds = MathUtils.ceil(secondsLeft);
@@ -109,6 +121,39 @@ public class Hud implements Disposable {
         float cardY = tome.getTop(viewport) + 2 * cardPixel;   // 2 tome pixels of padding
         keyCard.draw(batch, keyState, cardX, cardY, cardPixel);
         batch.end();
+    }
+
+    private void drawSpeedBoostTimer(SpriteBatch batch, BitmapFont font, float pixel, Player player) {
+        float percent = player.getSpeedBoostPercent();
+        float timeLeft = player.getSpeedBoostTimer();
+
+        // Positioned neatly just above the inventory bar on the bottom-left
+        float startX = 12f;
+        float startY = 23f + (InventoryUi.HEIGHT * pixel) + 62f;
+        float iconSize = 14f * pixel;
+        float barWidth = 54f * pixel;
+        float barHeight = 6f * pixel;
+
+        // Draw coffee mug icon
+        batch.setColor(Color.WHITE);
+        batch.draw(coffeeTexture, startX, startY, iconSize, iconSize);
+
+        float barX = startX + iconSize + 4f * pixel;
+        float barY = startY + (iconSize - barHeight) / 2f;
+
+        // Dark background track + border
+        batch.setColor(0.08f, 0.06f, 0.05f, 0.85f);
+        batch.draw(whitePixel, barX - pixel, barY - pixel, barWidth + 2f * pixel, barHeight + 2f * pixel);
+
+        // Shrinking warm amber/gold progress fill
+        batch.setColor(0.95f, 0.68f, 0.18f, 1f);
+        batch.draw(whitePixel, barX, barY, barWidth * percent, barHeight);
+        batch.setColor(Color.WHITE);
+
+        // Remaining seconds text next to the bar (e.g. "7.4s")
+        font.setColor(1f, 0.9f, 0.6f, 1f);
+        font.draw(batch, String.format("%.1fs", timeLeft), barX + barWidth + 4f * pixel, startY + iconSize * 0.82f);
+        font.setColor(Color.WHITE);
     }
 
     private void drawVignettes(SpriteBatch batch, float width, float height) {
@@ -156,5 +201,6 @@ public class Hud implements Disposable {
         hourglass.dispose();
         ring.dispose();
         damageVignette.dispose();
+        whitePixel.dispose();
     }
 }

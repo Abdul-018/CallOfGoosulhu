@@ -31,6 +31,8 @@ public class Assets {
     public static final String TUT_BUTTON = "tutorial-button.png";
     public static final String INTERACT_KEY = "events/interact_key.png";
     public static final String BREAD = "events/bread.png";
+    public static final String COFFEE = "maps/Modern House/Modern House/Coffee.png";
+    public static final String FRIED_FISH = "maps/Modern House/Modern House/Fried fish.png";
     public static final String HOURGLASS_GLASS = "ui/hourglass_glass.png";
     public static final String HOURGLASS_FRAME = "ui/hourglass_frame.png";
     public static final String PATIENCE_FRAME = "ui/patience_frame.png";
@@ -143,6 +145,8 @@ public class Assets {
         manager.load(BREAD_DISPENSER, TextureAtlas.class);
         manager.load(INTERACT_KEY, Texture.class);
         manager.load(BREAD, Texture.class);
+        manager.load(COFFEE, Texture.class);
+        manager.load(FRIED_FISH, Texture.class);
         manager.load(BREAD_SPIN, TextureAtlas.class);
         manager.load(HOURGLASS_GLASS, Texture.class);
         manager.load(HOURGLASS_FRAME, Texture.class);

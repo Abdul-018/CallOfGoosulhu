@@ -65,6 +65,9 @@ public class Player extends Entity {
     private boolean inMud = false;
     private float pulling = 0f;
     private float teleportTimer = 0f;
+    private float speedBoostTimer = 0f;
+    private float speedBoostDuration = 0f;
+    private float speedMultiplier = 1f;
 
     private CollisionMap collision;
     private AudioManager audio;
@@ -127,11 +130,42 @@ public class Player extends Entity {
     public void setCollision(CollisionMap collision) { this.collision = collision; }
     public void setAudio(AudioManager audio) {this.audio = audio; }
 
+    /**
+     * Applies a temporary movement speed boost to the player.
+     * @param multiplier speed factor (e.g. 1.35f for +35% speed)
+     * @param duration duration of the boost in seconds
+     */
+    public void applySpeedBoost(float multiplier, float duration) {
+        this.speedMultiplier = multiplier;
+        this.speedBoostTimer = Math.max(this.speedBoostTimer, duration);
+        this.speedBoostDuration = Math.max(this.speedBoostDuration, duration);
+    }
+
+    public boolean hasSpeedBoost() {
+        return speedBoostTimer > 0f;
+    }
+    public float getSpeedBoostTimer() {
+        return speedBoostTimer;
+    }
+
+    public float getSpeedBoostPercent() {
+        if (speedBoostDuration <= 0f || speedBoostTimer <= 0f) return 0f;
+        return Math.min(1f, speedBoostTimer / speedBoostDuration);
+    }
+
     @Override
     public void update(float deltaTime) {
         if (teleportTimer > 0f) teleportTimer = Math.max(0f, teleportTimer - deltaTime);
+        if (speedBoostTimer > 0f) {
+            speedBoostTimer = Math.max(0f, speedBoostTimer - deltaTime);
+            if (speedBoostTimer == 0f) {
+                speedMultiplier = 1f;
+                speedBoostDuration = 0f;
+            }
+        }
 
-        float speed = inMud ? MUD_SPEED : SPEED;
+        float baseSpeed = inMud ? MUD_SPEED : SPEED;
+        float speed = baseSpeed * speedMultiplier;
         // cant walk about while ur teleporting
         if (isTeleporting()) velocity.setZero();
         else velocity.set(InputManager.getHorizontal(), InputManager.getVertical()).nor();

@@ -1,6 +1,7 @@
 package io.github.goldengoose.player;
 
 import com.badlogic.gdx.Input;
+import io.github.goldengoose.items.Item;
 import java.util.ArrayList;
 
 public class Inventory {
@@ -8,7 +9,7 @@ public class Inventory {
     public static final int SIZE = 5;
     public static int currentItemIndex = 0;
 
-    private ArrayList<String> inventory;
+    private ArrayList<Item> inventory;
 
     public Inventory(){
         inventory = new ArrayList<>(SIZE);
@@ -30,29 +31,54 @@ public class Inventory {
         }
     }
 
-    public void pickup(String item){
-        if (!isFull()){
-            inventory.add(null);
+    public boolean pickup(Item item){
+        if (!isFull() && item != null){
+            inventory.add(item);
+            return true;
         }
+        return false;
     }
 
     public void remove(int index){
-        if (!isEmpty()){
+        if (!isEmpty() && index >= 0 && index < inventory.size()){
             inventory.remove(index);
+            if (currentItemIndex >= inventory.size() && currentItemIndex > 0) {
+                currentItemIndex--;
+            }
         }
     }
 
-    public String getItem(){
-        if (currentItemIndex <= SIZE && !isEmpty() &&inventory.get(currentItemIndex) != null){
+    public Item getItem(){
+        if (currentItemIndex >= 0 && currentItemIndex < inventory.size() && inventory.get(currentItemIndex) != null){
             return inventory.get(currentItemIndex);
         }else{
             return null;
         }
     }
 
+    public Item getItemAt(int index) {
+        if (index >= 0 && index < inventory.size()) {
+            return inventory.get(index);
+        }
+        return null;
+    }
+
+    public boolean useCoffeeItem(Player player) {
+        Item item = getItem();
+        if (item == null || player == null) return false;
+
+        if (item.use(player)) {
+            if (item.isConsumable()) {
+                remove(currentItemIndex);
+            }
+            return true;
+        }
+        return false;
+    }
+
     public void printItems(){
-        for (String x : inventory){
-            System.out.println(x);
+        for (Item x : inventory){
+            System.out.println(x.getName());
         }
     }
 

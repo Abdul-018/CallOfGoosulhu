@@ -30,6 +30,8 @@ public class Goose extends Entity {
     private static final float ICON_POP_SECONDS = 0.15f;
     private static final float ICON_FADE_SECONDS = 0.3f;
     private static final float ICON_SCALE = 1.5f;
+    private final Vector2 lureTarget = new Vector2();
+    private float lureTimer = 0f;
 
     public static void setAlertIcon(TextureRegion region){
         alertIcon = region;
@@ -85,7 +87,6 @@ public class Goose extends Entity {
         }
 
         gooseAI.update(deltaTime);
-
 
         if (gooseAI.isMoving()) {
             stateTime += deltaTime;
@@ -212,5 +213,12 @@ public class Goose extends Entity {
 
     public boolean isTrapped() {
         return trappedTimer > 0f;
+    }
+    /*
+    This is the lure target and timer so what the goose runs towards the target 
+    and stops at a watching distance to stare at the fish until the time expires
+    */
+   public void lureTo(Vector2 target, float duration) {
+        gooseAI.lureTo(target, duration);
     }
 }

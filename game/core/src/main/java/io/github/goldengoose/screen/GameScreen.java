@@ -3,8 +3,6 @@ package io.github.goldengoose.screen;
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
@@ -16,26 +14,26 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
+import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.ui.Hud;
 import io.github.goldengoose.ui.PauseMenu;
 import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.ui.TomeMenu;
-//import io.github.goldengoose.ui.SettingsMenu;
+//import io.github.goldengoose.ui.DifficultyMenu;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.*;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.graphics.Color;
-import io.github.goldengoose.player.Inventory;
 
 /**
- * UR_WIN: "The player must get to the escape portal by dispersing the obstructing geese, before the timer ends, to win." (See portal)
- * FR_TIMER_COUNTDOWN: "The system shall end the game once timer is up"
+- UR_WIN: "The player must get to the escape portal by dispersing the obstructing geese, before the timer ends, to win." (See portal)
+- FR_TIMER_COUNTDOWN: "The system shall end the game once timer is up"
  *
- * The main gameplay screen. Updates and draws the current map, HUD, pause menu and spell tome, and
- * runs the ending: time up or patience gone or portal end, then the zoom, tentacles and end cutscene.
+- The main gameplay screen. Updates and draws the current map, HUD, pause menu and spell tome, and
+- runs the ending: time up or patience gone or portal end, then the zoom, tentacles and end cutscene.
  */
 public class GameScreen implements Screen {
     private static final float ENDING_LENGTH = 3f;
@@ -62,10 +60,7 @@ public class GameScreen implements Screen {
     private final Rectangle viewRect = new Rectangle();
     private final GameSession session;
     private final TentacleFade tentacleFade;
-    private final Texture whitePixel;
-
-    private final Inventory inventory;
-    //private final SettingsMenu SettingsMenu;
+    //private final DifficultyMenu difficultyMenu;
 
     private boolean paused = true;
     private boolean tomeOpen = false;
@@ -84,14 +79,8 @@ public class GameScreen implements Screen {
         hud = new Hud(game.assets, 5 * 60);
         tentacleFade = new TentacleFade(game.assets);
 
-        inventory = new Inventory();
-        //SettingsMenu = new SettingsMenu(game.assets.getTexture(Assets.DIFFICULTY_MENU));
+        //difficultyMenu = new DifficultyMenu(game.assets.getTexture(Assets.DIFFICULTY_MENU));
 
-        Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
-        pixmap.setColor(Color.WHITE);
-        pixmap.fill();
-        whitePixel = new Texture(pixmap);
-        pixmap.dispose();
         multiplexer.addProcessor(pauseMenu.getStage());
         multiplexer.addProcessor(session.getSpellTome().getInputProcessor());
         multiplexer.addProcessor(gameInput);
@@ -108,8 +97,6 @@ public class GameScreen implements Screen {
             paused = !paused;
             pauseMenu.setVisible(paused);
             pauseMenu.closeTutorial();
-            // help page hides the spell book so put it back
-            session.getSpellTome().setVisible(true);
         }
         if ((paused == tomeOpen) && InputManager.tome()) {
             tomeOpen = !tomeOpen;
@@ -121,16 +108,6 @@ public class GameScreen implements Screen {
             debug = !debug;
             session.setDebug(debug);
         }
-
-        if(Gdx.input.isKeyJustPressed(Input.Keys.SPACE)){
-            inventory.cycleInventory();
-        }
-
-        if(Gdx.input.isButtonJustPressed(Input.Buttons.RIGHT)){
-            System.out.println("USED");
-            //Do item action
-        }
-
 
         if (!paused) {
             session.update(delta);
@@ -208,10 +185,7 @@ public class GameScreen implements Screen {
         if (debug) renderDebug();
 
         hudViewport.apply();
-        drawTeleportFlash();
-        hud.draw(game.batch, hudViewport, hudFont, session.getSpellTome(), session.getKeyState());
-
-        shapes.setProjectionMatrix(hudViewport.getCamera().combined);
+        hud.draw(game.batch, hudViewport, hudFont, session.getSpellTome(), session.getKeyState(), session.getInventory(), session.getPlayer());        shapes.setProjectionMatrix(hudViewport.getCamera().combined);
         shapes.begin(ShapeRenderer.ShapeType.Filled);
         session.getSpellTome().drawShapes(shapes, hudViewport);
         shapes.end();
@@ -252,20 +226,6 @@ public class GameScreen implements Screen {
         tentacleFade.draw(game.batch, hudViewport, tentacles);
     }
 
-    // white flash when u go through a portal, starts full and fades out as the teleport finishes
-    private void drawTeleportFlash() {
-        float alpha = session.getPlayer().getTeleportProgress();
-        if (alpha <= 0f) return;
-
-        Gdx.gl.glEnable(GL20.GL_BLEND);
-        game.batch.setProjectionMatrix(hudViewport.getCamera().combined);
-        game.batch.begin();
-        game.batch.setColor(1f, 1f, 1f, alpha);
-        game.batch.draw(whitePixel, 0, 0, hudViewport.getWorldWidth(), hudViewport.getWorldHeight());
-        game.batch.setColor(Color.WHITE);
-        game.batch.end();
-    }
-
     private void drawObjective() {
         ObjectiveSystem obj = session.getObjectiveSystem();
         if (!obj.isVisible()) return;
@@ -288,6 +248,18 @@ public class GameScreen implements Screen {
 
     private final InputAdapter gameInput = new InputAdapter() {
         @Override
+        public boolean keyDown(int keycode) {
+            if (paused) return false;
+            if (Inventory.selectByKey(keycode)) {
+                return true;
+            }
+            if (keycode == Input.Keys.F) {
+                return session.getInventory().useCoffeeItem(session.getPlayer());
+            }
+            return false;
+        }
+
+        @Override
         public boolean touchDown(int screenX, int screenY, int pointer, int button) {
             if (paused) return false;
             if (button == Input.Buttons.LEFT) {
@@ -297,12 +269,10 @@ public class GameScreen implements Screen {
                 }
                 return true;
             }
+            if (button == Input.Buttons.RIGHT) {
+                return session.getInventory().useCoffeeItem(session.getPlayer());
+            }
             return false;
-        }
-        @Override
-        public boolean keyDown(int keycode) {
-            if (paused) return false;
-            return Inventory.selectByKey(keycode);
         }
     };
 
@@ -329,7 +299,6 @@ public class GameScreen implements Screen {
         objectiveFont.dispose();
         hud.dispose();
         tentacleFade.dispose();
-        whitePixel.dispose();
     }
 
     @Override public void pause() {}

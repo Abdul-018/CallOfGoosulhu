@@ -10,6 +10,9 @@ import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.GameTimer;
 import io.github.goldengoose.assets.Assets;
+import io.github.goldengoose.items.CoffeeMug;
+import io.github.goldengoose.items.FriedFish;
+import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.spells.ElderSignSpell;
 import io.github.goldengoose.spells.PentagramTrapSpell;
@@ -37,6 +40,7 @@ public class GameSession implements Disposable {
     private final Viewport worldViewport;
 
     private final Player player;
+    private final Inventory inventory = new Inventory();
     private final Vector2 playerCentre = new Vector2();
     private final GameTimer timer = new GameTimer(5 * 60);
     private final SpellTome spellTome;
@@ -78,6 +82,15 @@ public class GameSession implements Disposable {
         this.audio = audio;
 
         enter(startArea, startSpawn);
+
+        float coffeeX = player.position.x + (player.getWidth() / 2f) - 10f;
+        float coffeeY = player.position.y - 32f;
+        currentArea.getWorld().addEntity(
+            new FriedFish(new Vector2(coffeeX + 40f, coffeeY), assets.getTexture(Assets.FRIED_FISH), inventory, audio, this)
+        );
+        currentArea.getWorld().addEntity(
+            new CoffeeMug(new Vector2(coffeeX, coffeeY), assets.getTexture(Assets.COFFEE), inventory, audio)
+        );
     }
 
     public void update(float delta) {
@@ -174,6 +187,7 @@ public class GameSession implements Disposable {
     public GameWorld getWorld()   { return currentArea.getWorld(); }
     public HiddenEventsHandler getEventManager() { return currentArea.getEventManager(); }
     public Player getPlayer()     { return player; }
+    public Inventory getInventory() { return inventory; }
     public GameTimer getTimer()   { return timer; }
     public SpellTome getSpellTome() { return spellTome; }
     public PatienceSystem getPatienceSystem() { return patienceSystem; }

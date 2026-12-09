@@ -9,6 +9,7 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.goose.Goose;
+import io.github.goldengoose.items.CoffeeMug;
 import io.github.goldengoose.lighting.GameLighting;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.hidden_events.HiddenEvent;
@@ -51,6 +52,14 @@ public class GameWorld {
         }
         MapLayer spawns = map.getLayers().get("Spawns");
         if (spawns == null) throw new IllegalStateException("No 'Spawns' layer");
+
+        for (MapObject spawn : spawns.getObjects()) {
+            if ("coffee".equalsIgnoreCase(spawn.getName())) {
+                float x = spawn.getProperties().get("x", Float.class);
+                float y = spawn.getProperties().get("y", Float.class);
+                addEntity(new CoffeeMug(new Vector2(x, y), assets.getTexture(Assets.COFFEE), session.getInventory(), session.getAudio()));
+            }
+        }
 
         MapObject keyCard = spawns.getObjects().get("keyCard");
         if (keyCard == null) return;

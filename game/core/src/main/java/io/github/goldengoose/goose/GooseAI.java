@@ -19,6 +19,7 @@ public class GooseAI {
         SWARMING,
         // Walking to / At a piece of bread
         DISTRACTED,
+        LURED,
         FLEEING
     }
 
@@ -71,6 +72,9 @@ public class GooseAI {
     private static final float EAT_DISTANCE = 12f;
     // A goose will only go back to walking if it's pushed this far off the bread (due to separation behaviour)
     private static final float EAT_RELEASE_MARGIN = 8f;
+
+    //The watching radius of the fish so they dont sit on the item
+    private static final float FISH_WATCH_RADIUS = 36f;
     //------------------------------------------------------------------
     // END CONSTANTS
     //------------------------------------------------------------------
@@ -115,10 +119,19 @@ public class GooseAI {
     private final Vector2 feet = new Vector2();
     private final Vector2 playerFeet = new Vector2();
 
+    private final Vector2 lureTarget = new Vector2();
+    private final Vector2 toLure = new Vector2();
+    private float lureTimer = 0f;
+    private boolean watchingFish = false;
+
     public GooseAI(Goose goose) {
         this.goose = goose;
     }
 
+    public void lureTo(Vector2 target, float duration) {
+        lureTarget.set(target);
+        lureTimer = duration;
+    }
 
     public void update(float deltaTime) {
         goose.getCentre(gooseCentre);
@@ -140,6 +153,16 @@ public class GooseAI {
             state = GooseState.FLEEING;
         } else if (state == GooseState.FLEEING) {
             state = GooseState.IDLE;
+        }
+
+        if (lureTimer > 0f) {
+            lureTimer = Math.max(0f, lureTimer - deltaTime);
+            if (lureTimer == 0f) {
+                watchingFish = false;
+                if (state == GooseState.LURED) {
+                    state = GooseState.IDLE;
+                }
+            }
         }
 
         // Geese can no longer hear/see the player when they are hiding in the tall grass (isHidden())
@@ -190,6 +213,10 @@ public class GooseAI {
             state = GooseState.DISTRACTED;
         }
 
+        if (lureTimer > 0f && state != GooseState.FLEEING) {
+            state = GooseState.LURED;
+        }
+
         if (state != GooseState.CHASING && state != GooseState.SWARMING){
             alertTimer = 0f;
         }
@@ -226,6 +253,11 @@ public class GooseAI {
             hasIdleTarget = false;
             idleWaiting = false;
             feed();
+
+        } else if (state == GooseState.LURED) {
+            hasIdleTarget = false;
+            idleWaiting = false;
+            watchFish();
 
         } else if (state == GooseState.SWARMING) {
             hasIdleTarget = false;
@@ -450,14 +482,52 @@ public class GooseAI {
         separation.setZero();
     }
 
+    private void watchFish() {
+        toLure.set(lureTarget).sub(gooseCentre);
+        float dist = toLure.len();
+        if (dist > 0.001f) {
+            facingDirection.set(toLure).nor();
+        }
+
+        if (dist <= FISH_WATCH_RADIUS) {
+            watchingFish = true;
+        } else if (dist > FISH_WATCH_RADIUS + EAT_RELEASE_MARGIN) {
+            watchingFish = false;
+        }
+
+        if (!watchingFish) {
+            velocity.set(toLure).nor();
+            applySeparation();
+            return;
+        }
+
+        //Keep geese spread out in a circle watching the fish without overlapping
+        radial.set(gooseCentre).sub(lureTarget);
+        if (radial.isZero()) {
+            radial.set(1f, 0f);
+        } else {
+            radial.nor();
+        }
+        separation.mulAdd(radial, -separation.dot(radial));
+        if (separation.len2() < SEPARATION_DEADZONE * SEPARATION_DEADZONE) {
+            separation.setZero();
+        }
+        velocity.set(separation).scl(SWARM_SLIDE_WEIGHT);
+        velocity.limit(1f);
+        separation.setZero();
+    }
+
     public boolean isSettled() {
-        return state == GooseState.SWARMING || (state == GooseState.DISTRACTED && eating);
+        return state == GooseState.SWARMING
+            || (state == GooseState.DISTRACTED && eating)
+            || (state == GooseState.LURED && watchingFish);
     }
 
     // Run animation play when gong to bread?
     public boolean isRunning() {
         return state == GooseState.CHASING || state == GooseState.FLEEING
-            || (state == GooseState.DISTRACTED && !eating);
+            || (state == GooseState.DISTRACTED && !eating)
+            || (state == GooseState.LURED && !watchingFish);
     }
 
     public boolean isConfused() {
