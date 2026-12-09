@@ -65,12 +65,10 @@ public class HelpOverlay {
         batch.setProjectionMatrix(stage.getCamera().combined);
         batch.begin();
         
-        objectiveFont.draw(batch, "OBJECTIVE: FIND THE KEYCARD", (x*0.37f), (y*1.05f));
+        objectiveFont.draw(batch, "OBJECTIVE: FIND THE KEYCARD", (x*0.37f), (y*1.0f));
 
         font.draw(batch, "Time remaining", (x*0.12f), (y*0.95f));
         subFont.draw(batch, "Escape before it runs out!", (x*0.12f), (y*0.90f));
-
-        font.draw(batch, "Difficulty", (x*0.025f), (y*0.64f));
         
         font.draw(batch, "Patience meter", (x*1.05f), (y*0.76f));
         subFont.draw(batch, "Don't let it run out!", (x*1.05f), (y*0.71f));

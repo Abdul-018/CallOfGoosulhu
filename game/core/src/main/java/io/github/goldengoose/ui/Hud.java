@@ -39,7 +39,6 @@ public class Hud implements Disposable {
     private boolean draining;
     private float damageStrength;
 
-    private final DifficultyOverlay difficultyOverlay;
 
     public Hud(Assets assets, float totalSeconds) {
         this.totalSeconds = totalSeconds;
@@ -52,8 +51,6 @@ public class Hud implements Disposable {
         damageVignette = makeDamageVignette();
         inventoryUi = new InventoryUi(assets);
         
-        difficultyOverlay = new DifficultyOverlay(assets);
-
     }
 
     /** Call every frame while the game isn't paused. (FR_TIMER_COUNTDOWN) */
@@ -106,28 +103,19 @@ public class Hud implements Disposable {
         } else {
             font.setColor(Color.WHITE);
         }
+        font.getData().setScale(2f);
         font.draw(batch, String.format("%d:%02d", seconds / 60, seconds % 60), margin, glassY - pixel, Hourglass.WIDTH * pixel, Align.center, false);
         font.setColor(Color.WHITE);
         float ringSize = PatienceRing.SIZE * pixel;
         ring.draw(batch, width - margin - ringSize, height - margin - ringSize, pixel);
-        font.draw(batch, "Score: " + Score.get(), 0, height - margin - ringSize - pixel, width - margin, Align.right, false);
+
+
+        font.draw(batch, "SCORE: " + Score.get(), 0, height - margin -pixel, width - margin, Align.center, false);
 
         float cardPixel = tome.getPixel(viewport);
         float cardX = tome.getRight(viewport) - KeyCard.WIDTH * cardPixel;
         float cardY = tome.getTop(viewport) + 2 * cardPixel;   // 2 tome pixels of padding
         keyCard.draw(batch, keyState, cardX, cardY, cardPixel);
-
-        float iconSize = Hourglass.WIDTH * pixel;
-        float iconY = glassY - pixel - font.getLineHeight() - margin - iconSize;
-        if (GameSession.difficulty == GameSession.Difficulty.EASY){
-            difficultyOverlay.drawEasy(batch, margin, iconY, iconSize);
-        }else if (GameSession.difficulty == GameSession.Difficulty.MEDIUM){
-            difficultyOverlay.drawMedium(batch, margin, iconY, iconSize);
-        }else{
-            difficultyOverlay.drawHard(batch, margin, iconY, iconSize);
-        }
-
-
 
         batch.end();
     }
