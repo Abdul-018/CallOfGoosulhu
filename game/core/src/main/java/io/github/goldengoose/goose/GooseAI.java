@@ -45,7 +45,7 @@ public class GooseAI {
     private static final float HEARING_RANGE = 100f;
 
     // Distance from where the Goose will stop following player and start honking
-    private static final float HONK_RANGE = 50f;
+    private static final float HONK_RANGE = 42f;
     // Range from which it will still follow the player, ie simply running far enough won't make the goose forget
     private static final float FOLLOW_RANGE = 300f;
 
@@ -144,7 +144,9 @@ public class GooseAI {
 
         // Geese can no longer hear/see the player when they are hiding in the tall grass (isHidden())
         // same goes for when theyre mid teleport
-        boolean playerHidden = goose.getPlayer().isHidden() || goose.getPlayer().isTeleporting();
+        // and when theyre invisible
+        boolean playerHidden = goose.getPlayer().isHidden() || goose.getPlayer().isTeleporting()
+            || goose.getPlayer().isInvisible();
         boolean detected = !playerHidden && (canSeePlayer() || canHearPlayer(true)) && hasLineOfSight();
 
         // TODO: Once we determine how player makes noise, replace true with variable:

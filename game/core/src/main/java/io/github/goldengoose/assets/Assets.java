@@ -26,6 +26,10 @@ public class Assets {
     public static final String PORTAL_ORANGE = "portal_orange_sheet.png";
     public static final String PORTAL_SPELL_BLUE = "portal_spell_blue.png";
     public static final String PORTAL_SPELL_ORANGE = "portal_spell_orange.png";
+    public static final String INVISIBILITY_SPELL = "invisibility_spell.png";
+    public static final String INVISIBILITY_SIGIL = "invisibility_sigil_sheet.png";
+    public static final String INVISIBILITY_SMOKE = "invisibility_smoke_sheet.png";
+    public static final String INVISIBILITY_SHIMMER = "invisibility_shimmer_sheet.png";
     public static final String SPELL_TOME = "spell_tome_w_writing.png";
     public static final String SPELL_TOME_EMPTY = "spell_tome.png";
     public static final String TUT_BUTTON = "tutorial-button.png";
@@ -138,6 +142,10 @@ public class Assets {
         manager.load(PORTAL_ORANGE, Texture.class);
         manager.load(PORTAL_SPELL_BLUE, Texture.class);
         manager.load(PORTAL_SPELL_ORANGE, Texture.class);
+        manager.load(INVISIBILITY_SPELL, Texture.class);
+        manager.load(INVISIBILITY_SIGIL, Texture.class);
+        manager.load(INVISIBILITY_SMOKE, Texture.class);
+        manager.load(INVISIBILITY_SHIMMER, Texture.class);
         manager.load(SPELL_TOME, Texture.class);
         manager.load(SPELL_TOME_EMPTY, Texture.class);
         manager.load(BREAD_DISPENSER, TextureAtlas.class);
