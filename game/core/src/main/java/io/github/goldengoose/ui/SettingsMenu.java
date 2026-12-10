@@ -17,11 +17,16 @@ import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.GameSession.Difficulty;
 import io.github.goldengoose.util.Utilities;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.screen.MainMenuScreen;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 
 public class SettingsMenu{
     private static final float SCALE_X = 6f;
@@ -33,21 +38,23 @@ public class SettingsMenu{
     private static final float PAGE_PADDING = 2f;
     private static final float LEFT_PAGE_X = 12f;
     private static final Color INK = new Color(0.23f, 0.15f, 0.2f, 1f);
-    private static final Color SELECTED = new Color(219, 25, 25, 1f);
     private static final Color TEXT_BOX_COLOR = new Color(0.5412f, 0.3922f, 0.1804f,.75f);
     private static final float TEXT_BOX_HEIGHT = 28f;
-    private static final float OPTION_SPACING = 30f;
 
+    
 
     private final BitmapFont titleFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 22);
+    
+    private TextButton selectEasy;
+    private TextButton selectMedium;
+    private TextButton selectHard;
+    private Table difficultyTable;
+
+
     private final GlyphLayout layout = new GlyphLayout();
 
     private final Texture texture;
     private boolean open = false;
-
-    private Color easyColor;
-    private Color mediumColor;
-    private Color hardColor;
 
     private Stage stage;
     private Skin skin;
@@ -65,6 +72,21 @@ public class SettingsMenu{
         textField = new TextField("", skin);
 
         stage.addActor(textField);
+
+        selectEasy = new TextButton("Easy", UiStyles.button(titleFont));
+        selectMedium = new TextButton("Medium", UiStyles.button(titleFont));
+        selectHard = new TextButton("Hard", UiStyles.button(titleFont));
+
+        difficultyTable = new Table();
+
+        difficultyTable.add(selectEasy).width(150).height(40).padBottom(10);
+        difficultyTable.row();
+        difficultyTable.add(selectMedium).width(150).height(40).padBottom(10);
+        difficultyTable.row();
+        difficultyTable.add(selectHard).width(150).height(40);
+
+        stage.addActor(difficultyTable);
+
 
     }
 
@@ -119,6 +141,8 @@ public class SettingsMenu{
         float leftPageX = x + (LEFT_PAGE_X + PAGE_PADDING) * SCALE_X;
         float rightPageX = x + (PAGE_X + PAGE_PADDING) * SCALE_X;
 
+        difficultyTable.setPosition(rightPageX + 75, pageTop -110);
+
         layout.setText(titleFont, "Name", INK, pageWidth, Align.center, true);
         titleFont.draw(batch, layout, leftPageX, pageTop);
         float underTitle = pageTop - layout.height - 20f;
@@ -135,32 +159,9 @@ public class SettingsMenu{
 
         layout.setText(titleFont, "Difficulty", INK, pageWidth, Align.center, true);
         titleFont.draw(batch, layout, rightPageX, pageTop);
-
-        layout.setText(titleFont, "Easy", easyColor, pageWidth, Align.center, true);
-        titleFont.draw(batch, layout, rightPageX, underTitle);
-
-        layout.setText(titleFont, "Medium", mediumColor, pageWidth, Align.center, true);
-        titleFont.draw(batch, layout, rightPageX, underTitle - OPTION_SPACING);
-
-        layout.setText(titleFont, "Hard", hardColor, pageWidth, Align.center, true);
-        titleFont.draw(batch, layout, rightPageX, underTitle - OPTION_SPACING * 2);
     }
 
     public void update(){
-
-        if (GameSession.difficulty == GameSession.Difficulty.EASY){
-            easyColor = SELECTED;
-            mediumColor = INK;
-            hardColor = INK;
-        }else if(GameSession.difficulty == GameSession.Difficulty.MEDIUM){
-            easyColor = INK;
-            mediumColor = SELECTED;
-            hardColor = INK;
-        }else{
-            easyColor = INK;
-            mediumColor = INK;
-            hardColor = SELECTED;
-        }
 
         String nameInput = textField.getText();
         Player.changeName(nameInput);
@@ -168,6 +169,37 @@ public class SettingsMenu{
         textField.setTextFieldListener((textField,c)->{
             if (c=='\n'){
                 stage.setKeyboardFocus(null);
+            }
+        });
+
+        selectEasy.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                GameSession.difficulty = GameSession.Difficulty.EASY;
+                selectEasy.getLabel().setColor(Color.FIREBRICK);
+                selectMedium.getLabel().setColor(Color.WHITE);
+                selectHard.getLabel().setColor(Color.WHITE);
+            }
+        });
+
+        selectMedium.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                GameSession.difficulty = GameSession.Difficulty.MEDIUM;
+                selectEasy.getLabel().setColor(Color.WHITE);
+                selectMedium.getLabel().setColor(Color.FIREBRICK);
+                selectHard.getLabel().setColor(Color.WHITE);
+            }
+        });
+
+        
+        selectHard.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                GameSession.difficulty = GameSession.Difficulty.HARD;
+                selectEasy.getLabel().setColor(Color.WHITE);
+                selectMedium.getLabel().setColor(Color.WHITE);
+                selectHard.getLabel().setColor(Color.FIREBRICK);
             }
         });
 
