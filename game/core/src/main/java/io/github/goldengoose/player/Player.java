@@ -1,9 +1,11 @@
 package io.github.goldengoose.player;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
@@ -48,6 +50,11 @@ public class Player extends Entity {
     public static final int[] STEP_FRAMES = {1, 4};
     private static final float PULL_SPIN = 720f;
     public static final float TELEPORT_TIME = 0.35f;
+    public static final float INVISIBLE_TIME = 10f;
+    private static final float INVISIBLE_ALPHA = 0.5f;
+    // starts flashing this long before it wears off
+    private static final float FLASH_TIME = 3f;
+    private static final float SHIMMER_FRAME_TIME = 0.1f;
     //------------
     // END CONSTANTS
     //------------
@@ -65,6 +72,8 @@ public class Player extends Entity {
     private boolean inMud = false;
     private float pulling = 0f;
     private float teleportTimer = 0f;
+    private float invisibleTimer = 0f;
+    private Animation<TextureRegion> invisibleShimmer;
 
     private CollisionMap collision;
     private AudioManager audio;
@@ -129,9 +138,15 @@ public class Player extends Entity {
     public void setCollision(CollisionMap collision) { this.collision = collision; }
     public void setAudio(AudioManager audio) {this.audio = audio; }
 
+    public void setInvisibleShimmer(Texture sheet) {
+        invisibleShimmer = new Animation<>(SHIMMER_FRAME_TIME, TextureRegion.split(sheet, DRAW_WIDTH, DRAW_HEIGHT)[0]);
+        invisibleShimmer.setPlayMode(Animation.PlayMode.LOOP);
+    }
+
     @Override
     public void update(float deltaTime) {
         if (teleportTimer > 0f) teleportTimer = Math.max(0f, teleportTimer - deltaTime);
+        if (invisibleTimer > 0f) invisibleTimer = Math.max(0f, invisibleTimer - deltaTime);
 
         float speed = inMud ? MUD_SPEED : SPEED;
         // cant walk about while ur teleporting
@@ -180,8 +195,11 @@ public class Player extends Entity {
 
     @Override
     public void render(SpriteBatch batch) {
+        boolean invisibleLook = startInvisibleLook(batch);
         if (transformed) {
             batch.draw(gooseSprite, position.x, position.y, 36f, 36f);
+            if (invisibleLook) drawShimmer(batch, 36f, 36f, 1f, 0f);
+            batch.setColor(Color.WHITE);
             return;
         }
 
@@ -190,6 +208,30 @@ public class Player extends Entity {
         float scale = 1f - pulling;
         batch.draw(frame, position.x, position.y, DRAW_WIDTH / 2f, DRAW_HEIGHT / 2f, DRAW_WIDTH, DRAW_HEIGHT,
             scale, scale, pulling * PULL_SPIN);
+        if (invisibleLook) drawShimmer(batch, DRAW_WIDTH, DRAW_HEIGHT, scale, pulling * PULL_SPIN);
+        batch.setColor(Color.WHITE);
+    }
+
+    // tints the batch see through + purple while invisible, flashes back to normal near the end as a warning
+    private boolean startInvisibleLook(SpriteBatch batch) {
+        if (!isInvisible()) return false;
+
+        if (invisibleTimer <= FLASH_TIME) {
+            float period = invisibleTimer > 1f ? 0.25f : 0.125f;
+            boolean showInvisible = ((int) (invisibleTimer / period)) % 2 == 0;
+            if (!showInvisible) return false;
+        }
+
+        float alpha = INVISIBLE_ALPHA + 0.08f * MathUtils.sin(stateTime * 8f);
+        batch.setColor(0.9f, 0.85f, 1f, alpha);
+        return true;
+    }
+
+    private void drawShimmer(SpriteBatch batch, float width, float height, float scale, float rotation) {
+        if (invisibleShimmer == null) return;
+        batch.setColor(1f, 1f, 1f, 0.7f);
+        batch.draw(invisibleShimmer.getKeyFrame(stateTime), position.x, position.y, width / 2f, height / 2f,
+            width, height, scale, scale, rotation);
     }
 
     public void beginHiding() {
@@ -213,6 +255,14 @@ public class Player extends Entity {
 
     public boolean isTeleporting() {
         return teleportTimer > 0f;
+    }
+
+    public void goInvisible() {
+        invisibleTimer = INVISIBLE_TIME;
+    }
+
+    public boolean isInvisible() {
+        return invisibleTimer > 0f;
     }
 
     /** 1 right when u teleport, down to 0 once its done, used for the white flash */
