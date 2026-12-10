@@ -25,7 +25,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
-import io.github.goldengoose.ui.DifficultyMenu;
+import io.github.goldengoose.ui.SettingsMenu;
 import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.DepthRenderer;

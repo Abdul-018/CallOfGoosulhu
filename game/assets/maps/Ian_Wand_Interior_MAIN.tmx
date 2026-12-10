@@ -1644,7 +1644,7 @@
   <object id="561" name="to_campus" type="door" x="784" y="1897" width="64" height="24">
    <properties>
     <property name="target_map" value="Outside_campus_cthulhu_props.tmx"/>
-    <property name="target_spawn" value="from_campus."/>
+    <property name="target_spawn" value="ian_wand_front"/>
    </properties>
   </object>
   <object id="597" name="from_campus" type="player_spawn" x="819" y="1859">

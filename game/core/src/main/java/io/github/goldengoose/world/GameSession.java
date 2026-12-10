@@ -203,6 +203,12 @@ public class GameSession implements Disposable {
         ];
     }
 
+    public static void cycleDifficultyBack(){
+        difficulty = Difficulty.values()[
+            (difficulty.ordinal()-1 + Difficulty.values().length) % Difficulty.values().length
+        ];
+    }
+
 
     @Override
     public void dispose() {

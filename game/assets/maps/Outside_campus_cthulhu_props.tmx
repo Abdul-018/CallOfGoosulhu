@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="90" height="90" tilewidth="32" tileheight="32" infinite="0" nextlayerid="21" nextobjectid="3657">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="90" height="90" tilewidth="32" tileheight="32" infinite="0" nextlayerid="21" nextobjectid="3657">
  <properties>
   <property name="based_on" value="Outside_campus_MAIN.tmx"/>
   <property name="theme" value="cthulhu"/>
@@ -3473,9 +3473,11 @@
   <object id="989" name="ian_wand_front" x="1025.13" y="2062.63">
    <point/>
   </object>
+  <object id="1024" name="keyCard" x="1595.42" y="959.128" width="36.8526" height="32.148"/>
   <object id="1030" name="ron_cooke_exit" x="1728.08" y="1776.1">
    <point/>
   </object>
+  <object id="1034" name="bread_dispenser" x="1494.08" y="1112.25" width="58.25" height="55.9167"/>
  </objectgroup>
  <objectgroup id="20" name="GooseSpawns">
   <object id="990" x="736.545" y="2111.67">

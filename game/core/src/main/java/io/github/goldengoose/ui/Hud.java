@@ -11,8 +11,10 @@ import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.spells.SpellTome;
+import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.KeyState;
 import io.github.goldengoose.player.Inventory;
+import io.github.goldengoose.world.Score;
 
 /** Hourglass timer, patience ring and vignette. (UR_GAME_TIMER, UR_PATIENCE) */
 public class Hud implements Disposable {
@@ -37,6 +39,7 @@ public class Hud implements Disposable {
     private boolean draining;
     private float damageStrength;
 
+
     public Hud(Assets assets, float totalSeconds) {
         this.totalSeconds = totalSeconds;
         secondsLeft = totalSeconds;
@@ -47,6 +50,7 @@ public class Hud implements Disposable {
             assets.getTexture(Assets.VIGNETTE_0), assets.getTexture(Assets.VIGNETTE_1), assets.getTexture(Assets.VIGNETTE_2) };
         damageVignette = makeDamageVignette();
         inventoryUi = new InventoryUi(assets);
+        
     }
 
     /** Call every frame while the game isn't paused. (FR_TIMER_COUNTDOWN) */
@@ -99,15 +103,20 @@ public class Hud implements Disposable {
         } else {
             font.setColor(Color.WHITE);
         }
+        font.getData().setScale(2f);
         font.draw(batch, String.format("%d:%02d", seconds / 60, seconds % 60), margin, glassY - pixel, Hourglass.WIDTH * pixel, Align.center, false);
         font.setColor(Color.WHITE);
         float ringSize = PatienceRing.SIZE * pixel;
         ring.draw(batch, width - margin - ringSize, height - margin - ringSize, pixel);
 
+
+        font.draw(batch, "SCORE: " + Score.get(), 0, height - margin -pixel, width - margin, Align.center, false);
+
         float cardPixel = tome.getPixel(viewport);
         float cardX = tome.getRight(viewport) - KeyCard.WIDTH * cardPixel;
         float cardY = tome.getTop(viewport) + 2 * cardPixel;   // 2 tome pixels of padding
         keyCard.draw(batch, keyState, cardX, cardY, cardPixel);
+
         batch.end();
     }
 

@@ -17,11 +17,12 @@ import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.player.Player;
+import io.github.goldengoose.ui.HelpOverlay;
 import io.github.goldengoose.ui.Hud;
 import io.github.goldengoose.ui.PauseMenu;
 import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.ui.TomeMenu;
-//import io.github.goldengoose.ui.DifficultyMenu;
+//import io.github.goldengoose.ui.SettingsMenu;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.*;
@@ -55,6 +56,7 @@ public class GameScreen implements Screen {
     private final Rectangle playerFeet = new Rectangle();
 
     private final PauseMenu pauseMenu;
+    private final HelpOverlay helpOverlay;
     private final TomeMenu tomeMenu;
     private final BitmapFont hudFont = Utilities.createFont(CogFonts.UNCIALANTIQUA, 24);
     private final BitmapFont objectiveFont = Utilities.smooth(Utilities.createFont(CogFonts.UNCIALANTIQUA, 40, 2f, Color.BLACK, Color.WHITE));
@@ -64,13 +66,20 @@ public class GameScreen implements Screen {
     private final TentacleFade tentacleFade;
     private final Texture whitePixel;
 
+    private final Texture easyDifficultyTexture;
+    private final Texture mediumDifficultyTexture;
+    private final Texture hardDifficultyTexture;
+
+
     private final Inventory inventory;
-    //private final DifficultyMenu difficultyMenu;
+    //private final SettingsMenu SettingsMenu;
 
     private boolean paused = true;
+    private boolean helping = false;
     private boolean tomeOpen = false;
     private boolean debug = false;
     private boolean gameOver = false;
+    private float surviveTime = 0f;
     private float gameOverTimer = -1f;
     private boolean gameOverWon = false;
     private float endingTime = -1f;
@@ -80,12 +89,15 @@ public class GameScreen implements Screen {
         this.game = game;
         session = new GameSession(game.assets, game.audio, worldViewport, "Outside_campus_cthulhu_props", "start");
         pauseMenu = new PauseMenu(game);
+        helpOverlay = new HelpOverlay(game, worldViewport);
+
         tomeMenu = new TomeMenu(game, game.assets.getTexture(Assets.SPELL_TOME_EMPTY), session.getSpellTome());
         hud = new Hud(game.assets, 5 * 60);
         tentacleFade = new TentacleFade(game.assets);
 
         inventory = new Inventory();
-        //difficultyMenu = new DifficultyMenu(game.assets.getTexture(Assets.DIFFICULTY_MENU));
+        Score.reset();
+        //SettingsMenu = new SettingsMenu(game.assets.getTexture(Assets.DIFFICULTY_MENU));
 
         Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         pixmap.setColor(Color.WHITE);
@@ -93,8 +105,13 @@ public class GameScreen implements Screen {
         whitePixel = new Texture(pixmap);
         pixmap.dispose();
         multiplexer.addProcessor(pauseMenu.getStage());
+        multiplexer.addProcessor(helpOverlay.getStage());
         multiplexer.addProcessor(session.getSpellTome().getInputProcessor());
         multiplexer.addProcessor(gameInput);
+
+        easyDifficultyTexture = game.assets.getTexture(Assets.EASY_DIFFICULTY_ICON);
+        mediumDifficultyTexture = game.assets.getTexture(Assets.MEDIUM_DIFFICULTY_ICON);
+        hardDifficultyTexture = game.assets.getTexture(Assets.HARD_DIFFICULTY_ICON);
     }
 
     @Override
@@ -108,6 +125,8 @@ public class GameScreen implements Screen {
             paused = !paused;
             pauseMenu.setVisible(paused);
             pauseMenu.closeTutorial();
+            // help page hides the spell book so put it back
+            session.getSpellTome().setVisible(true);
         }
         if ((paused == tomeOpen) && InputManager.tome()) {
             tomeOpen = !tomeOpen;
@@ -129,11 +148,25 @@ public class GameScreen implements Screen {
             //Do item action
         }
 
+        if(InputManager.help()){
+            //Open help menu
+            helping = !helping;
+            helpOverlay.setVisible(helping);
+        }
+
 
         if (!paused) {
             session.update(delta);
             hud.update(delta, session.getTimer().getSecondsRemaining());
             hud.updatePatience(session.getPatienceSystem().getPatience());
+
+            if (!gameOver) {
+                surviveTime += delta;
+                while (surviveTime >= 1f) {
+                    surviveTime -= 1f;
+                    Score.add(2);
+                }
+            }
 
             if (session.getTimer().isTimeUp() && !gameOver) {
                 gameOver = true;
@@ -225,7 +258,7 @@ public class GameScreen implements Screen {
             Gdx.gl.glEnable(GL20.GL_BLEND);
             shapes.setProjectionMatrix(hudViewport.getCamera().combined);
             shapes.begin(ShapeRenderer.ShapeType.Filled);
-            shapes.setColor(0f, 0f, 0f, 0.5f);
+            shapes.setColor(0f, 0f, 0f, 0.75f);
             shapes.rect(0, 0, hudViewport.getWorldWidth(), hudViewport.getWorldHeight());
             shapes.end();
             pauseMenu.act(delta);
@@ -236,6 +269,18 @@ public class GameScreen implements Screen {
             } else {
                 session.getSpellTome().setVisible(true);
             }
+        }
+
+        if (helping) {
+            Gdx.gl.glEnable(GL20.GL_BLEND);
+            shapes.setProjectionMatrix(hudViewport.getCamera().combined);
+            shapes.begin(ShapeRenderer.ShapeType.Filled);
+            shapes.setColor(0f, 0f, 0f, 0.5f);
+            shapes.rect(0, 0, hudViewport.getWorldWidth(), hudViewport.getWorldHeight());
+            shapes.end();
+
+            helpOverlay.draw(game.batch);
+           
         }
 
         if (tomeOpen) {
@@ -297,6 +342,11 @@ public class GameScreen implements Screen {
             }
             return false;
         }
+        @Override
+        public boolean keyDown(int keycode) {
+            if (paused) return false;
+            return Inventory.selectByKey(keycode);
+        }
     };
 
     private void renderDebug() {
@@ -311,12 +361,14 @@ public class GameScreen implements Screen {
         worldViewport.update(width, height);
         hudViewport.update(width, height, true);
         pauseMenu.resize(width, height);
+        helpOverlay.resize(width,height);
     }
 
     @Override
     public void dispose() {
         shapes.dispose();
         pauseMenu.dispose();
+        helpOverlay.dispose();
         tomeMenu.dispose();
         hudFont.dispose();
         objectiveFont.dispose();

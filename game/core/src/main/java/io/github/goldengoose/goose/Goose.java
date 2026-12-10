@@ -10,6 +10,7 @@ import io.github.goldengoose.player.Player;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
+import io.github.goldengoose.world.Score;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.audio.AudioManager;
 
@@ -207,6 +208,9 @@ public class Goose extends Entity {
     }
 
     public void trap(float duration) {
+        if (!isTrapped()) {
+            Score.add(50);
+        }
         trappedTimer = Math.max(trappedTimer, duration);
     }
 

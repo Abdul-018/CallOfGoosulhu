@@ -1,10 +1,11 @@
 package io.github.goldengoose.player;
 
+import com.badlogic.gdx.Input;
 import java.util.ArrayList;
 
 public class Inventory {
     
-    public static final int SIZE = 5;
+    public static final int SIZE = 3;
     public static int currentItemIndex = 0;
 
     private ArrayList<String> inventory;
@@ -62,6 +63,20 @@ public class Inventory {
         }
 
     }
+
+    public static boolean selectSlot(int index) {
+        if (index < 0 || index >= SIZE) {
+            return false;
+        }
+        currentItemIndex = index;
+        return true;
+    }
+
+    public static boolean selectByKey(int keycode) {
+        if (keycode >= Input.Keys.NUM_1 && keycode <= Input.Keys.NUM_9) {
+            int index = keycode - Input.Keys.NUM_1;
+            return selectSlot(index);
+        }
+        return false;
+    }
 }
-
-
