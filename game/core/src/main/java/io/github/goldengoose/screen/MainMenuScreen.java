@@ -26,7 +26,7 @@ import io.github.goldengoose.player.Player;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import static io.github.goldengoose.assets.Assets.TUT_BUTTON;
-import static io.github.goldengoose.assets.Assets.DIFF_BUTTON;
+import static io.github.goldengoose.assets.Assets.LEADERBOARD_BUTTON;
 import static io.github.goldengoose.assets.Assets.PLAY_BUTTON;
 import static io.github.goldengoose.assets.Assets.QUIT_BUTTON;
 import io.github.goldengoose.world.GameSession;
@@ -62,11 +62,13 @@ public class MainMenuScreen implements Screen {
     private Actor settingsActor;
     private Table mainTable;
     private ImageButton tutButton;
+    private ImageButton leaderboardButton;
     private SettingsMenu SettingsMenu;
     private ImageButton playButton;
     private ImageButton quitButton;
     private Table tutorialControls;
     private Table settingsControls;
+    private Table leaderboardControls;
 
 
 
@@ -96,12 +98,15 @@ public class MainMenuScreen implements Screen {
         
         Texture tutTexture = new Texture(Gdx.files.internal(TUT_BUTTON));
         tutTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        Texture leaderboardTexture = new Texture(Gdx.files.internal(LEADERBOARD_BUTTON));
+        leaderboardTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         Texture playTexture = new Texture(Gdx.files.internal(PLAY_BUTTON));
         playTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         Texture quitTexture = new Texture(Gdx.files.internal(QUIT_BUTTON));
         quitTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 
         tutButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(tutTexture)));
+        leaderboardButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(leaderboardTexture)));
         playButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(playTexture)));
         quitButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(quitTexture)));
 
@@ -137,13 +142,20 @@ public class MainMenuScreen implements Screen {
         settingsControls.setFillParent(true);
         settingsControls.bottom();
 
+        leaderboardControls = new Table();
+        leaderboardControls.setFillParent(true);
+        leaderboardControls.bottom();
+
         TextButton tutorialBackButton = new TextButton("BACK", UiStyles.button(menuFont));
+        TextButton leaderboardBackButton = new TextButton("BACK", UiStyles.button(menuFont));
         TextButton settingsDoneButton = new TextButton("DONE", UiStyles.button(menuFont));
 
         tutorialControls.add(tutorialBackButton).padBottom(20);
+        leaderboardControls.add(leaderboardBackButton).padBottom(20);
         settingsControls.add(settingsDoneButton).padBottom(20);
         tutorialControls.setVisible(false);
         settingsControls.setVisible(false);
+        leaderboardControls.setVisible(false);
 
         tutorialBackButton.addListener(new ChangeListener() {
             @Override
@@ -152,6 +164,15 @@ public class MainMenuScreen implements Screen {
                 tutorialControls.setVisible(false);
             }
         });
+
+        leaderboardBackButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                //FILL
+                leaderboardControls.setVisible(false);
+            }
+        });
+
 
         settingsDoneButton.addListener(new ChangeListener() {
             @Override
@@ -168,6 +189,15 @@ public class MainMenuScreen implements Screen {
             }
         });
         
+        leaderboardButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                //FILL
+                tutorialControls.setVisible(true);
+            }
+        });
+
+
         playButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -201,6 +231,7 @@ public class MainMenuScreen implements Screen {
         tutButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         playButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         quitButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
+        leaderboardButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         layoutButtons();
 
 
@@ -208,11 +239,13 @@ public class MainMenuScreen implements Screen {
         stage.addActor(tutButton);
         stage.addActor(playButton);
         stage.addActor(quitButton);
+        stage.addActor(leaderboardButton);
 
         stage.addActor(tutorialActor);
         stage.addActor(tutorialControls);
         stage.addActor(settingsActor);
         stage.addActor(settingsControls);
+        stage.addActor(leaderboardControls);
     }
 
     // so the buttons dont go off screen on diff monitors
@@ -223,6 +256,7 @@ public class MainMenuScreen implements Screen {
         tutButton.setPosition(EDGE_GAP, 20);
         playButton.setPosition(EDGE_GAP + BUTTON_WIDTH + gap, 20);
         quitButton.setPosition(EDGE_GAP + 2 * (BUTTON_WIDTH + gap), 17);
+        leaderboardButton.setPosition(EDGE_GAP + 3 * (BUTTON_WIDTH + gap), 20);
     }
 
     private void hover(ImageButton button) {
@@ -240,16 +274,19 @@ public class MainMenuScreen implements Screen {
         // settings closes itself on esc so just keep the back buttons in sync
         tutorialControls.setVisible(tutMenu.isOpen());
         settingsControls.setVisible(SettingsMenu.isOpen());
+        //leaderboardControls.setVisible(leaderboardMenu.isOpen());
 
         // hide these when a menu is open or u can click them through it
         boolean menuOpen = tutMenu.isOpen() || SettingsMenu.isOpen();
         tutButton.setVisible(!menuOpen);
         playButton.setVisible(!menuOpen);
         quitButton.setVisible(!menuOpen);
+        leaderboardButton.setVisible(!menuOpen);
 
         hover(tutButton);
         hover(playButton);
         hover(quitButton);
+        hover(leaderboardButton);
         stage.act(delta);
         stage.draw();
     }

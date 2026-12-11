@@ -55,6 +55,7 @@ public class Assets {
     public static final String EASY_DIFFICULTY_ICON = "easy_difficulty_icon.png";
     public static final String MEDIUM_DIFFICULTY_ICON = "medium_difficulty_icon.png";
     public static final String HARD_DIFFICULTY_ICON = "hard_difficulty_icon.png";
+    public static final String LEADERBOARD_BUTTON = "leaderboard-button.png";
     //---------------------------------------------------------------------------------//
     // ANIMATION
     //---------------------------------------------------------------------------------//
@@ -181,7 +182,7 @@ public class Assets {
         manager.load(EASY_DIFFICULTY_ICON, Texture.class);
         manager.load(MEDIUM_DIFFICULTY_ICON, Texture.class);
         manager.load(HARD_DIFFICULTY_ICON, Texture.class);
-
+        
         loadAudio();
         manager.finishLoading();
     }
