@@ -62,6 +62,11 @@ public class SettingsMenu{
     
     private MainMenuScreen mainMenu;
 
+    private TextButton easyButton;
+    private TextButton mediumButton;
+    private TextButton hardButton;
+    
+
     public SettingsMenu(Texture texture, MainMenuScreen mainMenu) {
         this.texture = texture;
         this.mainMenu = mainMenu;
@@ -99,8 +104,6 @@ public class SettingsMenu{
         }else{
             stage.setKeyboardFocus(null);
             Gdx.input.setInputProcessor(mainMenu.stage);
-            System.out.println(Player.name);
-            System.out.println(GameSession.difficulty);
         }
     }
 
@@ -111,13 +114,6 @@ public class SettingsMenu{
     public void draw(SpriteBatch batch, Viewport hud) {
 
         if (!open) return;
-
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)){
-            setOpen(false);
-
-            return;
-        }
-
 
         update();
 
@@ -152,9 +148,17 @@ public class SettingsMenu{
         textField.setColor(TEXT_BOX_COLOR);
         textField.setSize(pageWidth, TEXT_BOX_HEIGHT);
 
+        easyButton.setPosition(rightPageX+27, y+200);
+        mediumButton.setPosition(rightPageX+27, y+150);
+        hardButton.setPosition(rightPageX+27, y+100);
+
+
         // otherwise the book draws over the box
         batch.flush();
         stage.act(Gdx.graphics.getDeltaTime());
+        stage.addActor(easyButton);
+        stage.addActor(mediumButton);
+        stage.addActor(hardButton);
         stage.draw();
 
         layout.setText(titleFont, "Difficulty", INK, pageWidth, Align.center, true);

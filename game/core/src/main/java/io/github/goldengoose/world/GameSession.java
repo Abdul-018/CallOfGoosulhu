@@ -197,16 +197,8 @@ public class GameSession implements Disposable {
         HARD
     }
 
-    public static void cycleDifficulty(){
-        difficulty = Difficulty.values()[
-            (difficulty.ordinal()+1) % Difficulty.values().length
-        ];
-    }
-
-    public static void cycleDifficultyBack(){
-        difficulty = Difficulty.values()[
-            (difficulty.ordinal()-1 + Difficulty.values().length) % Difficulty.values().length
-        ];
+    public static void setDifficulty(Difficulty newDifficulty){
+        difficulty = newDifficulty;
     }
 
 
