@@ -17,11 +17,15 @@ import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.GameSession.Difficulty;
 import io.github.goldengoose.util.Utilities;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.screen.MainMenuScreen;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener.ChangeEvent;
 
 public class SettingsMenu{
     private static final float SCALE_X = 6f;
@@ -55,6 +59,11 @@ public class SettingsMenu{
     
     private MainMenuScreen mainMenu;
 
+    private TextButton easyButton;
+    private TextButton mediumButton;
+    private TextButton hardButton;
+    
+
     public SettingsMenu(Texture texture, MainMenuScreen mainMenu) {
         this.texture = texture;
         this.mainMenu = mainMenu;
@@ -65,6 +74,10 @@ public class SettingsMenu{
         textField = new TextField("", skin);
 
         stage.addActor(textField);
+
+        easyButton = new TextButton("EASY", UiStyles.button(titleFont));
+        mediumButton = new TextButton("MEDIUM", UiStyles.button(titleFont));
+        hardButton = new TextButton("HARD", UiStyles.button(titleFont));
 
     }
 
@@ -77,8 +90,6 @@ public class SettingsMenu{
         }else{
             stage.setKeyboardFocus(null);
             Gdx.input.setInputProcessor(mainMenu.stage);
-            System.out.println(Player.name);
-            System.out.println(GameSession.difficulty);
         }
     }
 
@@ -89,13 +100,6 @@ public class SettingsMenu{
     public void draw(SpriteBatch batch, Viewport hud) {
 
         if (!open) return;
-
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)){
-            setOpen(false);
-
-            return;
-        }
-
 
         update();
 
@@ -128,39 +132,25 @@ public class SettingsMenu{
         textField.setColor(TEXT_BOX_COLOR);
         textField.setSize(pageWidth, TEXT_BOX_HEIGHT);
 
+        easyButton.setPosition(rightPageX+27, y+200);
+        mediumButton.setPosition(rightPageX+27, y+150);
+        hardButton.setPosition(rightPageX+27, y+100);
+
+
         // otherwise the book draws over the box
         batch.flush();
         stage.act(Gdx.graphics.getDeltaTime());
+        stage.addActor(easyButton);
+        stage.addActor(mediumButton);
+        stage.addActor(hardButton);
         stage.draw();
 
         layout.setText(titleFont, "Difficulty", INK, pageWidth, Align.center, true);
         titleFont.draw(batch, layout, rightPageX, pageTop);
 
-        layout.setText(titleFont, "Easy", easyColor, pageWidth, Align.center, true);
-        titleFont.draw(batch, layout, rightPageX, underTitle);
-
-        layout.setText(titleFont, "Medium", mediumColor, pageWidth, Align.center, true);
-        titleFont.draw(batch, layout, rightPageX, underTitle - OPTION_SPACING);
-
-        layout.setText(titleFont, "Hard", hardColor, pageWidth, Align.center, true);
-        titleFont.draw(batch, layout, rightPageX, underTitle - OPTION_SPACING * 2);
     }
 
     public void update(){
-
-        if (GameSession.difficulty == GameSession.Difficulty.EASY){
-            easyColor = SELECTED;
-            mediumColor = INK;
-            hardColor = INK;
-        }else if(GameSession.difficulty == GameSession.Difficulty.MEDIUM){
-            easyColor = INK;
-            mediumColor = SELECTED;
-            hardColor = INK;
-        }else{
-            easyColor = INK;
-            mediumColor = INK;
-            hardColor = SELECTED;
-        }
 
         String nameInput = textField.getText();
         Player.changeName(nameInput);
@@ -170,6 +160,37 @@ public class SettingsMenu{
                 stage.setKeyboardFocus(null);
             }
         });
+
+        easyButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                GameSession.setDifficulty(Difficulty.EASY);
+                easyButton.getLabel().setColor(Color.FIREBRICK);
+                mediumButton.getLabel().setColor(Color.WHITE);
+                hardButton.getLabel().setColor(Color.WHITE);
+            }
+        });
+
+        mediumButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                GameSession.setDifficulty(Difficulty.MEDIUM);
+                easyButton.getLabel().setColor(Color.WHITE);
+                mediumButton.getLabel().setColor(Color.FIREBRICK);
+                hardButton.getLabel().setColor(Color.WHITE);
+            }
+        });
+
+        hardButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                GameSession.setDifficulty(Difficulty.HARD);
+                easyButton.getLabel().setColor(Color.WHITE);
+                mediumButton.getLabel().setColor(Color.WHITE);
+                hardButton.getLabel().setColor(Color.FIREBRICK);
+            }
+        });
+
 
     }
 
