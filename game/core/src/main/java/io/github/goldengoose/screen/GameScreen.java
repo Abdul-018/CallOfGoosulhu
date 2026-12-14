@@ -162,7 +162,7 @@ public class GameScreen implements Screen {
                 surviveTime += delta;
                 while (surviveTime >= 1f) {
                     surviveTime -= 1f;
-                    Score.add(2);
+                    Score.add(2*(GameSession.difficulty_multiplier));
                 }
             }
 

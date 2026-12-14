@@ -19,7 +19,7 @@ public class PentagramTrapSpell extends Spell {
 
 
         range = 120f;
-        cooldown = 15f;
+        cooldown = 15f*(GameSession.difficulty_multiplier);
     }
 
     @Override

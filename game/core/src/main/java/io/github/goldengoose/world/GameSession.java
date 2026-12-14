@@ -210,6 +210,7 @@ public class GameSession implements Disposable {
     public void setDebug(boolean debug) { this.debug = debug; }
 
     public static Difficulty difficulty = Difficulty.EASY;
+    public static float difficulty_multiplier = 1f; 
 
 
     public enum Difficulty{
@@ -220,6 +221,13 @@ public class GameSession implements Disposable {
 
     public static void setDifficulty(Difficulty newDifficulty){
         difficulty = newDifficulty;
+        if (difficulty == Difficulty.MEDIUM){
+            difficulty_multiplier = 1.25f;
+        }else if (difficulty == Difficulty.HARD){
+            difficulty_multiplier = 1.5f;
+        }else{
+            difficulty_multiplier = 1f;
+        }
     }
 
 

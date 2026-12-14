@@ -3,7 +3,7 @@ package io.github.goldengoose.world;
 public class Score {
     private static int score = 0;
 
-    public static void add(int amount) {
+    public static void add(float amount) {
         score += amount;
     }
 
