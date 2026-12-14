@@ -172,7 +172,8 @@ public class GooseAI {
         // and when theyre invisible
         boolean playerHidden = goose.getPlayer().isHidden() || goose.getPlayer().isTeleporting()
             || goose.getPlayer().isInvisible();
-        boolean detected = !playerHidden && (canSeePlayer() || canHearPlayer(true)) && hasLineOfSight();
+        // purified geese never notice u
+        boolean detected = !goose.isPurified() && !playerHidden && (canSeePlayer() || canHearPlayer(true)) && hasLineOfSight();
 
         // TODO: Once we determine how player makes noise, replace true with variable:
 
@@ -192,6 +193,10 @@ public class GooseAI {
             state = GooseState.SWARMING;
         } else if (state == GooseState.SWARMING && playerDist2 > resumeRange * resumeRange) {
             state = GooseState.CHASING;
+        }
+
+        if (goose.isPurified() && (state == GooseState.CHASING || state == GooseState.SWARMING)) {
+            state = GooseState.IDLE;
         }
 
         if (confusedTimer > 0f){

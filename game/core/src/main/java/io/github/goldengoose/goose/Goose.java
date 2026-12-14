@@ -1,10 +1,12 @@
 package io.github.goldengoose.goose;
 
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.assets.Assets;
@@ -43,6 +45,24 @@ public class Goose extends Entity {
         confusedIcon = region;
     }
 
+    // halo for purified geese
+    private static Animation<TextureRegion> halo;
+    private static final int HALO_WIDTH = 10;
+    private static final int HALO_HEIGHT = 6;
+    private static final float HALO_FRAME_TIME = 0.15f;
+
+    // how far down the head is on each frame
+    private static final int[][] WALK_HEAD_TOP = {{4,3,5,4,3,5}, {4,3,6,4,3,6}, {4,3,6,4,3,6}};
+    private static final int[][] RUN_HEAD_TOP  = {{7,5,8,6,6,7}, {7,5,9,6,6,8}, {7,5,8,6,6,7}};
+    // where the head is sideways for each row
+    private static final float[] WALK_HEAD_X = {11.5f, 11f, 16.5f};
+    private static final float[] RUN_HEAD_X  = {11.5f, 11f, 19.5f};
+
+    public static void setHalo(Texture sheet){
+        halo = new Animation<>(HALO_FRAME_TIME, TextureRegion.split(sheet, HALO_WIDTH, HALO_HEIGHT)[0]);
+        halo.setPlayMode(Animation.PlayMode.LOOP);
+    }
+
     // Size of each frame
     private static final int SOURCE_SIZE = 24;
     // Size to draw them, slightly larger to reduce mixelation
@@ -64,15 +84,22 @@ public class Goose extends Entity {
     private AudioManager audio;
     private boolean honk;
     private float trappedTimer = 0f;
+    private boolean purified = false;
+    // own timer so the halo still bobs when its stood still
+    private float haloTime = 0f;
 
     private final Animation<TextureRegion>[] walkAnimations;
     private final Animation<TextureRegion>[] runAnimations;
+    private final Animation<TextureRegion>[] friendlyWalkAnimations;
+    private final Animation<TextureRegion>[] friendlyRunAnimations;
 
     private float stateTime = 0f;
 
     public Goose(Player player, Vector2 position, CollisionMap collision, Assets assets) {
         walkAnimations = Utilities.createAnimations(assets.getTexture(Assets.GOOSE_WALK), WALK_FRAME_TIME, SOURCE_SIZE);
         runAnimations = Utilities.createAnimations(assets.getTexture(Assets.GOOSE_RUN), RUN_FRAME_TIME, SOURCE_SIZE);
+        friendlyWalkAnimations = Utilities.createAnimations(assets.getTexture(Assets.GOOSE_FRIENDLY_WALK), WALK_FRAME_TIME, SOURCE_SIZE);
+        friendlyRunAnimations = Utilities.createAnimations(assets.getTexture(Assets.GOOSE_FRIENDLY_RUN), RUN_FRAME_TIME, SOURCE_SIZE);
         this.collision = collision;
 
         this.player = player;
@@ -81,6 +108,8 @@ public class Goose extends Entity {
 
     @Override
     public void update(float deltaTime) {
+        haloTime += deltaTime;
+
         if (trappedTimer > 0f) {
             trappedTimer -= deltaTime;
             // A goose that has been trapped between other geese isn't updating, so don t let the pushes pile up
@@ -113,6 +142,7 @@ public class Goose extends Entity {
         }
 
         Animation<TextureRegion>[] animations = gooseAI.isRunning() ? runAnimations : walkAnimations;
+        if (purified) animations = gooseAI.isRunning() ? friendlyRunAnimations : friendlyWalkAnimations;
         TextureRegion frame = animations[row].getKeyFrame(stateTime);
 
         if (flip) {
@@ -121,7 +151,9 @@ public class Goose extends Entity {
             batch.draw(frame, position.x, position.y, DRAW_SIZE, DRAW_SIZE);
         }
 
-        if (gooseAI.isAlerted()) {
+        if (purified) {
+            renderHalo(batch, animations[row].getKeyFrameIndex(stateTime), row, flip);
+        } else if (gooseAI.isAlerted()) {
             renderIcon(batch, alertIcon, gooseAI.getAlertElapsed(), gooseAI.getAlertRemaining());
 
         } else if (gooseAI.isConfused()){
@@ -143,6 +175,24 @@ public class Goose extends Entity {
         batch.setColor(1f, 1f, 1f, alpha);
         batch.draw(icon, position.x + DRAW_SIZE / 2f - w / 2f, position.y + DRAW_SIZE + ICON_GAP + bob, w, h);
         batch.setColor(1f, 1f, 1f, 1f);
+    }
+
+    // keeps the halo on its head
+    private void renderHalo(SpriteBatch batch, int column, int row, boolean flip) {
+        if (halo == null) return;
+
+        boolean running = gooseAI.isRunning();
+        int headTop = running ? RUN_HEAD_TOP[row][column] : WALK_HEAD_TOP[row][column];
+        float headXSrc = running ? RUN_HEAD_X[row] : WALK_HEAD_X[row];
+        float headX = flip ? (SOURCE_SIZE - headXSrc) : headXSrc;
+
+        float scale = DRAW_SIZE / SOURCE_SIZE;
+        float haloW = HALO_WIDTH * scale;
+        float haloH = HALO_HEIGHT * scale;
+        float bob = 1.2f * MathUtils.sin(haloTime * 4f);
+        float x = position.x + headX * scale - haloW / 2f;
+        float y = position.y + (SOURCE_SIZE - headTop) * scale + 1f + bob;
+        batch.draw(halo.getKeyFrame(haloTime), x, y, haloW, haloH);
     }
 
     @Override
@@ -225,5 +275,13 @@ public class Goose extends Entity {
     */
    public void lureTo(Vector2 target, float duration) {
         gooseAI.lureTo(target, duration);
+    }
+
+    public void purify() {
+        purified = true;
+    }
+
+    public boolean isPurified() {
+        return purified;
     }
 }

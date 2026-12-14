@@ -30,6 +30,11 @@ public class Assets {
     public static final String INVISIBILITY_SIGIL = "invisibility_sigil_sheet.png";
     public static final String INVISIBILITY_SMOKE = "invisibility_smoke_sheet.png";
     public static final String INVISIBILITY_SHIMMER = "invisibility_shimmer_sheet.png";
+    public static final String PURIFICATION_SPELL = "purification_spell.png";
+    public static final String PURIFICATION_BEAM = "purification_beam_sheet.png";
+    public static final String GOOSE_FRIENDLY_WALK = "friendly_goose_walking.png";
+    public static final String GOOSE_FRIENDLY_RUN = "friendly_goose_running.png";
+    public static final String GOOSE_HALO = "goose_halo_sheet.png";
     public static final String SPELL_TOME = "spell_tome_w_writing.png";
     public static final String SPELL_TOME_EMPTY = "spell_tome.png";
     public static final String TUT_BUTTON = "tutorial-button.png";
@@ -153,6 +158,11 @@ public class Assets {
         manager.load(INVISIBILITY_SIGIL, Texture.class);
         manager.load(INVISIBILITY_SMOKE, Texture.class);
         manager.load(INVISIBILITY_SHIMMER, Texture.class);
+        manager.load(PURIFICATION_SPELL, Texture.class);
+        manager.load(PURIFICATION_BEAM, Texture.class);
+        manager.load(GOOSE_FRIENDLY_WALK, Texture.class);
+        manager.load(GOOSE_FRIENDLY_RUN, Texture.class);
+        manager.load(GOOSE_HALO, Texture.class);
         manager.load(SPELL_TOME, Texture.class);
         manager.load(SPELL_TOME_EMPTY, Texture.class);
         manager.load(BREAD_DISPENSER, TextureAtlas.class);
