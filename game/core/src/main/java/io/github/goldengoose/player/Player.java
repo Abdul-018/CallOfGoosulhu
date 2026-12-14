@@ -1,5 +1,7 @@
 package io.github.goldengoose.player;
 
+import java.util.Arrays;
+
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
@@ -7,13 +9,14 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
+
+import io.github.goldengoose.assets.Assets;
+import io.github.goldengoose.audio.AudioManager;
+import io.github.goldengoose.items.Lantern;
+import io.github.goldengoose.ui.PatienceRing;
+import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
-import io.github.goldengoose.util.InputManager;
-import io.github.goldengoose.audio.AudioManager;
-import io.github.goldengoose.assets.Assets;
-
-import java.util.Arrays;
 
 /**
  * UR_AVATAR: "The player will control an avatar representing an undergraduate student" <br>
@@ -72,6 +75,9 @@ public class Player extends Entity {
     private boolean inMud = false;
     private float pulling = 0f;
     private float teleportTimer = 0f;
+    private float speedBoostTimer = 0f;
+    private float speedBoostDuration = 0f;
+    private float speedMultiplier = 1f;
     private float invisibleTimer = 0f;
     private Animation<TextureRegion> invisibleShimmer;
 
@@ -123,6 +129,18 @@ public class Player extends Entity {
         return transformed;
     }
 
+    public boolean isProtectedByLantern() {
+        for (Lantern.LanternEntity e : Lantern.ActiveLanterns) {
+            double d = Math.sqrt((position.x-e.getPos().x)*(position.x-e.getPos().x)+(position.y-e.getPos().y)*(position.y-e.getPos().y));
+            if (d<=e.getRadius()/2) {
+                PatienceRing.playerisProtected = true;
+                return true;
+            }
+        }
+        PatienceRing.playerisProtected = false;
+        return false;
+    }
+
     /**
      * FR_MUD: "Slow the avatar while in mud puddles unless boots equipped"
      * @param inMud in mud or not
@@ -138,6 +156,27 @@ public class Player extends Entity {
     public void setCollision(CollisionMap collision) { this.collision = collision; }
     public void setAudio(AudioManager audio) {this.audio = audio; }
 
+    /**
+     * Applies a temporary movement speed boost to the player.
+     * @param multiplier speed factor (e.g. 1.35f for +35% speed)
+     * @param duration duration of the boost in seconds
+     */
+    public void applySpeedBoost(float multiplier, float duration) {
+        this.speedMultiplier = multiplier;
+        this.speedBoostTimer = Math.max(this.speedBoostTimer, duration);
+        this.speedBoostDuration = Math.max(this.speedBoostDuration, duration);
+    }
+
+    public boolean hasSpeedBoost() {
+        return speedBoostTimer > 0f;
+    }
+    public float getSpeedBoostTimer() {
+        return speedBoostTimer;
+    }
+
+    public float getSpeedBoostPercent() {
+        if (speedBoostDuration <= 0f || speedBoostTimer <= 0f) return 0f;
+        return Math.min(1f, speedBoostTimer / speedBoostDuration);
     public void setInvisibleShimmer(Texture sheet) {
         invisibleShimmer = new Animation<>(SHIMMER_FRAME_TIME, TextureRegion.split(sheet, DRAW_WIDTH, DRAW_HEIGHT)[0]);
         invisibleShimmer.setPlayMode(Animation.PlayMode.LOOP);
@@ -146,9 +185,17 @@ public class Player extends Entity {
     @Override
     public void update(float deltaTime) {
         if (teleportTimer > 0f) teleportTimer = Math.max(0f, teleportTimer - deltaTime);
+        if (speedBoostTimer > 0f) {
+            speedBoostTimer = Math.max(0f, speedBoostTimer - deltaTime);
+            if (speedBoostTimer == 0f) {
+                speedMultiplier = 1f;
+                speedBoostDuration = 0f;
+            }
+        }
         if (invisibleTimer > 0f) invisibleTimer = Math.max(0f, invisibleTimer - deltaTime);
 
-        float speed = inMud ? MUD_SPEED : SPEED;
+        float baseSpeed = inMud ? MUD_SPEED : SPEED;
+        float speed = baseSpeed * speedMultiplier;
         // cant walk about while ur teleporting
         if (isTeleporting()) velocity.setZero();
         else velocity.set(InputManager.getHorizontal(), InputManager.getVertical()).nor();

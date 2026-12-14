@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Disposable;
+
 import io.github.goldengoose.assets.Assets;
 
 /** Ring that empties as patience drops, with an eye that panics. (UR_PATIENCE) */
@@ -25,14 +26,17 @@ public class PatienceRing implements Disposable {
     private static final Color[] RED = { Color.valueOf("5a1222"), Color.valueOf("962234"), Color.valueOf("ce4048"), Color.valueOf("fa968c") };
 
     private final Texture frame;
+    private final Texture frameProtected;
     private final TextureRegion[][] eyes;
     private final Pixmap pixmap = new Pixmap(SIZE, SIZE, Pixmap.Format.RGBA8888);
     private final Texture fillTexture = new Texture(pixmap);
     private final Color[] colours = { new Color(), new Color(), new Color(), new Color() };
     private float patience = 1f, clock, blinkTimer = 4f;
+    public static boolean playerisProtected = false;
 
     public PatienceRing(Assets assets) {
         frame = assets.getTexture(Assets.PATIENCE_FRAME);
+        frameProtected = assets.getTexture(Assets.PATIENCE_FRAME_PROTECTED);
         eyes = TextureRegion.split(assets.getTexture(Assets.PATIENCE_EYES), SIZE * 2, SIZE * 2);
         update(0f, 1f);
     }
@@ -66,7 +70,11 @@ public class PatienceRing implements Disposable {
 
     public void draw(SpriteBatch batch, float x, float y, float pixel) {
         boolean blinking = blinkTimer < 0f && eyeState() < 3;
-        batch.draw(frame, x, y, SIZE * pixel, SIZE * pixel);
+        if (playerisProtected){
+            batch.draw(frameProtected, x, y, SIZE * pixel, SIZE * pixel);
+        }else{
+            batch.draw(frame, x, y, SIZE * pixel, SIZE * pixel);
+        }
         batch.draw(fillTexture, x, y, SIZE * pixel, SIZE * pixel);
         batch.draw(eyes[blinking ? 1 : 0][eyeState()], x, y, SIZE * pixel, SIZE * pixel);
     }

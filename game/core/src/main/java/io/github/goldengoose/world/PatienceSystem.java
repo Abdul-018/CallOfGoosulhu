@@ -1,8 +1,10 @@
 package io.github.goldengoose.world;
 
-import com.badlogic.gdx.math.MathUtils;
-import io.github.goldengoose.goose.Goose;
 import java.util.List;
+
+import com.badlogic.gdx.math.MathUtils;
+
+import io.github.goldengoose.goose.Goose;
 
 /**
  * FR_PATIENCE: "Will reduce the patience level on each nearby honk and refill when in a “safe” zone."
@@ -18,7 +20,7 @@ public class PatienceSystem {
 
     private float patience = 1.0f;
 
-    public void update(float delta, List<Goose> geese, boolean playerTeleporting) {
+    public void update(float delta, List<Goose> geese, boolean playerTeleporting, float drainMult) {
         // Patience scales with number of geese surrounding player
         float pressure = 0f;
 
@@ -36,7 +38,7 @@ public class PatienceSystem {
         }
 
         if (pressure > 0) {
-            patience -= DRAIN_PER_SECOND * pressure * delta;
+            patience -= drainMult*(DRAIN_PER_SECOND * pressure * delta);
         } else {
             patience += RESTORE_PER_SECOND * delta;
         }

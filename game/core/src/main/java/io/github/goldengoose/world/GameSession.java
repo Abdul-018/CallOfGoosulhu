@@ -1,5 +1,8 @@
 package io.github.goldengoose.world;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -8,20 +11,22 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.Viewport;
+
 import io.github.goldengoose.GameTimer;
 import io.github.goldengoose.assets.Assets;
+import io.github.goldengoose.audio.AudioManager;
+import io.github.goldengoose.hidden_events.HiddenEventsHandler;
+import io.github.goldengoose.items.CoffeeMug;
+import io.github.goldengoose.items.FriedFish;
+import io.github.goldengoose.items.Lantern;
+import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.spells.ElderSignSpell;
 import io.github.goldengoose.spells.InvisibilitySpell;
 import io.github.goldengoose.spells.PentagramTrapSpell;
 import io.github.goldengoose.spells.PortalSpell;
 import io.github.goldengoose.spells.SpellTome;
-import io.github.goldengoose.hidden_events.HiddenEventsHandler;
-import io.github.goldengoose.audio.AudioManager;
 import io.github.goldengoose.util.InputManager;
-
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * Stores persistent per playthrough info, like player, timer, spell tome, patience, objectives, audio
@@ -38,6 +43,7 @@ public class GameSession implements Disposable {
     private final Viewport worldViewport;
 
     private final Player player;
+    private final Inventory inventory = new Inventory();
     private final Vector2 playerCentre = new Vector2();
     private final GameTimer timer = new GameTimer(5 * 60);
     private final SpellTome spellTome;
@@ -81,6 +87,16 @@ public class GameSession implements Disposable {
         this.audio = audio;
 
         enter(startArea, startSpawn);
+        Lantern.ActiveLanterns.clear();
+        currentArea.getWorld().addEntity(new Lantern.LanternItem(new Vector2(player.position.x - 64, player.position.y),inventory,audio,this));
+        float coffeeX = player.position.x + (player.getWidth() / 2f) - 10f;
+        float coffeeY = player.position.y - 32f;
+        currentArea.getWorld().addEntity(
+            new FriedFish(new Vector2(coffeeX + 40f, coffeeY), assets.getTexture(Assets.FRIED_FISH), inventory, audio, this)
+        );
+        currentArea.getWorld().addEntity(
+            new CoffeeMug(new Vector2(coffeeX, coffeeY), assets.getTexture(Assets.COFFEE), inventory, audio)
+        );
     }
 
     public void update(float delta) {
@@ -94,7 +110,11 @@ public class GameSession implements Disposable {
         audio.setListener(player.position.x + player.getWidth() / 2f, player.position.y + player.getHeight() / 2f);
         audio.update(delta);
         timer.update(delta);
-        patienceSystem.update(delta, currentArea.getWorld().getGeese(), player.isTeleporting());
+        float damageMult = 1;
+        if (player.isProtectedByLantern()){
+            damageMult = 0.5f;
+        }
+        patienceSystem.update(delta, currentArea.getWorld().getGeese(), player.isTeleporting(), damageMult);
         objectiveSystem.update(delta, keyState, currentArea.getName(), player.getPosition());
         pulseTime += delta;
         checkDoors();
@@ -177,6 +197,7 @@ public class GameSession implements Disposable {
     public GameWorld getWorld()   { return currentArea.getWorld(); }
     public HiddenEventsHandler getEventManager() { return currentArea.getEventManager(); }
     public Player getPlayer()     { return player; }
+    public Inventory getInventory() { return inventory; }
     public GameTimer getTimer()   { return timer; }
     public SpellTome getSpellTome() { return spellTome; }
     public PatienceSystem getPatienceSystem() { return patienceSystem; }
