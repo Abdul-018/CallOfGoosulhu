@@ -3,7 +3,7 @@ package io.github.goldengoose.screen;
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
@@ -29,6 +29,7 @@ import io.github.goldengoose.world.*;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 
 /**
 - UR_WIN: "The player must get to the escape portal by dispersing the obstructing geese, before the timer ends, to win." (See portal)
@@ -98,6 +99,11 @@ public class GameScreen implements Screen {
         Score.reset();
         //SettingsMenu = new SettingsMenu(game.assets.getTexture(Assets.DIFFICULTY_MENU));
 
+        Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
+        pixmap.setColor(Color.WHITE);
+        pixmap.fill();
+        whitePixel = new Texture(pixmap);
+        pixmap.dispose();
         multiplexer.addProcessor(pauseMenu.getStage());
         multiplexer.addProcessor(helpOverlay.getStage());
         multiplexer.addProcessor(session.getSpellTome().getInputProcessor());
@@ -231,6 +237,7 @@ public class GameScreen implements Screen {
         if (debug) renderDebug();
 
         hudViewport.apply();
+        drawTeleportFlash();
         hud.draw(game.batch, hudViewport, hudFont, session.getSpellTome(), session.getKeyState(), session.getInventory(), session.getPlayer());        shapes.setProjectionMatrix(hudViewport.getCamera().combined);
         shapes.begin(ShapeRenderer.ShapeType.Filled);
         session.getSpellTome().drawShapes(shapes, hudViewport);
@@ -282,6 +289,20 @@ public class GameScreen implements Screen {
         float tentacles = Math.max(ending * 2f - 1f, 0f);
         hudViewport.apply();
         tentacleFade.draw(game.batch, hudViewport, tentacles);
+    }
+
+    // white flash when u go through a portal, starts full and fades out as the teleport finishes
+    private void drawTeleportFlash() {
+        float alpha = session.getPlayer().getTeleportProgress();
+        if (alpha <= 0f) return;
+
+        Gdx.gl.glEnable(GL20.GL_BLEND);
+        game.batch.setProjectionMatrix(hudViewport.getCamera().combined);
+        game.batch.begin();
+        game.batch.setColor(1f, 1f, 1f, alpha);
+        game.batch.draw(whitePixel, 0, 0, hudViewport.getWorldWidth(), hudViewport.getWorldHeight());
+        game.batch.setColor(Color.WHITE);
+        game.batch.end();
     }
 
     private void drawObjective() {
@@ -359,6 +380,7 @@ public class GameScreen implements Screen {
         objectiveFont.dispose();
         hud.dispose();
         tentacleFade.dispose();
+        whitePixel.dispose();
     }
 
     @Override public void pause() {}
