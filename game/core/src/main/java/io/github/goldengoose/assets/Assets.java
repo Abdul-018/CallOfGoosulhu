@@ -2,10 +2,10 @@ package io.github.goldengoose.assets;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 
 /**
  * Every file path the game loads (images, maps, music and sound effects) in one place. load() loads
@@ -36,10 +36,11 @@ public class Assets {
     public static final String HOURGLASS_GLASS = "ui/hourglass_glass.png";
     public static final String HOURGLASS_FRAME = "ui/hourglass_frame.png";
     public static final String PATIENCE_FRAME = "ui/patience_frame.png";
+    public static final String PATIENCE_FRAME_PROTECTED = "ui/patience_frame_protected.png";
     public static final String PATIENCE_EYES = "ui/patience_eye_sheet.png";
     public static final String KEYCARD = "ui/keycard.png";
     public static final String KEYCARD_MAGNETISED = "ui/keycard_magnetised.png";
-    public static final String KEYCARD_ITEM = "keycard_item.png";
+    public static final String KEYCARD_ITEM = "keycard_item.png";   
     public static final String VIGNETTE_0 = "ui/vignette_0.png";
     public static final String VIGNETTE_1 = "ui/vignette_1.png";
     public static final String VIGNETTE_2 = "ui/vignette_2.png";
@@ -151,6 +152,7 @@ public class Assets {
         manager.load(HOURGLASS_GLASS, Texture.class);
         manager.load(HOURGLASS_FRAME, Texture.class);
         manager.load(PATIENCE_FRAME, Texture.class);
+        manager.load(PATIENCE_FRAME_PROTECTED, Texture.class);
         manager.load(PATIENCE_EYES, Texture.class);
         manager.load(KEYCARD, Texture.class);
         manager.load(KEYCARD_MAGNETISED, Texture.class);
