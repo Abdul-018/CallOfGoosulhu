@@ -30,6 +30,7 @@ public class Player extends Entity {
     //------------
     private static final float SPEED = 120f;
     private static final float MUD_SPEED = 90f;
+    private static final float SOUL_BOOTS_SPEED = SPEED * 1.2f;
 
     // Amelia frames are 16x32 on the sheet, drawn at double size to match our 32px tiles
     private static final int FRAME_WIDTH = 16;
@@ -73,6 +74,7 @@ public class Player extends Entity {
     private int hidingCount = 0;
     private boolean transformed = false;
     private boolean inMud = false;
+    private boolean soulBoots = false;
     private float pulling = 0f;
     private float teleportTimer = 0f;
     private float speedBoostTimer = 0f;
@@ -177,6 +179,19 @@ public class Player extends Entity {
     public float getSpeedBoostPercent() {
         if (speedBoostDuration <= 0f || speedBoostTimer <= 0f) return 0f;
         return Math.min(1f, speedBoostTimer / speedBoostDuration);
+    }
+
+    /**
+     * FR_MUD: puts the soul boots on for the rest of the run, so mud speeds the player up instead
+     */
+    public void equipSoulBoots() {
+        soulBoots = true;
+    }
+
+    public boolean hasSoulBoots() {
+        return soulBoots;
+    }
+
     public void setInvisibleShimmer(Texture sheet) {
         invisibleShimmer = new Animation<>(SHIMMER_FRAME_TIME, TextureRegion.split(sheet, DRAW_WIDTH, DRAW_HEIGHT)[0]);
         invisibleShimmer.setPlayMode(Animation.PlayMode.LOOP);
@@ -194,7 +209,8 @@ public class Player extends Entity {
         }
         if (invisibleTimer > 0f) invisibleTimer = Math.max(0f, invisibleTimer - deltaTime);
 
-        float baseSpeed = inMud ? MUD_SPEED : SPEED;
+        float mudSpeed = soulBoots ? SOUL_BOOTS_SPEED : MUD_SPEED;
+        float baseSpeed = inMud ? mudSpeed : SPEED;
         float speed = baseSpeed * speedMultiplier;
         // cant walk about while ur teleporting
         if (isTeleporting()) velocity.setZero();
