@@ -148,17 +148,11 @@ public class SettingsMenu{
         textField.setColor(TEXT_BOX_COLOR);
         textField.setSize(pageWidth, TEXT_BOX_HEIGHT);
 
-        easyButton.setPosition(rightPageX+27, y+200);
-        mediumButton.setPosition(rightPageX+27, y+150);
-        hardButton.setPosition(rightPageX+27, y+100);
 
 
         // otherwise the book draws over the box
         batch.flush();
         stage.act(Gdx.graphics.getDeltaTime());
-        stage.addActor(easyButton);
-        stage.addActor(mediumButton);
-        stage.addActor(hardButton);
         stage.draw();
 
         layout.setText(titleFont, "Difficulty", INK, pageWidth, Align.center, true);

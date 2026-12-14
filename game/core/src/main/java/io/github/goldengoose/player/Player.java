@@ -177,6 +177,8 @@ public class Player extends Entity {
     public float getSpeedBoostPercent() {
         if (speedBoostDuration <= 0f || speedBoostTimer <= 0f) return 0f;
         return Math.min(1f, speedBoostTimer / speedBoostDuration);
+    }
+
     public void setInvisibleShimmer(Texture sheet) {
         invisibleShimmer = new Animation<>(SHIMMER_FRAME_TIME, TextureRegion.split(sheet, DRAW_WIDTH, DRAW_HEIGHT)[0]);
         invisibleShimmer.setPlayMode(Animation.PlayMode.LOOP);
