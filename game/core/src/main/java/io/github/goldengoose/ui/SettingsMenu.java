@@ -173,7 +173,7 @@ public class SettingsMenu{
         selectEasy.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                GameSession.difficulty = GameSession.Difficulty.EASY;
+                GameSession.setDifficulty(GameSession.Difficulty.EASY);
                 selectEasy.getLabel().setColor(Color.FIREBRICK);
                 selectMedium.getLabel().setColor(Color.WHITE);
                 selectHard.getLabel().setColor(Color.WHITE);
@@ -183,7 +183,7 @@ public class SettingsMenu{
         selectMedium.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                GameSession.difficulty = GameSession.Difficulty.MEDIUM;
+                GameSession.setDifficulty(GameSession.Difficulty.MEDIUM);
                 selectEasy.getLabel().setColor(Color.WHITE);
                 selectMedium.getLabel().setColor(Color.FIREBRICK);
                 selectHard.getLabel().setColor(Color.WHITE);
@@ -194,7 +194,7 @@ public class SettingsMenu{
         selectHard.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                GameSession.difficulty = GameSession.Difficulty.HARD;
+                GameSession.setDifficulty(GameSession.Difficulty.HARD);
                 selectEasy.getLabel().setColor(Color.WHITE);
                 selectMedium.getLabel().setColor(Color.WHITE);
                 selectHard.getLabel().setColor(Color.FIREBRICK);
