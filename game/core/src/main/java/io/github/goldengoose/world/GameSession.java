@@ -22,6 +22,7 @@ import io.github.goldengoose.items.Lantern;
 import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.spells.ElderSignSpell;
+import io.github.goldengoose.spells.InvisibilitySpell;
 import io.github.goldengoose.spells.PentagramTrapSpell;
 import io.github.goldengoose.spells.PortalSpell;
 import io.github.goldengoose.spells.SpellTome;
@@ -67,6 +68,7 @@ public class GameSession implements Disposable {
         this.assets = assets;
         this.worldViewport = worldViewport;
         player = new Player(assets.getTexture(Assets.PLAYER));
+        player.setInvisibleShimmer(assets.getTexture(Assets.INVISIBILITY_SHIMMER));
 
         spellTome = new SpellTome(assets.getTexture(Assets.SPELL_TOME));
         spellTome.addSpell(new PentagramTrapSpell(this, assets));
@@ -75,6 +77,7 @@ public class GameSession implements Disposable {
         spellTome.addSpell(new ElderSignSpell(this, assets));
 
         spellTome.addSpell(new PortalSpell(this, assets));
+        spellTome.addSpell(new InvisibilitySpell(this, assets));
         portals = new PortalManager(this, assets);
 
         TextureRegion[] keyFrames = TextureRegion.split(assets.getTexture(Assets.INTERACT_KEY), 16, 16)[0];
@@ -215,16 +218,8 @@ public class GameSession implements Disposable {
         HARD
     }
 
-    public static void cycleDifficulty(){
-        difficulty = Difficulty.values()[
-            (difficulty.ordinal()+1) % Difficulty.values().length
-        ];
-    }
-
-    public static void cycleDifficultyBack(){
-        difficulty = Difficulty.values()[
-            (difficulty.ordinal()-1 + Difficulty.values().length) % Difficulty.values().length
-        ];
+    public static void setDifficulty(Difficulty newDifficulty){
+        difficulty = newDifficulty;
     }
 
 

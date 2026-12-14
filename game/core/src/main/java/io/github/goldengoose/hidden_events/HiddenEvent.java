@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.world.Entity;
+import io.github.goldengoose.world.Score;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -84,6 +85,9 @@ public abstract class HiddenEvent extends Entity {
     protected final boolean trigger() {
         if (cooldownRemaining > 0f) {
             return false;
+        }
+        if (timesTriggered == 0) {
+            Score.add(100);
         }
         timesTriggered++;
         revealed = true;

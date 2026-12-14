@@ -12,6 +12,10 @@ public class InputManager {
         return Gdx.input.isKeyJustPressed(Input.Keys.P) || Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE);
     }
 
+    public static boolean help(){
+        return Gdx.input.isKeyJustPressed(Input.Keys.H);
+    }
+
     public static boolean tome() {
         return Gdx.input.isKeyJustPressed(Input.Keys.T);
     }

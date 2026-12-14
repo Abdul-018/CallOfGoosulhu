@@ -14,6 +14,10 @@ import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.Entity;
 import io.github.goldengoose.audio.AudioManager;
 import io.github.goldengoose.world.RenderLayer;
+import io.github.goldengoose.world.Score;
+
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * The glowing circle placed by the Elder Sign spell. Geese within SCARE_RADIUS run away from it until
@@ -32,6 +36,7 @@ public class ElderSign extends Entity {
     private static final float SCARE_RADIUS = 300f;
 
     private final Vector2 otherCentre = new Vector2();
+    private final Set<Goose> scared = new HashSet<>();
 
     private float lifetime = LIFETIME;
     private boolean triggered = false;
@@ -119,6 +124,7 @@ public class ElderSign extends Entity {
         goose.getCentre(otherCentre);
         if (centre.dst2(otherCentre) <= SCARE_RADIUS * SCARE_RADIUS) {
             goose.scareFrom(centre);
+            if (scared.add(goose)) Score.add(10);
         }
     }
 

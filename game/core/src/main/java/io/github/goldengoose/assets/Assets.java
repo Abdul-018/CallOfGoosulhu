@@ -26,6 +26,10 @@ public class Assets {
     public static final String PORTAL_ORANGE = "portal_orange_sheet.png";
     public static final String PORTAL_SPELL_BLUE = "portal_spell_blue.png";
     public static final String PORTAL_SPELL_ORANGE = "portal_spell_orange.png";
+    public static final String INVISIBILITY_SPELL = "invisibility_spell.png";
+    public static final String INVISIBILITY_SIGIL = "invisibility_sigil_sheet.png";
+    public static final String INVISIBILITY_SMOKE = "invisibility_smoke_sheet.png";
+    public static final String INVISIBILITY_SHIMMER = "invisibility_shimmer_sheet.png";
     public static final String SPELL_TOME = "spell_tome_w_writing.png";
     public static final String SPELL_TOME_EMPTY = "spell_tome.png";
     public static final String TUT_BUTTON = "tutorial-button.png";
@@ -51,6 +55,10 @@ public class Assets {
     public static final String QUIT_BUTTON = "quit-button.png";
     public static final String INVENTORY_SLOT = "ui/inventory-slot.png";
     public static final String INVENTORY_SLOT_SELECTED = "ui/inventory-slot-selected.png";
+    public static final String EASY_DIFFICULTY_ICON = "easy_difficulty_icon.png";
+    public static final String MEDIUM_DIFFICULTY_ICON = "medium_difficulty_icon.png";
+    public static final String HARD_DIFFICULTY_ICON = "hard_difficulty_icon.png";
+    public static final String LEADERBOARD_BUTTON = "leaderboard-button.png";
     //---------------------------------------------------------------------------------//
     // ANIMATION
     //---------------------------------------------------------------------------------//
@@ -141,6 +149,10 @@ public class Assets {
         manager.load(PORTAL_ORANGE, Texture.class);
         manager.load(PORTAL_SPELL_BLUE, Texture.class);
         manager.load(PORTAL_SPELL_ORANGE, Texture.class);
+        manager.load(INVISIBILITY_SPELL, Texture.class);
+        manager.load(INVISIBILITY_SIGIL, Texture.class);
+        manager.load(INVISIBILITY_SMOKE, Texture.class);
+        manager.load(INVISIBILITY_SHIMMER, Texture.class);
         manager.load(SPELL_TOME, Texture.class);
         manager.load(SPELL_TOME_EMPTY, Texture.class);
         manager.load(BREAD_DISPENSER, TextureAtlas.class);
@@ -173,6 +185,10 @@ public class Assets {
         manager.load(QUIT_BUTTON, Texture.class);
         manager.load(INVENTORY_SLOT, Texture.class);
         manager.load(INVENTORY_SLOT_SELECTED, Texture.class);
+        manager.load(EASY_DIFFICULTY_ICON, Texture.class);
+        manager.load(MEDIUM_DIFFICULTY_ICON, Texture.class);
+        manager.load(HARD_DIFFICULTY_ICON, Texture.class);
+        
         loadAudio();
         manager.finishLoading();
     }

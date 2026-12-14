@@ -26,7 +26,7 @@ import io.github.goldengoose.player.Player;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import static io.github.goldengoose.assets.Assets.TUT_BUTTON;
-import static io.github.goldengoose.assets.Assets.DIFF_BUTTON;
+import static io.github.goldengoose.assets.Assets.LEADERBOARD_BUTTON;
 import static io.github.goldengoose.assets.Assets.PLAY_BUTTON;
 import static io.github.goldengoose.assets.Assets.QUIT_BUTTON;
 import io.github.goldengoose.world.GameSession;
@@ -62,12 +62,13 @@ public class MainMenuScreen implements Screen {
     private Actor settingsActor;
     private Table mainTable;
     private ImageButton tutButton;
-    private ImageButton settingsButton;
+    private ImageButton leaderboardButton;
     private SettingsMenu SettingsMenu;
     private ImageButton playButton;
     private ImageButton quitButton;
     private Table tutorialControls;
     private Table settingsControls;
+    private Table leaderboardControls;
 
 
 
@@ -97,15 +98,15 @@ public class MainMenuScreen implements Screen {
         
         Texture tutTexture = new Texture(Gdx.files.internal(TUT_BUTTON));
         tutTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
-        Texture diffTexture = new Texture(Gdx.files.internal(DIFF_BUTTON));
-        diffTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        Texture leaderboardTexture = new Texture(Gdx.files.internal(LEADERBOARD_BUTTON));
+        leaderboardTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         Texture playTexture = new Texture(Gdx.files.internal(PLAY_BUTTON));
         playTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         Texture quitTexture = new Texture(Gdx.files.internal(QUIT_BUTTON));
         quitTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 
         tutButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(tutTexture)));
-        settingsButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(diffTexture)));
+        leaderboardButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(leaderboardTexture)));
         playButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(playTexture)));
         quitButton = new ImageButton(new TextureRegionDrawable(new TextureRegion(quitTexture)));
 
@@ -126,12 +127,6 @@ public class MainMenuScreen implements Screen {
             @Override
             public void draw(Batch batch, float parentAlpha) {
                 if (SettingsMenu.isOpen()) {
-                    if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)){
-                        GameSession.cycleDifficulty();
-                    }
-                    if (Gdx.input.isKeyJustPressed(Input.Keys.UP)){
-                        GameSession.cycleDifficultyBack();
-                    }
                     SettingsMenu.draw((SpriteBatch) batch, stage.getViewport());
                 }
             }
@@ -147,13 +142,20 @@ public class MainMenuScreen implements Screen {
         settingsControls.setFillParent(true);
         settingsControls.bottom();
 
+        leaderboardControls = new Table();
+        leaderboardControls.setFillParent(true);
+        leaderboardControls.bottom();
+
         TextButton tutorialBackButton = new TextButton("BACK", UiStyles.button(menuFont));
-        TextButton settingsBackButton = new TextButton("BACK", UiStyles.button(menuFont));
+        TextButton leaderboardBackButton = new TextButton("BACK", UiStyles.button(menuFont));
+        TextButton settingsDoneButton = new TextButton("DONE", UiStyles.button(menuFont));
 
         tutorialControls.add(tutorialBackButton).padBottom(20);
-        settingsControls.add(settingsBackButton).padBottom(20);
+        leaderboardControls.add(leaderboardBackButton).padBottom(20);
+        settingsControls.add(settingsDoneButton).padBottom(20);
         tutorialControls.setVisible(false);
         settingsControls.setVisible(false);
+        leaderboardControls.setVisible(false);
 
         tutorialBackButton.addListener(new ChangeListener() {
             @Override
@@ -163,15 +165,22 @@ public class MainMenuScreen implements Screen {
             }
         });
 
-        settingsBackButton.addListener(new ChangeListener() {
+        leaderboardBackButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                SettingsMenu.setOpen(false);
-                settingsControls.setVisible(false);
+                //FILL
+                leaderboardControls.setVisible(false);
+            }
+        });
+
+
+        settingsDoneButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                game.changeScreen(new StartCutsceneScreen(game));
             }
         });
         
-
         tutButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -179,18 +188,21 @@ public class MainMenuScreen implements Screen {
                 tutorialControls.setVisible(true);
             }
         });
-        settingsButton.addListener(new ChangeListener() {
+        
+        leaderboardButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                //FILL
+                tutorialControls.setVisible(true);
+            }
+        });
+
+
+        playButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 SettingsMenu.setOpen(true);
                 settingsControls.setVisible(true);
-            }
-        });
-        
-        playButton.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                game.changeScreen(new StartCutsceneScreen(game));
             }
         });
 
@@ -217,25 +229,23 @@ public class MainMenuScreen implements Screen {
         
 
         tutButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-
-        settingsButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-
         playButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
-        
         quitButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
+        leaderboardButton.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
         layoutButtons();
 
 
 
         stage.addActor(tutButton);
-        stage.addActor(settingsButton);
         stage.addActor(playButton);
         stage.addActor(quitButton);
+        stage.addActor(leaderboardButton);
 
         stage.addActor(tutorialActor);
         stage.addActor(tutorialControls);
         stage.addActor(settingsActor);
         stage.addActor(settingsControls);
+        stage.addActor(leaderboardControls);
     }
 
     // so the buttons dont go off screen on diff monitors
@@ -246,7 +256,7 @@ public class MainMenuScreen implements Screen {
         tutButton.setPosition(EDGE_GAP, 20);
         playButton.setPosition(EDGE_GAP + BUTTON_WIDTH + gap, 20);
         quitButton.setPosition(EDGE_GAP + 2 * (BUTTON_WIDTH + gap), 17);
-        settingsButton.setPosition(width - EDGE_GAP - BUTTON_WIDTH, 20);
+        leaderboardButton.setPosition(EDGE_GAP + 3 * (BUTTON_WIDTH + gap), 20);
     }
 
     private void hover(ImageButton button) {
@@ -264,18 +274,19 @@ public class MainMenuScreen implements Screen {
         // settings closes itself on esc so just keep the back buttons in sync
         tutorialControls.setVisible(tutMenu.isOpen());
         settingsControls.setVisible(SettingsMenu.isOpen());
+        //leaderboardControls.setVisible(leaderboardMenu.isOpen());
 
         // hide these when a menu is open or u can click them through it
         boolean menuOpen = tutMenu.isOpen() || SettingsMenu.isOpen();
         tutButton.setVisible(!menuOpen);
-        settingsButton.setVisible(!menuOpen);
         playButton.setVisible(!menuOpen);
         quitButton.setVisible(!menuOpen);
+        leaderboardButton.setVisible(!menuOpen);
 
         hover(tutButton);
-        hover(settingsButton);
         hover(playButton);
         hover(quitButton);
+        hover(leaderboardButton);
         stage.act(delta);
         stage.draw();
     }

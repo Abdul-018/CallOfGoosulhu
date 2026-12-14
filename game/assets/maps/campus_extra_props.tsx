@@ -173,7 +173,7 @@
   <image source="../props/washing_line_2.png" width="256" height="78"/>
  </tile>
  <tile id="57">
-  <image source="../props/water_tower.png" width="148" height="184"/>
+  <image source="../props/water_tower.png" width="148" height="200"/>
  </tile>
  <tile id="58">
   <image source="../props/water_tower_2.png" width="96" height="180"/>
