@@ -28,6 +28,7 @@ import io.github.goldengoose.world.*;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 
 /**
 - UR_WIN: "The player must get to the escape portal by dispersing the obstructing geese, before the timer ends, to win." (See portal)
@@ -62,7 +63,7 @@ public class GameScreen implements Screen {
     private final Rectangle viewRect = new Rectangle();
     private final GameSession session;
     private final TentacleFade tentacleFade;
-    private final Texture whitePixel;
+    //private final Texture whitePixel;
 
     private final Texture easyDifficultyTexture;
     private final Texture mediumDifficultyTexture;
