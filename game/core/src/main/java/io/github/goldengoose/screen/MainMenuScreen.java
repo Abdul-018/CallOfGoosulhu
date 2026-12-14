@@ -31,6 +31,7 @@ import static io.github.goldengoose.assets.Assets.PLAY_BUTTON;
 import static io.github.goldengoose.assets.Assets.QUIT_BUTTON;
 import io.github.goldengoose.world.GameSession;
 
+import io.github.goldengoose.ui.LeaderboardMenu;
 import io.github.goldengoose.ui.SettingsMenu;
 import io.github.goldengoose.ui.TutMenu;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -69,6 +70,8 @@ public class MainMenuScreen implements Screen {
     private Table tutorialControls;
     private Table settingsControls;
     private Table leaderboardControls;
+    private LeaderboardMenu leaderboardMenu;
+    private Actor leaderboardActor;
 
 
 
@@ -114,6 +117,7 @@ public class MainMenuScreen implements Screen {
 
         tutMenu = new TutMenu(emptyTomeTexture);
         SettingsMenu = new SettingsMenu(emptyTomeTexture,this);
+        leaderboardMenu = new LeaderboardMenu(emptyTomeTexture);
 
         tutorialActor = new Actor() {
             @Override
@@ -128,6 +132,14 @@ public class MainMenuScreen implements Screen {
             public void draw(Batch batch, float parentAlpha) {
                 if (SettingsMenu.isOpen()) {
                     SettingsMenu.draw((SpriteBatch) batch, stage.getViewport());
+                }
+            }
+        };
+        leaderboardActor = new Actor() {
+            @Override
+            public void draw(Batch batch, float parentAlpha) {
+                if (leaderboardMenu.isOpen()) {
+                    leaderboardMenu.draw((SpriteBatch) batch, stage.getViewport());
                 }
             }
         };
@@ -168,7 +180,7 @@ public class MainMenuScreen implements Screen {
         leaderboardBackButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                //FILL
+                leaderboardMenu.setOpen(false);
                 leaderboardControls.setVisible(false);
             }
         });
@@ -192,8 +204,8 @@ public class MainMenuScreen implements Screen {
         leaderboardButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                //FILL
-                tutorialControls.setVisible(true);
+                leaderboardMenu.setOpen(true);
+                leaderboardControls.setVisible(true);
             }
         });
 
@@ -245,6 +257,7 @@ public class MainMenuScreen implements Screen {
         stage.addActor(tutorialControls);
         stage.addActor(settingsActor);
         stage.addActor(settingsControls);
+        stage.addActor(leaderboardActor);
         stage.addActor(leaderboardControls);
     }
 
@@ -271,13 +284,16 @@ public class MainMenuScreen implements Screen {
         if (tutMenu.isOpen() && Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             tutMenu.setOpen(false);
         }
+        if (leaderboardMenu.isOpen() && Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            leaderboardMenu.setOpen(false);
+        }
         // settings closes itself on esc so just keep the back buttons in sync
         tutorialControls.setVisible(tutMenu.isOpen());
         settingsControls.setVisible(SettingsMenu.isOpen());
-        //leaderboardControls.setVisible(leaderboardMenu.isOpen());
+        leaderboardControls.setVisible(leaderboardMenu.isOpen());
 
         // hide these when a menu is open or u can click them through it
-        boolean menuOpen = tutMenu.isOpen() || SettingsMenu.isOpen();
+        boolean menuOpen = tutMenu.isOpen() || SettingsMenu.isOpen() || leaderboardMenu.isOpen();
         tutButton.setVisible(!menuOpen);
         playButton.setVisible(!menuOpen);
         quitButton.setVisible(!menuOpen);
@@ -301,6 +317,7 @@ public class MainMenuScreen implements Screen {
     public void dispose() {
         stage.dispose();
         menuFont.dispose();
+        leaderboardMenu.dispose();
     }
 
     @Override public void pause() {}

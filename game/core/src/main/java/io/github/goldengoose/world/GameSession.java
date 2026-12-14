@@ -25,6 +25,7 @@ import io.github.goldengoose.spells.ElderSignSpell;
 import io.github.goldengoose.spells.InvisibilitySpell;
 import io.github.goldengoose.spells.PentagramTrapSpell;
 import io.github.goldengoose.spells.PortalSpell;
+import io.github.goldengoose.spells.PurificationSpell;
 import io.github.goldengoose.spells.SpellTome;
 import io.github.goldengoose.util.InputManager;
 
@@ -73,11 +74,9 @@ public class GameSession implements Disposable {
         spellTome = new SpellTome(assets.getTexture(Assets.SPELL_TOME));
         spellTome.addSpell(new PentagramTrapSpell(this, assets));
         spellTome.addSpell(new ElderSignSpell(this, assets));
-        spellTome.addSpell(new PentagramTrapSpell(this, assets));
-        spellTome.addSpell(new ElderSignSpell(this, assets));
-
         spellTome.addSpell(new PortalSpell(this, assets));
         spellTome.addSpell(new InvisibilitySpell(this, assets));
+        spellTome.addSpell(new PurificationSpell(this, assets));
         portals = new PortalManager(this, assets);
 
         TextureRegion[] keyFrames = TextureRegion.split(assets.getTexture(Assets.INTERACT_KEY), 16, 16)[0];

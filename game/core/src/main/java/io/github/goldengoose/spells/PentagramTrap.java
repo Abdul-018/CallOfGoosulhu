@@ -125,6 +125,8 @@ public class PentagramTrap extends Entity {
     @Override
     public void interact(Entity other) {
         if (!(other instanceof Goose goose) || triggered || isExpired()) return;
+        // cant trap purified ones
+        if (goose.isPurified()) return;
 
         Vector2 trapCenter = getCentre(new Vector2());
         Vector2 gooseCenter = goose.getCentre(new Vector2());
