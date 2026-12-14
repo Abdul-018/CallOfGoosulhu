@@ -1,17 +1,20 @@
 package io.github.goldengoose.player;
 
+import java.util.Arrays;
+
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
+
+import io.github.goldengoose.assets.Assets;
+import io.github.goldengoose.audio.AudioManager;
+import io.github.goldengoose.items.Lantern;
+import io.github.goldengoose.ui.PatienceRing;
+import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
-import io.github.goldengoose.util.InputManager;
-import io.github.goldengoose.audio.AudioManager;
-import io.github.goldengoose.assets.Assets;
-
-import java.util.Arrays;
 
 /**
  * UR_AVATAR: "The player will control an avatar representing an undergraduate student" <br>
@@ -113,6 +116,18 @@ public class Player extends Entity {
 
     public boolean isTransformed() {
         return transformed;
+    }
+
+    public boolean isProtectedByLantern() {
+        for (Lantern.LanternEntity e : Lantern.ActiveLanterns) {
+            double d = Math.sqrt((position.x-e.getPos().x)*(position.x-e.getPos().x)+(position.y-e.getPos().y)*(position.y-e.getPos().y));
+            if (d<=e.getRadius()/2) {
+                PatienceRing.playerisProtected = true;
+                return true;
+            }
+        }
+        PatienceRing.playerisProtected = false;
+        return false;
     }
 
     /**
