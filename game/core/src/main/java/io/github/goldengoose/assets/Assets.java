@@ -87,7 +87,8 @@ public class Assets {
     public static final String SFX_PORTAL_PULL = "pull.wav";
     public static final String SFX_PORTAL_OPEN = "audio/sfx/womanGasping.wav";
     public static final String SFX_TELEPORT = "audio/sfx/teleport.wav";
-
+    public static final String SFX_PEARL_THROW = "audio/sfx/pearl_throw.wav";
+    public static final String SFX_PEARL_LAND = "audio/sfx/teleported.wav";
 
     public static final String MUSIC_OUTSIDE = "audio/music/outside.wav";
     public static final String MUSIC_IAN_WAND = "audio/music/ian_wand.wav";
@@ -126,7 +127,7 @@ public class Assets {
 
     private static final String[] SOUNDS = {
         SFX_PENTAGRAM_TRIGGER, SFX_SPELL_FAIL, SFX_ELDER_SIGN_SPELL, SFX_DISPENSER, SFX_BREAD_DISPENSED, SFX_DOOR, SFX_SPLASH,
-        SFX_PORTAL_OPEN, SFX_PORTAL_PULL, SFX_TELEPORT
+        SFX_PORTAL_OPEN, SFX_PORTAL_PULL, SFX_TELEPORT, SFX_PEARL_THROW, SFX_PEARL_LAND
     };
 
     private static final String[] MUSIC_TRACKS = {

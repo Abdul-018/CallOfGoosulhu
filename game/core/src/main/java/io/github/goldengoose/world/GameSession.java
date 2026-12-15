@@ -19,6 +19,7 @@ import io.github.goldengoose.hidden_events.HiddenEventsHandler;
 import io.github.goldengoose.items.CoffeeMug;
 import io.github.goldengoose.items.FriedFish;
 import io.github.goldengoose.items.Lantern;
+import io.github.goldengoose.items.TelePearl;
 import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.spells.ElderSignSpell;
@@ -88,6 +89,7 @@ public class GameSession implements Disposable {
         enter(startArea, startSpawn);
         Lantern.ActiveLanterns.clear();
         currentArea.getWorld().addEntity(new Lantern.LanternItem(new Vector2(player.position.x - 64, player.position.y),inventory,audio,this));
+        currentArea.getWorld().addEntity(new TelePearl.TelePearlItem(new Vector2(player.position.x, player.position.y+32),inventory,audio,this));
         float coffeeX = player.position.x + (player.getWidth() / 2f) - 10f;
         float coffeeY = player.position.y - 32f;
         currentArea.getWorld().addEntity(
