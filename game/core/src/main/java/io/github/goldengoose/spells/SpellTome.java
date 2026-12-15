@@ -1,5 +1,8 @@
 package io.github.goldengoose.spells;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
@@ -10,11 +13,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.Logger;
 import com.badlogic.gdx.utils.viewport.Viewport;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * UR_START_TOME: The player receives a spellbook with 5 (2 for A1) starting spells as the initial starting items. <br>
@@ -26,7 +25,6 @@ public class SpellTome {
     private static final float SCALE_X = 2f;
     private static final float SCALE_Y = 1.5f;
     private static final float PADDING = 20f;
-
     private static final float ICON_OFFSET_X = 11f;
     private static final float ICON_OFFSET_Y = 19f;
 
@@ -43,6 +41,7 @@ public class SpellTome {
     private static final float WHEEL_SLICE_GAP = 6.5f;
     // Thickness of the golden-bronze trim and cyan hover selection border
     private static final float WHEEL_BORDER_THICKNESS = 2.5f;
+     
 
     private final Texture texture;
     private final List<Spell> spells = new ArrayList<>();
@@ -54,6 +53,7 @@ public class SpellTome {
     private boolean visible = true;
     private boolean wheelOpen = false;
     private int hoveredWheelIndex = -1;
+    float noSpellTime = 0f;
     private final Vector2 touchPos = new Vector2();
 
     public SpellTome(Texture texture) {
@@ -289,6 +289,14 @@ public class SpellTome {
         batch.setColor(Color.WHITE);
     }
 
+    public void addNoSpellTime(float inpt){
+        if (noSpellTime <= 0){
+            noSpellTime = inpt;
+        }else{
+            noSpellTime += inpt;
+        }
+    }
+
     /**
      * Activates the currently selected spell
      * @param worldPos world position where the spell should be cast
@@ -343,8 +351,16 @@ public class SpellTome {
     }
 
     public void update(float deltaTime) {
+        if (noSpellTime <= 0){
+            for (Spell spell : spells) {
+                spell.reduceCooldown(deltaTime);
+            }
+        }else{noSpellTime-=deltaTime;}
+    }
+
+    public void resetSpellCooldowns(){
         for (Spell spell : spells) {
-            spell.reduceCooldown(deltaTime);
+            spell.setCooldownPercent(1f);
         }
     }
 

@@ -2,7 +2,7 @@ package io.github.goldengoose.spells;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Vector2;
-import io.github.goldengoose.player.Player;
+
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.world.GameSession;
 
@@ -65,6 +65,7 @@ public abstract class Spell {
         cooldownCounter -= deltaTime;
     }
 
+
     public Texture getTexture() {
         return texture;
     }
@@ -75,5 +76,9 @@ public abstract class Spell {
     public float getCooldownPercent() {
         if (cooldown <= 0) return 0f;
         return Math.max(0f, cooldownCounter / cooldown);
+    }
+
+    public void setCooldownPercent(float inpt) {
+        cooldownCounter = cooldown*Math.min(Math.max(0f, inpt), 1f);
     }
 }
