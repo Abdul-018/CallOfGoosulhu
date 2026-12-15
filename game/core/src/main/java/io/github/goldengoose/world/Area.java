@@ -48,6 +48,7 @@ public class Area implements Disposable {
     private final TiledMapTileLayer mudLayer;
     private float grassStrength = 0f;
     private static final float GRASS_FADE_SPEED = 4f;
+    private static final float PIT_TOUCH_MARGIN = 4f;
 
     private final Animation<TextureRegion> prompt;
     private final List<Door> doors = new ArrayList<>();
@@ -174,8 +175,9 @@ public class Area implements Disposable {
         List<Rectangle> pits = new ArrayList<>();
         for (MapObject object : layer.getObjects()) {
             if (object instanceof RectangleMapObject rect && "Pit".equals(object.getName())) {
-                Rectangle r = rect.getRectangle();
-                pits.add(new Rectangle(r.x - 4, r.y - 4, r.width + 8, r.height + 8));
+                Rectangle pit = rect.getRectangle();
+                // bump it out 4px each side touching dont count otherwise
+                pits.add(new Rectangle(pit.x - PIT_TOUCH_MARGIN, pit.y - PIT_TOUCH_MARGIN, pit.width + PIT_TOUCH_MARGIN * 2, pit.height + PIT_TOUCH_MARGIN * 2));
             }
         }
         if (!pits.isEmpty()) {
