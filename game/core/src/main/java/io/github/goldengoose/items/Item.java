@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.audio.AudioManager;
 import io.github.goldengoose.player.Inventory;
@@ -72,6 +73,10 @@ public abstract class Item extends Entity {
     public Texture getTexture() {
         return texture;
     }
+    protected void setTexture(Texture textureInput) {
+        texture = textureInput;
+    }
+    
 
     @Override
     public void update(float deltaTime) {
@@ -112,5 +117,9 @@ public abstract class Item extends Entity {
     @Override
     public float getHeight() {
         return size;
+    }
+
+    public void addBobTime(float deltaTime){
+        bobTime += deltaTime;
     }
 }
