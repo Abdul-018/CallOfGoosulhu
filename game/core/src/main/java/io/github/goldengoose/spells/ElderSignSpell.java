@@ -19,7 +19,7 @@ public class ElderSignSpell extends Spell {
         castSound = Assets.SFX_ELDER_SIGN_SPELL;
         description = "Inscribe a dispersing circle on the ground. Geese flee the symbol until it fades.";
         range = 120f;
-        cooldown = 15f;
+        cooldown = 15f*(GameSession.difficulty_multiplier);
     }
 
     @Override

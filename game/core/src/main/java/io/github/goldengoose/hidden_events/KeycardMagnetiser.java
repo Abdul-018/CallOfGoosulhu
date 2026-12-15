@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.world.Entity;
+import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.GameWorld;
 import io.github.goldengoose.world.KeyState;
 import io.github.goldengoose.world.Score;
@@ -51,7 +52,7 @@ public class KeycardMagnetiser extends HiddenEvent {
         if (world.getKeyState() == KeyState.UNMAGNETISED && InputManager.interact() && trigger()) {
             stateTime = 0f;
             world.setKeyState(KeyState.MAGNETISED);
-            Score.add(100);
+            Score.add(100*(GameSession.difficulty_multiplier));
         }
     }
 

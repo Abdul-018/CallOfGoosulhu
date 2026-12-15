@@ -343,6 +343,10 @@ public class Player extends Entity {
         return transformed ? gooseSprite.getRegionHeight() : DRAW_HEIGHT;
     }
 
+    public CollisionMap getCollisionMap(){
+        return collision;
+    }
+
     public static void changeName(String newName){
         name = newName;
     }

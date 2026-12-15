@@ -34,6 +34,11 @@ public class Assets {
     public static final String INVISIBILITY_SIGIL = "invisibility_sigil_sheet.png";
     public static final String INVISIBILITY_SMOKE = "invisibility_smoke_sheet.png";
     public static final String INVISIBILITY_SHIMMER = "invisibility_shimmer_sheet.png";
+    public static final String PURIFICATION_SPELL = "purification_spell.png";
+    public static final String PURIFICATION_BEAM = "purification_beam_sheet.png";
+    public static final String GOOSE_FRIENDLY_WALK = "friendly_goose_walking.png";
+    public static final String GOOSE_FRIENDLY_RUN = "friendly_goose_running.png";
+    public static final String GOOSE_HALO = "goose_halo_sheet.png";
     public static final String SPELL_TOME = "spell_tome_w_writing.png";
     public static final String SPELL_TOME_EMPTY = "spell_tome.png";
     public static final String TUT_BUTTON = "tutorial-button.png";
@@ -86,7 +91,8 @@ public class Assets {
     public static final String SFX_PORTAL_PULL = "pull.wav";
     public static final String SFX_PORTAL_OPEN = "audio/sfx/womanGasping.wav";
     public static final String SFX_TELEPORT = "audio/sfx/teleport.wav";
-
+    public static final String SFX_PEARL_THROW = "audio/sfx/pearl_throw.wav";
+    public static final String SFX_PEARL_LAND = "audio/sfx/teleported.wav";
 
     public static final String MUSIC_OUTSIDE = "audio/music/outside.wav";
     public static final String MUSIC_IAN_WAND = "audio/music/ian_wand.wav";
@@ -125,7 +131,7 @@ public class Assets {
 
     private static final String[] SOUNDS = {
         SFX_PENTAGRAM_TRIGGER, SFX_SPELL_FAIL, SFX_ELDER_SIGN_SPELL, SFX_DISPENSER, SFX_BREAD_DISPENSED, SFX_DOOR, SFX_SPLASH,
-        SFX_PORTAL_OPEN, SFX_PORTAL_PULL, SFX_TELEPORT
+        SFX_PORTAL_OPEN, SFX_PORTAL_PULL, SFX_TELEPORT, SFX_PEARL_THROW, SFX_PEARL_LAND
     };
 
     private static final String[] MUSIC_TRACKS = {
@@ -161,6 +167,11 @@ public class Assets {
         manager.load(INVISIBILITY_SIGIL, Texture.class);
         manager.load(INVISIBILITY_SMOKE, Texture.class);
         manager.load(INVISIBILITY_SHIMMER, Texture.class);
+        manager.load(PURIFICATION_SPELL, Texture.class);
+        manager.load(PURIFICATION_BEAM, Texture.class);
+        manager.load(GOOSE_FRIENDLY_WALK, Texture.class);
+        manager.load(GOOSE_FRIENDLY_RUN, Texture.class);
+        manager.load(GOOSE_HALO, Texture.class);
         manager.load(SPELL_TOME, Texture.class);
         manager.load(SPELL_TOME_EMPTY, Texture.class);
         manager.load(BREAD_DISPENSER, TextureAtlas.class);

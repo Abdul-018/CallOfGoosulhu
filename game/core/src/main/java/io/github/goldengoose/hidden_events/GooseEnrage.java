@@ -7,7 +7,7 @@ import io.github.goldengoose.world.GameWorld;
 
 public class GooseEnrage extends HiddenEvent {
 
-    private static final float ENRAGE_DURATION_SECONDS = 20f;
+    private static final float ENRAGE_DURATION_SECONDS = 12f;
     private static final float COOLDOWN_SECONDS = 30f;
 
     private final GameWorld world;

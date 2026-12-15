@@ -19,12 +19,14 @@ import io.github.goldengoose.hidden_events.HiddenEventsHandler;
 import io.github.goldengoose.items.CoffeeMug;
 import io.github.goldengoose.items.FriedFish;
 import io.github.goldengoose.items.Lantern;
+import io.github.goldengoose.items.TelePearl;
 import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.spells.ElderSignSpell;
 import io.github.goldengoose.spells.InvisibilitySpell;
 import io.github.goldengoose.spells.PentagramTrapSpell;
 import io.github.goldengoose.spells.PortalSpell;
+import io.github.goldengoose.spells.PurificationSpell;
 import io.github.goldengoose.spells.SpellTome;
 import io.github.goldengoose.util.InputManager;
 
@@ -73,11 +75,9 @@ public class GameSession implements Disposable {
         spellTome = new SpellTome(assets.getTexture(Assets.SPELL_TOME));
         spellTome.addSpell(new PentagramTrapSpell(this, assets));
         spellTome.addSpell(new ElderSignSpell(this, assets));
-        spellTome.addSpell(new PentagramTrapSpell(this, assets));
-        spellTome.addSpell(new ElderSignSpell(this, assets));
-
         spellTome.addSpell(new PortalSpell(this, assets));
         spellTome.addSpell(new InvisibilitySpell(this, assets));
+        spellTome.addSpell(new PurificationSpell(this, assets));
         portals = new PortalManager(this, assets);
 
         TextureRegion[] keyFrames = TextureRegion.split(assets.getTexture(Assets.INTERACT_KEY), 16, 16)[0];
@@ -89,6 +89,7 @@ public class GameSession implements Disposable {
         enter(startArea, startSpawn);
         Lantern.ActiveLanterns.clear();
         currentArea.getWorld().addEntity(new Lantern.LanternItem(new Vector2(player.position.x - 64, player.position.y),inventory,audio,this));
+        currentArea.getWorld().addEntity(new TelePearl.TelePearlItem(new Vector2(player.position.x, player.position.y+32),inventory,audio,this));
         float coffeeX = player.position.x + (player.getWidth() / 2f) - 10f;
         float coffeeY = player.position.y - 32f;
         currentArea.getWorld().addEntity(
@@ -210,6 +211,7 @@ public class GameSession implements Disposable {
     public void setDebug(boolean debug) { this.debug = debug; }
 
     public static Difficulty difficulty = Difficulty.EASY;
+    public static float difficulty_multiplier = 1f; 
 
 
     public enum Difficulty{
@@ -220,6 +222,13 @@ public class GameSession implements Disposable {
 
     public static void setDifficulty(Difficulty newDifficulty){
         difficulty = newDifficulty;
+        if (difficulty == Difficulty.MEDIUM){
+            difficulty_multiplier = 1.25f;
+        }else if (difficulty == Difficulty.HARD){
+            difficulty_multiplier = 1.5f;
+        }else{
+            difficulty_multiplier = 1f;
+        }
     }
 
 

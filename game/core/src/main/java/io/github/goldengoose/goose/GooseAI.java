@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.world.CollisionMap;
+import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.Score;
 
 /**
@@ -27,8 +28,8 @@ public class GooseAI {
     //------------------------------------------------------------------
     // CONSTANTS
     //------------------------------------------------------------------
-    private static final float IDLE_SPEED = 20f;
-    private static final float CHASING_SPEED = 40f;
+    private static final float IDLE_SPEED = 20f*(GameSession.difficulty_multiplier);
+    private static final float CHASING_SPEED = 40f*(GameSession.difficulty_multiplier);
     private static final float FLEE_SPEED = 50f;
     private static final float ENRAGED_SPEED_MULTIPLIER = 2.5f;
 
@@ -43,14 +44,14 @@ public class GooseAI {
     private static final float MAX_IDLE_WAIT = 10f;
 
     // Detection
-    private static final float VISION_RANGE = 250f;
+    private static final float VISION_RANGE = 250f*(GameSession.difficulty_multiplier);
     private static final float VISION_HALF_ANGLE_DEGREES = 45f;
-    private static final float HEARING_RANGE = 100f;
+    private static final float HEARING_RANGE = 100f*(GameSession.difficulty_multiplier);
 
     // Distance from where the Goose will stop following player and start honking
-    private static final float HONK_RANGE = 42f;
+    private static final float HONK_RANGE = 42f*(GameSession.difficulty_multiplier);
     // Range from which it will still follow the player, ie simply running far enough won't make the goose forget
-    private static final float FOLLOW_RANGE = 300f;
+    private static final float FOLLOW_RANGE = 300f*(GameSession.difficulty_multiplier);
 
     // Geese swarming separation behaviour:
     // Running geese closer than this push each other apart
@@ -172,7 +173,8 @@ public class GooseAI {
         // and when theyre invisible
         boolean playerHidden = goose.getPlayer().isHidden() || goose.getPlayer().isTeleporting()
             || goose.getPlayer().isInvisible();
-        boolean detected = !playerHidden && (canSeePlayer() || canHearPlayer(true)) && hasLineOfSight();
+        // purified geese never notice u
+        boolean detected = !goose.isPurified() && !playerHidden && (canSeePlayer() || canHearPlayer(true)) && hasLineOfSight();
 
         // TODO: Once we determine how player makes noise, replace true with variable:
 
@@ -192,6 +194,10 @@ public class GooseAI {
             state = GooseState.SWARMING;
         } else if (state == GooseState.SWARMING && playerDist2 > resumeRange * resumeRange) {
             state = GooseState.CHASING;
+        }
+
+        if (goose.isPurified() && (state == GooseState.CHASING || state == GooseState.SWARMING)) {
+            state = GooseState.IDLE;
         }
 
         if (confusedTimer > 0f){
@@ -440,7 +446,7 @@ public class GooseAI {
         if (newBread.tryClaim(goose)) {
             bread = newBread;
             eating = false;
-            Score.add(5);
+            Score.add(5*(GameSession.difficulty_multiplier));
         }
     }
 

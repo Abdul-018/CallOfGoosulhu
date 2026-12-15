@@ -102,10 +102,14 @@ public class Leaderboard {
     }
 
     public static void fetchTop(BiConsumer<Array<Entry>, Boolean> onLoaded) {
+        fetchTop(MAX_ENTRIES, onLoaded);
+    }
+
+    public static void fetchTop(int limit, BiConsumer<Array<Entry>, Boolean> onLoaded) {
         JsonValue body = new JsonReader().parse("{\"structuredQuery\":{"
             + "\"from\":[{\"collectionId\":\"scores\"}],"
             + "\"orderBy\":[{\"field\":{\"fieldPath\":\"score\"},\"direction\":\"DESCENDING\"}],"
-            + "\"limit\":" + MAX_ENTRIES + "}}");
+            + "\"limit\":" + limit + "}}");
 
         send(FIRESTORE_URL + ":runQuery?key=" + API_KEY, body, new Net.HttpResponseListener() {
             @Override

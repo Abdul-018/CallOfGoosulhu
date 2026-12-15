@@ -28,6 +28,7 @@ public class PatienceSystem {
             // no patience loss mid teleport, ur invulnerable till the flash goes
             if (playerTeleporting) break;
             if (goose.isTrapped()) continue;
+            if (goose.isPurified()) continue;
             // if theres a wall in the way it shouldnt be able to hurt u, took me way too long to work out this was the bug
             if (!goose.hasLineOfSight()) continue;
             if (goose.isSwarming()) {

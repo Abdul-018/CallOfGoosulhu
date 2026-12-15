@@ -18,7 +18,7 @@ public class PortalSpell extends Spell {
         castSound = Assets.SFX_ELDER_SIGN_SPELL;
         description = "Tear open a blue and an orange portal. Stand on one and press E to step out of the other.";
         range = 120f;
-        cooldown = 4.5f;
+        cooldown = 4.5f*(GameSession.difficulty_multiplier);
         setColour(Portal.Colour.BLUE);
     }
 

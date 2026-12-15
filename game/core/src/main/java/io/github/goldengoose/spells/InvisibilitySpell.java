@@ -20,7 +20,7 @@ public class InvisibilitySpell extends Spell {
         description = "Vanish in a puff of smoke. Geese can't see or hear you for 10 seconds.";
         // click anywhere, it all happens on the player anyway
         range = Float.POSITIVE_INFINITY;
-        cooldown = 30f;
+        cooldown = 30f*(GameSession.difficulty_multiplier);
     }
 
     @Override
