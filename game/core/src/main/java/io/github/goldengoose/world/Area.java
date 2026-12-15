@@ -23,6 +23,7 @@ import io.github.goldengoose.goose.Bread;
 import io.github.goldengoose.hidden_events.BreadDispenser;
 import io.github.goldengoose.hidden_events.HiddenEventsHandler;
 import io.github.goldengoose.hidden_events.TallGrass;
+import io.github.goldengoose.hidden_events.InventoryLock;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.goose.Goose;
 
@@ -78,6 +79,7 @@ public class Area implements Disposable {
         loadDoors();
         loadMagnetiser();
         loadBreadDispenser(assets);
+        loadInventoryLock(session);
         loadPortal();
     }
 
@@ -163,6 +165,22 @@ public class Area implements Disposable {
 
         KeycardMagnetiser magnetiser = new KeycardMagnetiser(world, prompt, rect.getRectangle());
         eventManager.register(magnetiser);
+    }
+
+    private void loadInventoryLock(GameSession session) {
+        MapLayer layer = map.getLayers().get("Collision");
+        if (layer == null) return;
+
+        List<Rectangle> pits = new ArrayList<>();
+        for (MapObject object : layer.getObjects()) {
+            if (object instanceof RectangleMapObject rect && "Pit".equals(object.getName())) {
+                Rectangle r = rect.getRectangle();
+                pits.add(new Rectangle(r.x - 4, r.y - 4, r.width + 8, r.height + 8));
+            }
+        }
+        if (!pits.isEmpty()) {
+            eventManager.register(new InventoryLock(session.getInventory(), pits));
+        }
     }
 
     private void loadBreadDispenser(Assets assets){
