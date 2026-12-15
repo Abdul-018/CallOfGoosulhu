@@ -39,7 +39,7 @@ public class DroppedFish extends Entity {
     public void render(SpriteBatch batch) {
         if (isExpired() || texture == null) return;
 
-        // Subtle wiggle while geese are watching it
+        //Subtle wiggle while geese are watching it
         float wiggle = MathUtils.sin((DURATION - timeRemaining) * 10f) * 4f;
         batch.draw(
             texture,
