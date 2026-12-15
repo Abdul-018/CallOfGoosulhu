@@ -1,17 +1,26 @@
 package io.github.goldengoose.screen;
 
-import com.badlogic.gdx.*;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputAdapter;
+import com.badlogic.gdx.InputMultiplexer;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+
 import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
@@ -22,14 +31,11 @@ import io.github.goldengoose.ui.Hud;
 import io.github.goldengoose.ui.PauseMenu;
 import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.ui.TomeMenu;
-//import io.github.goldengoose.ui.DifficultyMenu;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.util.Utilities;
-import io.github.goldengoose.world.*;
-import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.utils.Align;
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
+import io.github.goldengoose.world.GameSession;
+import io.github.goldengoose.world.ObjectiveSystem;
+import io.github.goldengoose.world.Score;
 
 /**
 - UR_WIN: "The player must get to the escape portal by dispersing the obstructing geese, before the timer ends, to win." (See portal)
@@ -50,6 +56,7 @@ public class GameScreen implements Screen {
     private final InputMultiplexer multiplexer = new InputMultiplexer();
 
     private final Vector2 mouseWorldPosition = new Vector2();
+    private static Vector2 mouseWorldPositionStatic = new Vector2();
     private final Vector2 playerPos = new Vector2();
     private final Vector2 pullStart = new Vector2();
     private final Vector2 pullEnd = new Vector2();
@@ -343,12 +350,15 @@ public class GameScreen implements Screen {
             if (paused) return false;
             if (button == Input.Buttons.LEFT) {
                 worldViewport.unproject(mouseWorldPosition.set(screenX, screenY));
+                mouseWorldPositionStatic = mouseWorldPosition;
                 if (!session.clickDoor(mouseWorldPosition)) {
                     session.getSpellTome().activateSelectedSpell(mouseWorldPosition);
                 }
                 return true;
             }
             if (button == Input.Buttons.RIGHT) {
+                worldViewport.unproject(mouseWorldPosition.set(screenX, screenY));
+                mouseWorldPositionStatic = mouseWorldPosition;
                 return session.getInventory().useCoffeeItem(session.getPlayer());
             }
             return false;
@@ -368,6 +378,9 @@ public class GameScreen implements Screen {
         hudViewport.update(width, height, true);
         pauseMenu.resize(width, height);
         helpOverlay.resize(width,height);
+    }
+    public static Vector2 getMouseWorldPositionStatic(){
+        return new Vector2(mouseWorldPositionStatic.x,mouseWorldPositionStatic.y);
     }
 
     @Override
