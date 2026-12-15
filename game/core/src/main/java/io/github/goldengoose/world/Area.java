@@ -21,6 +21,7 @@ import io.github.goldengoose.hidden_events.KeycardMagnetiser;
 import io.github.goldengoose.lighting.GameLighting;
 import io.github.goldengoose.goose.Bread;
 import io.github.goldengoose.hidden_events.BreadDispenser;
+import io.github.goldengoose.hidden_events.GooseEnrage;
 import io.github.goldengoose.hidden_events.HiddenEventsHandler;
 import io.github.goldengoose.hidden_events.TallGrass;
 import io.github.goldengoose.player.Player;
@@ -67,6 +68,7 @@ public class Area implements Disposable {
         eventManager = new HiddenEventsHandler(world);
         tallGrass = new TallGrass(map);
         eventManager.register(tallGrass);
+        eventManager.register(new GooseEnrage(world));
         Goose.setConfusedIcon(new TextureRegion(assets.getTexture(Assets.CONFUSED_ICON)));
         Goose.setAlertIcon(new TextureRegion(assets.getTexture(Assets.ALERT_ICON)));
         Bread.setSprite(new TextureRegion(assets.getTexture(Assets.BREAD)));

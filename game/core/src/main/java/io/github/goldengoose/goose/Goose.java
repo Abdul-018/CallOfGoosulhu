@@ -66,12 +66,24 @@ public class Goose extends Entity {
 
     private final Animation<TextureRegion>[] walkAnimations;
     private final Animation<TextureRegion>[] runAnimations;
+    private final Animation<TextureRegion>[] corruptedWalkAnimations;
+    private final Animation<TextureRegion>[] corruptedRunAnimations;
+    private final Animation<TextureRegion>[] enragedWalkAnimations;
+    private final Animation<TextureRegion>[] enragedRunAnimations;
+
+    private boolean corrupted = false;
+    private boolean enraged = false;
+    private Runnable onDisplaced;
 
     private float stateTime = 0f;
 
     public Goose(Player player, Vector2 position, CollisionMap collision, Assets assets) {
         walkAnimations = Utilities.createAnimations(assets.getTexture(Assets.GOOSE_WALK), WALK_FRAME_TIME, SOURCE_SIZE);
         runAnimations = Utilities.createAnimations(assets.getTexture(Assets.GOOSE_RUN), RUN_FRAME_TIME, SOURCE_SIZE);
+        corruptedWalkAnimations = Utilities.createAnimations(assets.getTexture(Assets.CORRUPTED_GOOSE_WALK), WALK_FRAME_TIME, SOURCE_SIZE);
+        corruptedRunAnimations = Utilities.createAnimations(assets.getTexture(Assets.CORRUPTED_GOOSE_RUN), RUN_FRAME_TIME, SOURCE_SIZE);
+        enragedWalkAnimations = Utilities.createAnimations(assets.getTexture(Assets.ENRAGED_GOOSE_WALK), WALK_FRAME_TIME, SOURCE_SIZE);
+        enragedRunAnimations = Utilities.createAnimations(assets.getTexture(Assets.ENRAGED_GOOSE_RUN), RUN_FRAME_TIME, SOURCE_SIZE);
         this.collision = collision;
 
         this.player = player;
@@ -111,7 +123,13 @@ public class Goose extends Entity {
             row = ROW_FRONT;
         }
 
-        Animation<TextureRegion>[] animations = gooseAI.isRunning() ? runAnimations : walkAnimations;
+        boolean running = gooseAI.isRunning();
+        Animation<TextureRegion>[] animations = running ? runAnimations : walkAnimations;
+        if (enraged) {
+            animations = running ? enragedRunAnimations : enragedWalkAnimations;
+        } else if (corrupted) {
+            animations = running ? corruptedRunAnimations : corruptedWalkAnimations;
+        }
         TextureRegion frame = animations[row].getKeyFrame(stateTime);
 
         if (flip) {
@@ -166,6 +184,7 @@ public class Goose extends Entity {
     }
 
     public void scareFrom(Vector2 source) {
+        displace();
         gooseAI.scareFrom(source);
     }
 
@@ -209,6 +228,7 @@ public class Goose extends Entity {
     }
 
     public void trap(float duration) {
+        displace();
         if (!isTrapped()) {
             Score.add(50);
         }
@@ -224,5 +244,35 @@ public class Goose extends Entity {
     */
    public void lureTo(Vector2 target, float duration) {
         gooseAI.lureTo(target, duration);
+    }
+
+    private void displace() {
+        if (!corrupted) {
+            return;
+        }
+        corrupted = false;
+        if (onDisplaced != null) {
+            onDisplaced.run();
+        }
+    }
+
+    public void setCorrupted(boolean corrupted) {
+        this.corrupted = corrupted;
+    }
+
+    public boolean isCorrupted() {
+        return corrupted;
+    }
+
+    public void setOnDisplaced(Runnable onDisplaced) {
+        this.onDisplaced = onDisplaced;
+    }
+
+    public void setEnraged(boolean enraged) {
+        this.enraged = enraged;
+    }
+
+    public boolean isEnraged() {
+        return enraged;
     }
 }
