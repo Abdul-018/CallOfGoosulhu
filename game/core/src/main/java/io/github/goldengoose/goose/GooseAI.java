@@ -31,6 +31,7 @@ public class GooseAI {
     private static final float IDLE_SPEED = 20f*(GameSession.difficulty_multiplier);
     private static final float CHASING_SPEED = 40f*(GameSession.difficulty_multiplier);
     private static final float FLEE_SPEED = 50f;
+    private static final float ENRAGED_SPEED_MULTIPLIER = 2.5f;
 
     // Min and max x/y dist goose will wander from current pos when idle
     private static final float MIN_WANDER_RANGE = 40f;
@@ -287,6 +288,9 @@ public class GooseAI {
         float speed = state == GooseState.FLEEING ? FLEE_SPEED
             : state != GooseState.IDLE   ? CHASING_SPEED
             : IDLE_SPEED;
+        if (goose.isEnraged()) {
+            speed *= ENRAGED_SPEED_MULTIPLIER;
+        }
 
         //goose.getPosition().mulAdd(velocity, speed * deltaTime);
         goose.moveBy(velocity.x * speed * deltaTime, velocity.y * speed * deltaTime, goose.getCollision());

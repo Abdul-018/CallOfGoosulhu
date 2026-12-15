@@ -6,6 +6,7 @@ import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.goose.Goose;
@@ -26,6 +27,8 @@ import java.util.List;
  * lets them interact, and passes them onto drawing and lighting.
  */
 public class GameWorld {
+    private static final float CORRUPTED_GOOSE_CHANCE = 1f / 5f;
+
     private final List<Entity> entities = new ArrayList<>();
     private final List<Entity> depthEntities = new ArrayList<>();
     private final List<Entity> pendingEntities = new ArrayList<>();
@@ -47,6 +50,7 @@ public class GameWorld {
                 float y = spawn.getProperties().get("y", Float.class);
                 Goose goose = new Goose(player, new Vector2(x, y), collision, assets);
                 goose.setAudio(session.getAudio());
+                goose.setCorrupted(spawn.getProperties().get("corrupted", false, Boolean.class) || MathUtils.random() < CORRUPTED_GOOSE_CHANCE);
                 entities.add(goose);
             }
         }
