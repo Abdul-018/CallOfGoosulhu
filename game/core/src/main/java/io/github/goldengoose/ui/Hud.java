@@ -98,7 +98,7 @@ public class Hud implements Disposable {
         for (int x = 0; x < Inventory.SIZE; x++) {
             boolean selected = (x == Inventory.currentItemIndex);
             Item item = (inventory != null) ? inventory.getItemAt(x) : null;
-            inventoryUi.drawSlot(batch, (x * 180), 23, pixel, selected, item);
+            inventoryUi.drawSlot(batch, (x * 180), 23, pixel, selected, item, x);
         }
 
         if (player != null && player.hasSpeedBoost()) {

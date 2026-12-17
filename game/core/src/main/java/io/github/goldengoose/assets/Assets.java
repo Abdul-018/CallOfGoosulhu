@@ -62,8 +62,14 @@ public class Assets {
     public static final String DIFFICULTY_MENU = "difficulty-menu.png";
     public static final String PLAY_BUTTON = "play-button.png";
     public static final String QUIT_BUTTON = "quit-button.png";
-    public static final String INVENTORY_SLOT = "ui/inventory-slot.png";
-    public static final String INVENTORY_SLOT_SELECTED = "ui/inventory-slot-selected.png";
+    public static final String INVENTORY_SLOT_1 = "ui/inventory-slot-1.png";
+    public static final String INVENTORY_SLOT_2 = "ui/inventory-slot-2.png";
+    public static final String INVENTORY_SLOT_3 = "ui/inventory-slot-3.png";
+
+    public static final String INVENTORY_SLOT_SELECTED_1 = "ui/inventory-slot-selected-1.png";
+    public static final String INVENTORY_SLOT_SELECTED_2 = "ui/inventory-slot-selected-2.png";
+    public static final String INVENTORY_SLOT_SELECTED_3 = "ui/inventory-slot-selected-3.png";
+
     public static final String EASY_DIFFICULTY_ICON = "easy_difficulty_icon.png";
     public static final String MEDIUM_DIFFICULTY_ICON = "medium_difficulty_icon.png";
     public static final String HARD_DIFFICULTY_ICON = "hard_difficulty_icon.png";
@@ -202,8 +208,14 @@ public class Assets {
         manager.load(DIFFICULTY_MENU, Texture.class);
         manager.load(PLAY_BUTTON, Texture.class);
         manager.load(QUIT_BUTTON, Texture.class);
-        manager.load(INVENTORY_SLOT, Texture.class);
-        manager.load(INVENTORY_SLOT_SELECTED, Texture.class);
+        manager.load(INVENTORY_SLOT_1, Texture.class);
+        manager.load(INVENTORY_SLOT_2, Texture.class);
+        manager.load(INVENTORY_SLOT_3, Texture.class);
+
+        manager.load(INVENTORY_SLOT_SELECTED_1, Texture.class);
+        manager.load(INVENTORY_SLOT_SELECTED_2, Texture.class);
+        manager.load(INVENTORY_SLOT_SELECTED_3, Texture.class);
+
         manager.load(EASY_DIFFICULTY_ICON, Texture.class);
         manager.load(MEDIUM_DIFFICULTY_ICON, Texture.class);
         manager.load(HARD_DIFFICULTY_ICON, Texture.class);
