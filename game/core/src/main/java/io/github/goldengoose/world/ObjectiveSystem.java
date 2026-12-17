@@ -59,7 +59,7 @@ public class ObjectiveSystem {
         boolean inStaffRoom = inRonCooke && STAFF_ROOM_ZONE.contains(playerPos);
 
         if (keyState == KeyState.NONE && onCampus  && !shown("Find a way out")) {
-            return "Find a way out";
+            return "Find a way out\n\nPress 'H' for help";
         }
         if (keyState == KeyState.NONE && nearIanWandDoor && !shown("You need a keycard - check near the bin lorry")) {
             return "You need a keycard - check near the bin lorry";
