@@ -153,10 +153,6 @@ public class GameScreen implements Screen {
             session.setDebug(debug);
         }
 
-        if(Gdx.input.isKeyJustPressed(Input.Keys.SPACE)){
-            inventory.cycleInventory();
-        }
-
         if(Gdx.input.isButtonJustPressed(Input.Buttons.RIGHT)){
             //Do item action
         }
