@@ -108,7 +108,7 @@ public class StartCutsceneScreen implements Screen {
         portal = getPoint("portal");
         gooseStarts = new Vector2[] {getPoint("goose_1"), getPoint("goose_2"), getPoint("goose_3")};
 
-        TextureRegion[][] amelia = TextureRegion.split(game.assets.getTexture(Assets.PLAYER), 16, 32);
+        TextureRegion[][] amelia = TextureRegion.split(Player.skin, 16, 32);
         idle = new Animation<>(0.15f, Arrays.copyOf(amelia[1], 6));
         walk = new Animation<>(0.1f, Arrays.copyOf(amelia[2], 6));
         walk.setPlayMode(Animation.PlayMode.LOOP);

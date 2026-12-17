@@ -21,7 +21,16 @@ public class Assets {
     public static final String CORRUPTED_GOOSE_RUN = "corrupted_goose_running.png";
     public static final String ENRAGED_GOOSE_WALK = "enraged_goose_walking.png";
     public static final String ENRAGED_GOOSE_RUN = "enraged_goose_running.png";
-    public static final String PLAYER = "Characters/Amelia_16x16.png";
+    public static final String SKIN_1 = "Characters/Amelia_16x16.png";
+    public static final String SKIN_2 = "Characters/Bob_16x16.png";
+    public static final String SKIN_3 = "Characters/Alex_16x16.png";
+    public static final String SKIN_4 = "Characters/Adam_16x16.png";
+    public static final String SKIN_1_BUTTON = "Characters/Skin_1_Button.png";
+    public static final String SKIN_2_BUTTON = "Characters/Skin_2_Button.png";
+    public static final String SKIN_3_BUTTON = "Characters/Skin_3_Button.png";
+    public static final String SKIN_4_BUTTON = "Characters/Skin_4_Button.png";
+
+
     public static final String PENTAGRAM = "pentagram_sheet.png";
     public static final String ELDER_SIGN = "elder_sign_sheet.png";
     public static final String PENTAGRAM_SPELL = "pentagram_spell.png";
@@ -160,7 +169,17 @@ public class Assets {
         manager.load(CORRUPTED_GOOSE_RUN, Texture.class);
         manager.load(ENRAGED_GOOSE_WALK, Texture.class);
         manager.load(ENRAGED_GOOSE_RUN, Texture.class);
-        manager.load(PLAYER, Texture.class);
+        manager.load(SKIN_1, Texture.class);
+        manager.load(SKIN_2, Texture.class);
+        manager.load(SKIN_3, Texture.class);
+        manager.load(SKIN_4, Texture.class);
+
+        manager.load(SKIN_1_BUTTON, Texture.class);
+        manager.load(SKIN_2_BUTTON, Texture.class);
+        manager.load(SKIN_3_BUTTON, Texture.class);
+        manager.load(SKIN_4_BUTTON, Texture.class);
+
+
         manager.load(PENTAGRAM, Texture.class);
         manager.load(ELDER_SIGN, Texture.class);
         manager.load(PENTAGRAM_SPELL, Texture.class);

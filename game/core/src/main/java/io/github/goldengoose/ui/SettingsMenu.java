@@ -12,6 +12,8 @@ import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.Viewport;
+
+import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.GameSession.Difficulty;
@@ -27,6 +29,9 @@ import io.github.goldengoose.screen.MainMenuScreen;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 public class SettingsMenu{
     private static final float SCALE_X = 6f;
@@ -65,7 +70,17 @@ public class SettingsMenu{
     private TextButton easyButton;
     private TextButton mediumButton;
     private TextButton hardButton;
-    
+    private ImageButton skin_1_button;
+    private ImageButton skin_2_button;
+    private ImageButton skin_3_button;
+    private ImageButton skin_4_button;
+
+    private final Table skinTable;
+
+    private final Texture skin_1 = new Texture(Gdx.files.internal(Assets.SKIN_1));
+    private final Texture skin_2 = new Texture(Gdx.files.internal(Assets.SKIN_2));
+    private final Texture skin_3 = new Texture(Gdx.files.internal(Assets.SKIN_3));
+    private final Texture skin_4 = new Texture(Gdx.files.internal(Assets.SKIN_4));
 
     public SettingsMenu(Texture texture, MainMenuScreen mainMenu) {
         this.texture = texture;
@@ -82,6 +97,32 @@ public class SettingsMenu{
         selectMedium = new TextButton("Medium", UiStyles.button(titleFont));
         selectHard = new TextButton("Hard", UiStyles.button(titleFont));
 
+        Texture skin_1_but = new Texture(Gdx.files.internal(Assets.SKIN_1_BUTTON));
+        Texture skin_2_but = new Texture(Gdx.files.internal(Assets.SKIN_2_BUTTON));
+        Texture skin_3_but = new Texture(Gdx.files.internal(Assets.SKIN_3_BUTTON));
+        Texture skin_4_but = new Texture(Gdx.files.internal(Assets.SKIN_4_BUTTON));
+
+        skin_1_button = new ImageButton(new TextureRegionDrawable(new TextureRegion(skin_1_but)));
+        skin_2_button = new ImageButton(new TextureRegionDrawable(new TextureRegion(skin_2_but)));
+        skin_3_button = new ImageButton(new TextureRegionDrawable(new TextureRegion(skin_3_but)));
+        skin_4_button = new ImageButton(new TextureRegionDrawable(new TextureRegion(skin_4_but)));
+
+        int skin_button_width = 50;
+        int skin_button_height = 50;
+
+        skin_1_button.getImageCell().size(skin_button_width, skin_button_height);
+        skin_2_button.getImageCell().size(skin_button_width, skin_button_height);
+        skin_3_button.getImageCell().size(skin_button_width, skin_button_height);
+        skin_4_button.getImageCell().size(skin_button_width, skin_button_height);
+
+
+        skinTable = new Table();
+        skinTable.add(skin_1_button).size(skin_button_width, skin_button_height).padBottom(5);
+        skinTable.add(skin_2_button).size(skin_button_width, skin_button_height).padBottom(5);
+        skinTable.row();
+        skinTable.add(skin_3_button).size(skin_button_width, skin_button_height).padBottom(5);
+        skinTable.add(skin_4_button).size(skin_button_width, skin_button_height).padBottom(5);
+
         difficultyTable = new Table();
 
         difficultyTable.add(selectEasy).width(150).height(40).padBottom(10);
@@ -90,6 +131,7 @@ public class SettingsMenu{
         difficultyTable.row();
         difficultyTable.add(selectHard).width(150).height(40);
 
+        stage.addActor(skinTable);
         stage.addActor(difficultyTable);
 
 
@@ -138,10 +180,11 @@ public class SettingsMenu{
         float rightPageX = x + (PAGE_X + PAGE_PADDING) * SCALE_X;
 
         difficultyTable.setPosition(rightPageX + 75, pageTop -110);
+        skinTable.setPosition(leftPageX +75, pageTop -150);
 
         layout.setText(titleFont, "Name", INK, pageWidth, Align.center, true);
         titleFont.draw(batch, layout, leftPageX, pageTop);
-        float underTitle = pageTop - layout.height - 20f;
+        float underTitle = pageTop - layout.height - 10f;
 
         textField.setPosition(leftPageX, underTitle - TEXT_BOX_HEIGHT);
         
@@ -157,6 +200,8 @@ public class SettingsMenu{
 
         layout.setText(titleFont, "Difficulty", INK, pageWidth, Align.center, true);
         titleFont.draw(batch, layout, rightPageX, pageTop);
+        layout.setText(titleFont, "Character", INK, pageWidth, Align.center, true);
+        titleFont.draw(batch, layout, leftPageX, pageTop-65);
     }
 
     public void update(){
@@ -198,6 +243,51 @@ public class SettingsMenu{
                 selectEasy.getLabel().setColor(Color.WHITE);
                 selectMedium.getLabel().setColor(Color.WHITE);
                 selectHard.getLabel().setColor(Color.FIREBRICK);
+            }
+        });
+
+        skin_1_button.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                Player.changeSkin(skin_1);
+                skin_1_button.getImage().setColor(Color.GOLD);
+                skin_2_button.getImage().setColor(Color.WHITE);
+                skin_3_button.getImage().setColor(Color.WHITE);
+                skin_4_button.getImage().setColor(Color.WHITE);
+            }
+        });
+
+
+        skin_2_button.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                Player.changeSkin(skin_2);
+                skin_1_button.getImage().setColor(Color.WHITE);
+                skin_2_button.getImage().setColor(Color.GOLD);
+                skin_3_button.getImage().setColor(Color.WHITE);
+                skin_4_button.getImage().setColor(Color.WHITE);
+            }
+        });
+        skin_3_button.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                Player.changeSkin(skin_3);
+                skin_1_button.getImage().setColor(Color.WHITE);
+                skin_2_button.getImage().setColor(Color.WHITE);
+                skin_3_button.getImage().setColor(Color.GOLD);
+                skin_4_button.getImage().setColor(Color.WHITE);
+            }
+        });
+
+
+        skin_4_button.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                Player.changeSkin(skin_4);
+                skin_1_button.getImage().setColor(Color.WHITE);
+                skin_2_button.getImage().setColor(Color.WHITE);
+                skin_3_button.getImage().setColor(Color.WHITE);
+                skin_4_button.getImage().setColor(Color.GOLD);
             }
         });
 
