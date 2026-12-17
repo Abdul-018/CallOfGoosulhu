@@ -390,15 +390,7 @@ public class SpellTome {
                     return true;
                 }
 
-                if (keycode == Input.Keys.RIGHT) {
-                    selectSpell((selectedSpell + 1) % spells.size());
-                    return true;
-                } else if (keycode == Input.Keys.LEFT) {
-                    selectSpell(
-                        (selectedSpell - 1 + spells.size()) % spells.size()
-                    );
-                    return true;
-                } else if (keycode == Input.Keys.UP || keycode == Input.Keys.DOWN) {
+                if (keycode == Input.Keys.UP || keycode == Input.Keys.DOWN) {
                     // up/down picks the portal colour, only if portal is the one selected
                     if (!(getSelectedSpell() instanceof PortalSpell portal)) return false;
                     if (visible) portal.setColour(keycode == Input.Keys.UP ? Portal.Colour.BLUE : Portal.Colour.ORANGE);
