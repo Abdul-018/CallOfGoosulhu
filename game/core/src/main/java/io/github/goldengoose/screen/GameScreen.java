@@ -146,7 +146,6 @@ public class GameScreen implements Screen {
         if (tomeOpen && InputManager.escape()){
             tomeOpen = false;
             paused = tomeOpen;
-            session.getSpellTome().setVisible(tomeOpen);
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.F3))  {
