@@ -5,6 +5,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -29,6 +30,7 @@ import io.github.goldengoose.audio.AudioManager;
 import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.DepthRenderer;
+import io.github.goldengoose.player.Player;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -79,6 +81,7 @@ public class EndCutsceneScreen implements Screen {
     private float time = 0f;
     private boolean finished = false;
 
+
     public EndCutsceneScreen(final Cog game, boolean won) {
         this.game = game;
         this.audio = game.audio;
@@ -91,9 +94,9 @@ public class EndCutsceneScreen implements Screen {
 
         wakeSpot = getPoint("wake_spot");
         walkHome = getPoint("walk_home");
-
-        TextureRegion[][] amelia = TextureRegion.split(game.assets.getTexture(Assets.PLAYER), 16, 32);
-        TextureRegion[][] ameliaSitting = TextureRegion.split(game.assets.getTexture(Assets.PLAYER), 32, 32);
+    
+        TextureRegion[][] amelia = TextureRegion.split(Player.skin, 16, 32);
+        TextureRegion[][] ameliaSitting = TextureRegion.split(Player.skin, 32, 32);
         sit = new Animation<>(0.15f, Arrays.copyOf(ameliaSitting[4], 6));
         idle = new Animation<>(0.15f, Arrays.copyOf(amelia[1], 6));
         walkUp = new Animation<>(0.1f, Arrays.copyOfRange(amelia[2], 6, 12));

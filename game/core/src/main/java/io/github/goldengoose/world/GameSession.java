@@ -69,7 +69,7 @@ public class GameSession implements Disposable {
     public GameSession(Assets assets, AudioManager audio, Viewport worldViewport, String startArea, String startSpawn) {
         this.assets = assets;
         this.worldViewport = worldViewport;
-        player = new Player(assets.getTexture(Assets.PLAYER));
+        player = new Player(assets, assets.getTexture(Assets.SKIN_1));
         player.setInvisibleShimmer(assets.getTexture(Assets.INVISIBILITY_SHIMMER));
 
         spellTome = new SpellTome(assets.getTexture(Assets.SPELL_TOME));

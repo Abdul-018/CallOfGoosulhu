@@ -17,6 +17,7 @@ import io.github.goldengoose.ui.PatienceRing;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
+import com.badlogic.gdx.Gdx;
 
 /**
  * UR_AVATAR: "The player will control an avatar representing an undergraduate student" <br>
@@ -88,14 +89,16 @@ public class Player extends Entity {
     private int lastFrameIndex = -1;
 
     public static String name;
+    public static Texture skin = new Texture(Gdx.files.internal(Assets.SKIN_1));
 
-    public Player(Texture texture) {
-        this.texture = texture;
-        idleAnimations = createRowAnimations(texture, IDLE_ROW, IDLE_FRAME_TIME);
-        walkAnimations = createRowAnimations(texture, WALK_ROW, WALK_FRAME_TIME);
+
+    public Player(Assets assets, Texture texture){
+        idleAnimations = createRowAnimations(skin, IDLE_ROW, IDLE_FRAME_TIME);
+        walkAnimations = createRowAnimations(skin, WALK_ROW, WALK_FRAME_TIME);
         if (name == null || name.trim().isEmpty()) {
             name = "new_player";
         }
+
     }
 
     /**
@@ -349,5 +352,9 @@ public class Player extends Entity {
 
     public static void changeName(String newName){
         name = newName;
+    }
+
+    public static void changeSkin(Texture newSkin){
+        skin = newSkin;
     }
 }
