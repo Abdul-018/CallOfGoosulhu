@@ -4,6 +4,8 @@ import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.world.GameSession;
+import com.badlogic.gdx.graphics.Color;
+
 
 /**
  * invisibility spell for the tome. click anywhere and u vanish in a puff of smoke, geese cant see or
@@ -16,6 +18,7 @@ public class InvisibilitySpell extends Spell {
 
         texture = assets.getTexture(Assets.INVISIBILITY_SPELL);
         name = "Invisibility";
+        color = Color.PURPLE;
         castSound = Assets.SFX_ELDER_SIGN_SPELL;
         description = "Vanish in a puff of smoke. Geese can't see or hear you for 10 seconds.";
         // click anywhere, it all happens on the player anyway

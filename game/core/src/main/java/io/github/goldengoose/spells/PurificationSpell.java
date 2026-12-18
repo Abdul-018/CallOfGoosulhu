@@ -4,6 +4,7 @@ import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.goose.Goose;
 import io.github.goldengoose.world.GameSession;
+import com.badlogic.gdx.graphics.Color;
 
 /**
  * purification spell, click goose to make it friendly
@@ -20,6 +21,8 @@ public class PurificationSpell extends Spell {
 
         texture = assets.getTexture(Assets.PURIFICATION_SPELL);
         name = "Purification";
+        color = Color.WHITE;
+        
         castSound = Assets.SFX_ELDER_SIGN_SPELL;
         description = "Call down a beam of light on a goose. It becomes a normal goose again and never chases you.";
         range = 120f;
