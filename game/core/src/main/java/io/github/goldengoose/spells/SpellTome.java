@@ -9,12 +9,16 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.Viewport;
-
+import io.github.goldengoose.util.Utilities;
+import io.github.goldengoose.assets.CogFonts;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 /**
  * UR_START_TOME: The player receives a spellbook with 5 (2 for A1) starting spells as the initial starting items. <br>
  * UR_COUNTERS, FR_COUNTERS: Keeps track of the number of spells <br>
@@ -49,12 +53,18 @@ public class SpellTome {
 
     // THIS IS REQUIRED FOR ASSESSMENT 1, Items used counter: UR_COUNTER
     private int spellsUsedCounter;
+    private String hoveredSpellName;
+    private Color hoveredSpellColor;
 
     private boolean visible = true;
     private boolean wheelOpen = false;
     private int hoveredWheelIndex = -1;
     float noSpellTime = 0f;
     private final Vector2 touchPos = new Vector2();
+
+    private final BitmapFont bodyFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 22);
+    
+
 
     public SpellTome(Texture texture) {
         this.texture = texture;
@@ -81,6 +91,9 @@ public class SpellTome {
      * @param hud the HUD viewport used to unproject screen coordinates
      */
     private void updateWheelHover(Viewport hud) {
+        hoveredSpellName = "";
+        
+
         if (!wheelOpen || spells.isEmpty()) {
             hoveredWheelIndex = -1;
             return;
@@ -178,6 +191,8 @@ public class SpellTome {
             // Draw slice border
             if (i == hoveredWheelIndex) {
                 shapes.setColor(0.55f, 0.92f, 0.98f, 0.95f);
+                hoveredSpellName = spells.get(hoveredWheelIndex).getName().toUpperCase();
+                hoveredSpellColor = spells.get(hoveredWheelIndex).getColor();
             } else if (i == selectedSpell) {
                 shapes.setColor(0.72f, 0.62f, 0.40f, 0.75f);
             } else {
@@ -260,6 +275,22 @@ public class SpellTome {
         float iconOrbit = WHEEL_ICON_RADIUS * scale;
         int count = spells.size();
         float sliceAngle = 360f / count;
+
+
+        bodyFont.setColor(hoveredSpellColor);  
+        
+        GlyphLayout layout = new GlyphLayout();
+        layout.setText(bodyFont, hoveredSpellName);
+
+        bodyFont.draw(
+          batch,
+          hoveredSpellName,
+          centerX - layout.width /2f,
+          centerY + layout.height /2f  
+        );    
+
+        
+
 
         for (int i = 0; i < count; i++) {
             Spell spell = spells.get(i);
@@ -449,4 +480,6 @@ public class SpellTome {
             }
         };
     }
+
+
 }

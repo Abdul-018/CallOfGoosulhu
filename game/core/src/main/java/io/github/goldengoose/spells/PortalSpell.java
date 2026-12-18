@@ -3,6 +3,8 @@ package io.github.goldengoose.spells;
 import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.world.GameSession;
+import com.badlogic.gdx.graphics.Color;
+
 
 /**
  * portal spell for the tome. up/down arrows swap between blue n orange, cast it and a portal of that
@@ -15,6 +17,7 @@ public class PortalSpell extends Spell {
         super(session, assets);
 
         name = "Portal";
+        color = Color.BLUE;
         castSound = Assets.SFX_ELDER_SIGN_SPELL;
         description = "Tear open a blue and an orange portal. Stand on one and press E to step out of the other.";
         range = 120f;
