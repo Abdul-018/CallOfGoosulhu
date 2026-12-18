@@ -10,13 +10,13 @@ public class Achievements {
     private static final String JSON_FILE = "achievements.json";
     private static final Json json = new Json(JsonWriter.OutputType.json);
 
-    // Persistent stats
+    // persistent stats
     public static int geeseDispersed = 0;
     public static int itemsUsed = 0;
     public static int gamesWon = 0;
     public static int bestScore = 0;
 
-    // Current run stat (not saved across sessions)
+    // current run stat (not saved across sessions)
     public static int inventorySpace = 0;
 
     public static class AchievementData {
@@ -39,11 +39,15 @@ public class Achievements {
         public final String title;
         public final String description;
         public final boolean unlocked;
+        public final int current;
+        public final int goal;
 
-        public Achievement(String title, String description, boolean unlocked) {
+        public Achievement(String title, String description, int current, int goal) {
             this.title = title;
             this.description = description;
-            this.unlocked = unlocked;
+            this.current = Math.min(current, goal);
+            this.goal = goal;
+            this.unlocked = current >= goal;
         }
     }
 
@@ -107,11 +111,11 @@ public class Achievements {
 
     public static Array<Achievement> getAll() {
         Array<Achievement> list = new Array<>();
-        list.add(new Achievement("First Escape", "Win a game", gamesWon >= 1));
-        list.add(new Achievement("Goose Shooer", "Disperse 10 geese (" + geeseDispersed + "/10)", geeseDispersed >= 10));
-        list.add(new Achievement("Item Collector", "Use 5 items (" + itemsUsed + "/5)", itemsUsed >= 5));
-        list.add(new Achievement("High Roller", "Score 100+ (" + bestScore + "/100)", bestScore >= 100));
-        list.add(new Achievement("Veteran", "Win 3 games (" + gamesWon + "/3)", gamesWon >= 3));
+        list.add(new Achievement("First Escape", "Escape through the portal", gamesWon, 1));
+        list.add(new Achievement("Goose Shooer", "Disperse 10 geese", geeseDispersed, 10));
+        list.add(new Achievement("Item Collector", "Use 5 items", itemsUsed, 5));
+        list.add(new Achievement("High Roller", "Reach a score of 1000", bestScore, 1000));
+        list.add(new Achievement("Veteran", "Win 3 games", gamesWon, 3));
         return list;
     }
 }

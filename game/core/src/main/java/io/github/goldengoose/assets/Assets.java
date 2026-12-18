@@ -83,6 +83,7 @@ public class Assets {
     public static final String MEDIUM_DIFFICULTY_ICON = "medium_difficulty_icon.png";
     public static final String HARD_DIFFICULTY_ICON = "hard_difficulty_icon.png";
     public static final String LEADERBOARD_BUTTON = "leaderboard-button.png";
+    public static final String ACHIEVEMENTS_ICON = "achievements_icon.png";
     //---------------------------------------------------------------------------------//
     // ANIMATION
     //---------------------------------------------------------------------------------//
@@ -225,6 +226,7 @@ public class Assets {
         manager.load(TITLE_SCREEN, Texture.class);
         manager.load(DIFF_BUTTON, Texture.class);
         manager.load(DIFFICULTY_MENU, Texture.class);
+        manager.load(ACHIEVEMENTS_ICON, Texture.class);
         manager.load(PLAY_BUTTON, Texture.class);
         manager.load(QUIT_BUTTON, Texture.class);
         manager.load(INVENTORY_SLOT_1, Texture.class);
