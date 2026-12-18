@@ -2,6 +2,8 @@ package io.github.goldengoose.player;
 
 import com.badlogic.gdx.Input;
 import io.github.goldengoose.items.Item;
+import io.github.goldengoose.world.Achievements;
+
 import java.util.ArrayList;
 
 public class Inventory {
@@ -68,6 +70,7 @@ public class Inventory {
         if (item == null || player == null) return false;
 
         if (item.use(player)) {
+            Achievements.recordItemUsed();
             if (item.isConsumable()) {
                 remove(currentItemIndex);
             }

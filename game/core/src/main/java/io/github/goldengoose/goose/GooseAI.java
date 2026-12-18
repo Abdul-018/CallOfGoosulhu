@@ -4,6 +4,8 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+
+import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.Score;
@@ -132,6 +134,9 @@ public class GooseAI {
     }
 
     public void lureTo(Vector2 target, float duration) {
+        if (lureTimer <= 0f) {
+            Achievements.recordGooseDispersed();
+        }
         lureTarget.set(target);
         lureTimer = duration;
     }
@@ -447,10 +452,14 @@ public class GooseAI {
             bread = newBread;
             eating = false;
             Score.add(5*(GameSession.difficulty_multiplier));
+            Achievements.recordGooseDispersed();
         }
     }
 
     public void scareFrom(Vector2 source) {
+        if (fleeTimer <= 0f) {
+            Achievements.recordGooseDispersed();
+        }
         fleeFrom.set(source);
         fleeTimer = FLEE_LINGER;
     }

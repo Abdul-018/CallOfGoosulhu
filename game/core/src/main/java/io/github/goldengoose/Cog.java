@@ -4,6 +4,7 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.goldengoose.screen.MainMenuScreen;
+import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.audio.AudioManager;
 
@@ -22,6 +23,7 @@ public class Cog extends Game {
         batch = new SpriteBatch();
         assets = new Assets();
         assets.load();
+        Achievements.load();
         audio= new AudioManager(assets);
 
         this.setScreen(new MainMenuScreen(this));

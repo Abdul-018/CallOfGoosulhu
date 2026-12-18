@@ -117,7 +117,11 @@ public class MainMenuScreen implements Screen {
 
         tutMenu = new TutMenu(emptyTomeTexture);
         SettingsMenu = new SettingsMenu(emptyTomeTexture,this);
-        leaderboardMenu = new LeaderboardMenu(emptyTomeTexture);
+        leaderboardMenu = new LeaderboardMenu(
+            emptyTomeTexture,
+            leaderboardTexture,
+            game.assets.getTexture(Assets.ACHIEVEMENTS_ICON)
+        );
 
         tutorialActor = new Actor() {
             @Override

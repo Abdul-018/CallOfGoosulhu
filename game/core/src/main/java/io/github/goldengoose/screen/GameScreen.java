@@ -33,6 +33,7 @@ import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.ui.TomeMenu;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.util.Utilities;
+import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.ObjectiveSystem;
 import io.github.goldengoose.world.Score;
@@ -143,29 +144,24 @@ public class GameScreen implements Screen {
             session.getSpellTome().setVisible(!tomeOpen);
         }
 
-        if (tomeOpen && InputManager.escape()){
+        if (tomeOpen && InputManager.escape()) {
             tomeOpen = false;
             paused = tomeOpen;
         }
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F3))  {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F3)) {
             debug = !debug;
             session.setDebug(debug);
         }
 
-        if(Gdx.input.isButtonJustPressed(Input.Buttons.RIGHT)){
-            //Do item action
-        }
-
-        if(InputManager.help()){
-            //Open help menu
+        if (InputManager.help()) {
+            // Open help menu
             helping = !helping;
             opacity = 0.35f;
             paused = helping;
             helpOverlay.setVisible(helping);
-
         }
-        if(helping && InputManager.escape()){
+        if (helping && InputManager.escape()) {
             helping = false;
             helpOverlay.setVisible(false);
         }
@@ -179,7 +175,7 @@ public class GameScreen implements Screen {
                 surviveTime += delta;
                 while (surviveTime >= 1f) {
                     surviveTime -= 1f;
-                    Score.add(2*(GameSession.difficulty_multiplier));
+                    Score.add(2 * (GameSession.difficulty_multiplier));
                 }
             }
 
@@ -188,18 +184,21 @@ public class GameScreen implements Screen {
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
                 gameOverTimer = 2f;
                 gameOverWon = false;
+                Achievements.recordScore(Score.get());
             }
             if (session.getPatienceSystem().isTransformed() && !gameOver) {
                 gameOver = true;
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
                 gameOverTimer = 2f;
                 gameOverWon = false;
+                Achievements.recordScore(Score.get());
             }
             Player player = session.getPlayer();
             Rectangle portal = session.getArea().getPortal();
             if (portal != null && !gameOver && portal.overlaps(player.getHitbox(playerFeet))) {
                 gameOver = true;
                 gameOverWon = true;
+                Achievements.recordGameWon(Score.get());
                 pullTime = 0f;
                 pullStart.set(player.getPosition());
                 portal.getCenter(pullEnd);
@@ -255,7 +254,8 @@ public class GameScreen implements Screen {
 
         hudViewport.apply();
         drawTeleportFlash();
-        hud.draw(game.batch, hudViewport, hudFont, session.getSpellTome(), session.getKeyState(), session.getInventory(), session.getPlayer());        shapes.setProjectionMatrix(hudViewport.getCamera().combined);
+        hud.draw(game.batch, hudViewport, hudFont, session.getSpellTome(), session.getKeyState(), session.getInventory(), session.getPlayer());
+        shapes.setProjectionMatrix(hudViewport.getCamera().combined);
         shapes.begin(ShapeRenderer.ShapeType.Filled);
         session.getSpellTome().drawShapes(shapes, hudViewport);
         shapes.end();
@@ -293,7 +293,6 @@ public class GameScreen implements Screen {
             shapes.end();
 
             helpOverlay.draw(game.batch);
-           
         }
 
         if (tomeOpen) {
