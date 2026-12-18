@@ -1,19 +1,117 @@
 package io.github.goldengoose.world;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.Json;
+import com.badlogic.gdx.utils.JsonWriter;
+
 public class Achievements {
-    
-/*
-- Read/Write score from file
-- Count geese dispersed
-- Count current inventory space
-- Count items used
-- Count games won
-*/
-public static int GooseDispersed;
-public static int InventorySpace;
-public static int ItemsUsed;
-public static boolean GameWon;
+    private static final String JSON_FILE = "achievements.json";
+    private static final Json json = new Json(JsonWriter.OutputType.json);
 
+    // Persistent stats
+    public static int geeseDispersed = 0;
+    public static int itemsUsed = 0;
+    public static int gamesWon = 0;
+    public static int bestScore = 0;
 
+    // Current run stat (not saved across sessions)
+    public static int inventorySpace = 0;
 
+    public static class AchievementData {
+        public int geeseDispersed;
+        public int itemsUsed;
+        public int gamesWon;
+        public int bestScore;
+
+        public AchievementData() {}
+
+        public AchievementData(int geeseDispersed, int itemsUsed, int gamesWon, int bestScore) {
+            this.geeseDispersed = geeseDispersed;
+            this.itemsUsed = itemsUsed;
+            this.gamesWon = gamesWon;
+            this.bestScore = bestScore;
+        }
+    }
+
+    public static class Achievement {
+        public final String title;
+        public final String description;
+        public final boolean unlocked;
+
+        public Achievement(String title, String description, boolean unlocked) {
+            this.title = title;
+            this.description = description;
+            this.unlocked = unlocked;
+        }
+    }
+
+    public static void load() {
+        FileHandle file = Gdx.files.local(JSON_FILE);
+        if (!file.exists()) {
+            return;
+        }
+
+        try {
+            AchievementData data = json.fromJson(AchievementData.class, file);
+            if (data != null) {
+                geeseDispersed = data.geeseDispersed;
+                itemsUsed = data.itemsUsed;
+                gamesWon = data.gamesWon;
+                bestScore = data.bestScore;
+            }
+        } catch (Exception e) {
+            Gdx.app.error("Achievements", "Failed to load " + JSON_FILE, e);
+        }
+    }
+
+    public static void save() {
+        try {
+            AchievementData data = new AchievementData(geeseDispersed, itemsUsed, gamesWon, bestScore);
+            String output = json.prettyPrint(data);
+            Gdx.files.local(JSON_FILE).writeString(output, false, "UTF-8");
+        } catch (Exception e) {
+            Gdx.app.error("Achievements", "Failed to save " + JSON_FILE, e);
+        }
+    }
+
+    public static void recordGooseDispersed() {
+        geeseDispersed++;
+        save();
+    }
+
+    public static void recordItemUsed() {
+        itemsUsed++;
+        save();
+    }
+
+    public static void recordGameWon(int score) {
+        gamesWon++;
+        if (score > bestScore) {
+            bestScore = score;
+        }
+        save();
+    }
+
+    public static void recordScore(int score) {
+        if (score > bestScore) {
+            bestScore = score;
+            save();
+        }
+    }
+
+    public static void setInventorySpace(int freeSlots) {
+        inventorySpace = freeSlots;
+    }
+
+    public static Array<Achievement> getAll() {
+        Array<Achievement> list = new Array<>();
+        list.add(new Achievement("First Escape", "Win a game", gamesWon >= 1));
+        list.add(new Achievement("Goose Shooer", "Disperse 10 geese (" + geeseDispersed + "/10)", geeseDispersed >= 10));
+        list.add(new Achievement("Item Collector", "Use 5 items (" + itemsUsed + "/5)", itemsUsed >= 5));
+        list.add(new Achievement("High Roller", "Score 100+ (" + bestScore + "/100)", bestScore >= 100));
+        list.add(new Achievement("Veteran", "Win 3 games (" + gamesWon + "/3)", gamesWon >= 3));
+        return list;
+    }
 }

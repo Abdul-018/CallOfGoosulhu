@@ -1,19 +1,22 @@
 package io.github.goldengoose.ui;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.util.Utilities;
-import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.Array;
+import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.Leaderboard;
 
-// leaderboard book on the main menu
+// leaderboard & achievements book on the main menu
 public class LeaderboardMenu {
     private static final float SCALE_X = 6f;
     private static final float SCALE_Y = 4.5f;
@@ -32,6 +35,7 @@ public class LeaderboardMenu {
 
     private final Texture texture;
     private boolean open = false;
+    private boolean showingAchievements = false;
     private Array<Leaderboard.Entry> entries = new Array<>();
     private boolean loaded = false;
     private static final int MAX_SHOWN = 16;
@@ -47,12 +51,26 @@ public class LeaderboardMenu {
 
     public void setOpen(boolean open) {
         this.open = open;
-        if (open) update();
+        if (open) {
+            showingAchievements = false;
+            update();
+        }
     }
+
     public boolean isOpen() { return open; }
+
+    public boolean isShowingAchievements() { return showingAchievements; }
+
+    public void togglePage() {
+        showingAchievements = !showingAchievements;
+        if (showingAchievements) {
+            Achievements.load();
+        }
+    }
 
     public void update() {
         loaded = false;
+        Achievements.load();
         Leaderboard.fetchTop(MAX_SHOWN, (newEntries, isOnline) -> {
             entries = newEntries;
             loaded = true;
@@ -61,6 +79,13 @@ public class LeaderboardMenu {
 
     public void draw(SpriteBatch batch, Viewport hud) {
         if (!open) return;
+
+        // Allow toggling with TAB or Left/Right arrow keys
+        if (Gdx.input.isKeyJustPressed(Input.Keys.TAB)
+                || Gdx.input.isKeyJustPressed(Input.Keys.LEFT)
+                || Gdx.input.isKeyJustPressed(Input.Keys.RIGHT)) {
+            togglePage();
+        }
 
         float screenWidth = hud.getWorldWidth();
         float screenHeight = hud.getWorldHeight();
@@ -82,6 +107,23 @@ public class LeaderboardMenu {
         float leftPageX = x + (LEFT_PAGE_X + PAGE_PADDING) * SCALE_X;
         float rightPageX = x + (PAGE_X + PAGE_PADDING) * SCALE_X;
 
+        if (!showingAchievements) {
+            drawLeaderboardPages(batch, leftPageX, rightPageX, pageTop, pageBottom, pageWidth);
+        } else {
+            drawAchievementPages(batch, leftPageX, rightPageX, pageTop, pageBottom, pageWidth);
+        }
+
+        // Toggle prompt at the top center above the book
+        String hint = showingAchievements
+            ? "[TAB / ← →]  Leaderboard"
+            : "[TAB / ← →]  Achievements";
+        bodyFont.getData().setScale(baseScaleX, baseScaleY);
+        layout.setText(bodyFont, hint, Color.WHITE, width, Align.center, false);
+        bodyFont.draw(batch, layout, x, y + height + 16f + layout.height);
+    }
+
+    private void drawLeaderboardPages(SpriteBatch batch, float leftPageX, float rightPageX,
+                                      float pageTop, float pageBottom, float pageWidth) {
         layout.setText(titleFont, "Leaderboard", INK, pageWidth, Align.center, true);
         titleFont.draw(batch, layout, leftPageX, pageTop);
         float bodyTop = pageTop - layout.height - 12f;
@@ -105,6 +147,36 @@ public class LeaderboardMenu {
         bodyFont.getData().setScale(baseScaleX, baseScaleY);
     }
 
+    private void drawAchievementPages(SpriteBatch batch, float leftPageX, float rightPageX,
+                                      float pageTop, float pageBottom, float pageWidth) {
+        layout.setText(titleFont, "Achievements", INK, pageWidth, Align.center, true);
+        titleFont.draw(batch, layout, leftPageX, pageTop);
+        float bodyTop = pageTop - layout.height - 12f;
+
+        Array<Achievements.Achievement> list = Achievements.getAll();
+        int half = (list.size + 1) / 2;
+
+        bodyFont.getData().setScale(baseScaleX, baseScaleY);
+        bodyFont.getData().setLineHeight(bodyFont.getCapHeight() * 2f * 1.4f);
+
+        drawAchievementList(batch, list, 0, half, leftPageX, bodyTop, pageWidth);
+        drawAchievementList(batch, list, half, list.size, rightPageX, bodyTop, pageWidth);
+    }
+
+    private void drawAchievementList(SpriteBatch batch, Array<Achievements.Achievement> list,
+                                     int start, int end, float pageX, float topY, float pageWidth) {
+        float y = topY;
+        for (int i = start; i < end; i++) {
+            Achievements.Achievement a = list.get(i);
+            Color color = a.unlocked ? INK : INK_FADED;
+            String prefix = a.unlocked ? "[X] " : "[ ] ";
+
+            layout.setText(bodyFont, prefix + a.title + "\n" + a.description, color, pageWidth, Align.left, true);
+            bodyFont.draw(batch, layout, pageX, y);
+            y -= layout.height + 14f;
+        }
+    }
+
     private void drawRows(SpriteBatch batch, int start, int perPage, float pageX, float bodyTop, float pageWidth) {
         String text = "";
         int end = Math.min(start + perPage, entries.size);
@@ -117,7 +189,6 @@ public class LeaderboardMenu {
         bodyFont.draw(batch, layout, pageX, bodyTop);
     }
 
-    // same as the game over screen
     private String row(int i) {
         return (i + 1) + ". " + entries.get(i).name + "  -  " + entries.get(i).score;
     }

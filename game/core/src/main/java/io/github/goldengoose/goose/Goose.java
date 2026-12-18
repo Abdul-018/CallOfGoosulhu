@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.assets.Assets;
+import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
 import io.github.goldengoose.world.GameSession;
@@ -283,6 +284,7 @@ public class Goose extends Entity {
         displace();
         if (!isTrapped()) {
             Score.add(50*(GameSession.difficulty_multiplier));
+            Achievements.recordGooseDispersed();
         }
         trappedTimer = Math.max(trappedTimer, duration);
     }
@@ -329,7 +331,10 @@ public class Goose extends Entity {
     }
 
     public void purify() {
-        purified = true;
+        if (!purified) {
+            purified = true;
+            Achievements.recordGooseDispersed();
+        }
     }
 
     public boolean isPurified() {
