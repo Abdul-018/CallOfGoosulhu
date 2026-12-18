@@ -89,9 +89,66 @@ public class TutMenu {
             titleFont.draw(batch, layout, leftPageX, pageTop);
             float leftBodyTop = pageTop - layout.height - 6f;
         
-            bodyFont.getData().setLineHeight(40);
-            String controls = "\nMove Up . . . . . . . . . . .W\nMove Left . . . . . . . . . .A\nMove Down . . . . . . . . S\nMove Right . . . . . . . . .D\nOpen Spell Tome . . . .T\nPage Forward . . . . .->\nPage Back . . . . . . . . . <-\nUse Spell . . Left Click"; layout.setText(bodyFont, controls, INK, pageWidth, Align.left, true);
-            bodyFont.draw(batch, layout, leftPageX, (leftBodyTop + pageBottom + layout.height) / 2f);
+            String[] controls = {
+                "Move Up",
+                "Move Left",
+                "Move Down",
+                "Move Right",
+                "Open Spell Wheel",
+                "Use Spell",
+                "Change Slot",
+                "Use Item",
+                "Pause",
+                "Open Help Menu"
+            };
+            
+            String[] keybinds = {
+                "W", "A", "S", "D", "TAB", "LMB", "1/2/3", "RMB", "P/ESC", "H"
+            };
+
+            bodyFont.getData().setLineHeight(25);
+
+            bodyFont.setColor(INK);
+            float startY = (leftBodyTop + pageBottom) / 2f + 80;
+            float spacing = 18;
+
+            for (int i = 0; i< controls.length; i++){
+                float yPos = startY -(i*spacing);
+                
+                layout.setText(bodyFont, controls[i]);
+                float nameWidth = layout.width;
+
+                layout.setText(bodyFont, keybinds[i]);
+
+                float keybindWidth = layout.width;
+
+                bodyFont.draw(batch, controls[i], leftPageX, yPos);
+
+                float keyX = leftPageX + pageWidth - keybindWidth;
+
+                bodyFont.draw(batch, keybinds[i], keyX, yPos);
+
+                float dotsStart = leftPageX + nameWidth + 5;
+                float dotsEnd = keyX -5;
+
+                String dots = ". . . . . . . . . . . . . . .";
+                layout.setText(bodyFont, dots);
+
+                while(layout.width > dotsEnd-dotsStart && !dots.isEmpty()){
+                    if (dots.length() <= 4){
+                        dots = "";
+                        break;
+                    }
+
+                    dots = dots.substring(0, dots.length()-4);
+                    layout.setText(bodyFont, dots);
+
+                }
+                bodyFont.draw(batch, dots, dotsStart, yPos);
+
+            }
+
+
 
             layout.setText(titleFont, "Goal", INK, pageWidth, Align.center, true);
             titleFont.draw(batch, layout, rightPageX, pageTop);
@@ -103,19 +160,23 @@ public class TutMenu {
             bodyFont.draw(batch, layout, rightPageX, (rightBodyTop + pageBottom + layout.height) / 2f);
 
             arrowFont.setColor(INK);
-            arrowFont.draw(batch, ">>>", x + width - 5f * SCALE_X - pageWidth, y + 10f * SCALE_Y, pageWidth, Align.right, false);
+            arrowFont.draw(batch, "1/2", x + width - 5f * SCALE_X - pageWidth, y + 10f * SCALE_Y, pageWidth, Align.right, false);
 
         } else if (currentPage == 1) {
             layout.setText(titleFont, "Mechanics", INK, pageWidth, Align.center, true);
             titleFont.draw(batch, layout, leftPageX, pageTop);
             float leftBodyTop = pageTop - layout.height - 6f;
 
-            String mechanics = "Tall Grass:\n\nPrevents you from being spotted by geese\n\n\nMud Puddles:\n\nSlows player movement speed";
-            layout.setText(bodyFont, mechanics, INK, pageWidth, Align.left, true);
+            String mechanics = "Tall Grass:\nPrevents you from being spotted by geese\n\n\nMud Puddles:\nSlows player movement speed\n\n\nEnraged Geese:\nUsing spells on them leads to a swarm of geese!";
+            layout.setText(bodyFont, mechanics, INK, pageWidth, Align.center, true);
             bodyFont.draw(batch, layout, leftPageX, (leftBodyTop + pageBottom + layout.height) / 2f);
 
+            String mechanics2 = "Item Walls:\nAcquire items by approaching an item wall and pressing 'E'\nEach item purchase costs score!\n\n\nInventory Locking:\nWatch where you step! A wrong foot leads to a locked inventory!";
+            layout.setText(bodyFont, mechanics2, INK, pageWidth, Align.center, true);
+            bodyFont.draw(batch, layout, rightPageX, (leftBodyTop+25 + pageBottom + layout.height) / 2f);
+
             arrowFont.setColor(INK);
-            arrowFont.draw(batch, "<<<", x + 5f * SCALE_X, y + 10f * SCALE_Y, pageWidth, Align.left, false);
+            arrowFont.draw(batch, "2/2", x + width - 5f * SCALE_X - pageWidth, y + 10f * SCALE_Y, pageWidth, Align.right, false);
         }
 
         arrowFont.setColor(Color.WHITE);
