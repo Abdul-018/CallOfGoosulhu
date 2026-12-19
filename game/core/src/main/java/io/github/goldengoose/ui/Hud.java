@@ -28,7 +28,7 @@ public class Hud implements Disposable {
     private static final float DAMAGE_FADE_SPEED = 2.5f;     // how fast it fades in and out
     private static final float DAMAGE_PULSE_SPEED = 5f;
 
-    private static final float HUD_SCALE = 225f;
+    static final float HUD_SCALE = 225f;
 
     private final float totalSeconds;
     private final Hourglass hourglass;

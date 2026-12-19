@@ -292,7 +292,7 @@ public class GameScreen implements Screen {
             shapes.rect(0, 0, hudViewport.getWorldWidth(), hudViewport.getWorldHeight());
             shapes.end();
 
-            helpOverlay.draw(game.batch);
+            helpOverlay.draw(game.batch, hudViewport, session.getSpellTome());
         }
 
         if (tomeOpen) {

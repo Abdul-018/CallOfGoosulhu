@@ -8,6 +8,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.CogFonts;
+import io.github.goldengoose.spells.SpellTome;
+import com.badlogic.gdx.utils.Align;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.ObjectiveSystem;
 
@@ -26,7 +28,7 @@ public class HelpOverlay {
     private final float x;
     private final float y;
 
-    private String objective = ObjectiveSystem.getCurrentObjective(); 
+    private String objective = ObjectiveSystem.getCurrentObjective();
 
     public HelpOverlay(Cog game, Viewport viewport) {
         stage = new Stage(new ExtendViewport(Utilities.UI_WIDTH, Utilities.UI_HEIGHT), game.batch);
@@ -42,7 +44,7 @@ public class HelpOverlay {
     public void act(float delta) {
         stage.act(delta);
     }
-    public void draw(SpriteBatch batch) {
+    public void draw(SpriteBatch batch, Viewport hud, SpellTome tome) {
         update();
 
         stage.act(Gdx.graphics.getDeltaTime());
@@ -54,22 +56,34 @@ public class HelpOverlay {
 
         batch.setProjectionMatrix(stage.getCamera().combined);
         batch.begin();
-        
+
 
         objectiveFont.draw(batch, "OBJECTIVE: " + objective.toUpperCase(), (x*0.025f), (y*0.05f));
 
-        font.draw(batch, "Time remaining", (x*0.12f), (y*0.95f));
-        subFont.draw(batch, "Escape before it runs out!", (x*0.12f), (y*0.90f));
-        
-        font.draw(batch, "Patience meter", (x*1.05f), (y*0.76f));
-        subFont.draw(batch, "Don't let it run out!", (x*1.05f), (y*0.71f));
+        // hud is in screen pixels so scale it to the stage
+        float s = stage.getViewport().getWorldWidth() / hud.getWorldWidth();
+        float width = stage.getViewport().getWorldWidth();
+        float height = stage.getViewport().getWorldHeight();
+        float pixel = Math.max(2, Math.round(hud.getWorldHeight() / Hud.HUD_SCALE)) * s;
+        float margin = 3 * pixel;
 
-        font.draw(batch, "Inventory", (x*0.025f), (y*0.31f));
-        subFont.draw(batch, "'Space' to cycle slots", (x*0.025f), (y*0.27f));
-        subFont.draw(batch, "'Right click' to use item", (x*0.025f), (y*0.24f));
+        float timeX = margin + (Hourglass.WIDTH + 3) * pixel;
+        font.draw(batch, "Time remaining", timeX, height - margin);
+        subFont.draw(batch, "Escape before it runs out!", timeX, height - margin - font.getLineHeight());
 
-        font.draw(batch, "Spell Tome", (x*0.95f), (y*0.35f));
-        subFont.draw(batch, "'T' to read about spells", (x*0.95f), (y*0.30f));
+        float ringY = height - margin - (PatienceRing.SIZE + 3) * pixel;
+        font.draw(batch, "Patience meter", 0, ringY, width - margin, Align.right, false);
+        subFont.draw(batch, "Don't let it run out!", 0, ringY - font.getLineHeight(), width - margin, Align.right, false);
+
+        float invY = (23 + 50) * s + InventoryUi.HEIGHT * pixel + font.getLineHeight() + subFont.getLineHeight() * 2;
+        font.draw(batch, "Inventory", margin, invY);
+        subFont.draw(batch, "'Space' to cycle slots", margin, invY - font.getLineHeight());
+        subFont.draw(batch, "'Right click' to use item", margin, invY - font.getLineHeight() - subFont.getLineHeight());
+
+        float tomeRight = tome.getRight(hud) * s;
+        float tomeY = (tome.getTop(hud) + (KeyCard.HEIGHT + 2) * tome.getPixel(hud)) * s + font.getLineHeight() + subFont.getLineHeight();
+        font.draw(batch, "Spell Tome", 0, tomeY, tomeRight, Align.right, false);
+        subFont.draw(batch, "'T' to read about spells", 0, tomeY - font.getLineHeight(), tomeRight, Align.right, false);
 
         batch.end();
 
