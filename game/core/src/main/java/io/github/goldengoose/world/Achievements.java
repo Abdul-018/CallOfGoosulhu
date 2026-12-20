@@ -143,10 +143,21 @@ public class Achievements {
     public static Array<Achievement> getAll() {
         Array<Achievement> list = new Array<>();
         list.add(new Achievement("First Escape", "Escape through the portal", gamesWon, 1));
-        list.add(new Achievement("Goose Shooer", "Disperse 10 geese", geeseDispersed, 10));
+        list.add(new Achievement("Goose Shooer", "Disperse 10 geese", geeseDispersed, 1));
         list.add(new Achievement("Item Collector", "Use 5 items", itemsUsed, 5));
         list.add(new Achievement("High Roller", "Reach a score of 1000", bestScore, 1000));
         list.add(new Achievement("Veteran", "Win 3 games", gamesWon, 3));
         return list;
+    }
+
+    public static void reset(){
+        geeseDispersed = 0;
+        itemsUsed = 0;
+        gamesWon = 0;
+        bestScore = 0;
+        inventorySpace = 0;
+
+        save();
+
     }
 }
