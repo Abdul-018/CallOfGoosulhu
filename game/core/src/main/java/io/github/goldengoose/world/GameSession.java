@@ -29,6 +29,8 @@ import io.github.goldengoose.spells.PortalSpell;
 import io.github.goldengoose.spells.PurificationSpell;
 import io.github.goldengoose.spells.SpellTome;
 import io.github.goldengoose.util.InputManager;
+import io.github.goldengoose.world.Achievements.Achievement;
+import com.badlogic.gdx.utils.Array;
 
 /**
  * Stores persistent per playthrough info, like player, timer, spell tome, patience, objectives, audio
@@ -66,7 +68,11 @@ public class GameSession implements Disposable {
 
     private boolean debug;
 
+    private Array<Achievement> achievements;
+
     public GameSession(Assets assets, AudioManager audio, Viewport worldViewport, String startArea, String startSpawn) {
+        achievements = Achievements.getAll();
+
         this.assets = assets;
         this.worldViewport = worldViewport;
         player = new Player(assets, assets.getTexture(Assets.SKIN_1));
@@ -120,6 +126,7 @@ public class GameSession implements Disposable {
         pulseTime += delta;
         checkDoors();
         portals.update(delta);
+
     }
 
     public void draw(SpriteBatch batch) {

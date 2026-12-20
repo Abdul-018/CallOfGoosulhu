@@ -5,6 +5,7 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Json;
 import com.badlogic.gdx.utils.JsonWriter;
+import io.github.goldengoose.ui.AchievementPopup;
 
 public class Achievements {
     private static final String JSON_FILE = "achievements.json";
@@ -48,11 +49,6 @@ public class Achievements {
             this.current = Math.min(current, goal);
             this.goal = goal;
             this.unlocked = current >= goal;
-
-            if (this.unlocked){
-                System.out.println("UNLOCKED!!!!!");            
-
-            }
         }
     }
 
@@ -87,25 +83,55 @@ public class Achievements {
 
     public static void recordGooseDispersed() {
         geeseDispersed++;
+
+        Achievement gooseShooer = getAll().get(1);
+
+        if (geeseDispersed == gooseShooer.goal){
+            AchievementPopup.draw("GOOSE SHOOER!");
+        }
+
         save();
     }
 
     public static void recordItemUsed() {
         itemsUsed++;
+
+        Achievement itemCollector = getAll().get(2);
+
+        if (itemsUsed == itemCollector.goal){
+            AchievementPopup.draw("ITEM COLLECTOR!");
+        }
+
         save();
     }
 
     public static void recordGameWon(int score) {
         gamesWon++;
+
         if (score > bestScore) {
             bestScore = score;
         }
+
+        Achievement veteran = getAll().get(4);
+
+        if (gamesWon == veteran.goal){
+            AchievementPopup.draw("VETERAN!");
+        }else if (gamesWon == 1){
+            AchievementPopup.draw("FIRST ESCAPE!");
+        }
+
         save();
     }
 
     public static void recordScore(int score) {
         if (score > bestScore) {
             bestScore = score;
+
+            Achievement highRoller = getAll().get(3);
+            if (score == highRoller.goal){
+                AchievementPopup.draw("HIGH ROLLER!");
+            }
+
             save();
         }
     }
