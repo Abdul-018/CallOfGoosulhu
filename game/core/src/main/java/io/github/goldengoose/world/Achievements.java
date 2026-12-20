@@ -48,6 +48,11 @@ public class Achievements {
             this.current = Math.min(current, goal);
             this.goal = goal;
             this.unlocked = current >= goal;
+
+            if (this.unlocked){
+                System.out.println("UNLOCKED!!!!!");            
+
+            }
         }
     }
 
