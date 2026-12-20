@@ -87,7 +87,7 @@ public class Achievements {
         Achievement gooseShooer = getAll().get(1);
 
         if (geeseDispersed == gooseShooer.goal){
-            AchievementPopup.draw("GOOSE SHOOER!");
+            AchievementPopup.show("GOOSE SHOOER!");
         }
 
         save();
@@ -99,7 +99,7 @@ public class Achievements {
         Achievement itemCollector = getAll().get(2);
 
         if (itemsUsed == itemCollector.goal){
-            AchievementPopup.draw("ITEM COLLECTOR!");
+            AchievementPopup.show("ITEM COLLECTOR!");
         }
 
         save();
@@ -115,9 +115,9 @@ public class Achievements {
         Achievement veteran = getAll().get(4);
 
         if (gamesWon == veteran.goal){
-            AchievementPopup.draw("VETERAN!");
+            AchievementPopup.show("VETERAN!");
         }else if (gamesWon == 1){
-            AchievementPopup.draw("FIRST ESCAPE!");
+            AchievementPopup.show("FIRST ESCAPE!");
         }
 
         save();
@@ -129,7 +129,7 @@ public class Achievements {
 
             Achievement highRoller = getAll().get(3);
             if (score == highRoller.goal){
-                AchievementPopup.draw("HIGH ROLLER!");
+                AchievementPopup.show("HIGH ROLLER!");
             }
 
             save();
