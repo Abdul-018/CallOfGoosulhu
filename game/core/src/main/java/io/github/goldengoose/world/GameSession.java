@@ -72,7 +72,7 @@ public class GameSession implements Disposable {
         player = new Player(assets, assets.getTexture(Assets.SKIN_1));
         player.setInvisibleShimmer(assets.getTexture(Assets.INVISIBILITY_SHIMMER));
 
-        spellTome = new SpellTome(assets.getTexture(Assets.SPELL_TOME), this);
+        spellTome = new SpellTome(assets.getTexture(Assets.SPELL_TOME));
         spellTome.addSpell(new PentagramTrapSpell(this, assets));
         spellTome.addSpell(new ElderSignSpell(this, assets));
         spellTome.addSpell(new PortalSpell(this, assets));
