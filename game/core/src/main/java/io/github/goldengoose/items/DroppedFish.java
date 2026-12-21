@@ -1,7 +1,9 @@
 package io.github.goldengoose.items;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.goose.Goose;
@@ -16,10 +18,12 @@ public class DroppedFish extends Entity {
 
     private final Vector2 center = new Vector2();
     private float timeRemaining = DURATION;
+    private final Animation<TextureRegion> animation;
 
-    public DroppedFish(Vector2 worldPos, Texture texture) {
+    public DroppedFish(Vector2 worldPos, Texture texture, Animation<TextureRegion> animation) {
         this.position.set(worldPos);
         this.texture = texture;
+        this.animation = animation;
     }
 
     @Override
@@ -42,15 +46,12 @@ public class DroppedFish extends Entity {
         //Subtle wiggle while geese are watching it
         float wiggle = MathUtils.sin((DURATION - timeRemaining) * 10f) * 4f;
         batch.draw(
-            texture,
+            animation.getKeyFrame(Item.animTime()),
             position.x, position.y,
             SIZE / 2f, SIZE / 2f,
             SIZE, SIZE,
             1f, 1f,
-            wiggle,
-            0, 0,
-            texture.getWidth(), texture.getHeight(),
-            false, false
+            wiggle
         );
     }
 

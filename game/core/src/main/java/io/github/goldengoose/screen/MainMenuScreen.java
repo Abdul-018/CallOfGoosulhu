@@ -118,12 +118,13 @@ public class MainMenuScreen implements Screen {
 
         Texture emptyTomeTexture = new Texture(Gdx.files.internal(Assets.SPELL_TOME_EMPTY));
 
-        tutMenu = new TutMenu(emptyTomeTexture);
+        tutMenu = new TutMenu(emptyTomeTexture, game.assets);
         SettingsMenu = new SettingsMenu(emptyTomeTexture,this);
         leaderboardMenu = new LeaderboardMenu(
             emptyTomeTexture,
             leaderboardTexture,
-            game.assets.getTexture(Assets.ACHIEVEMENTS_ICON)
+            game.assets.getTexture(Assets.ACHIEVEMENTS_ICON),
+            game.assets
         );
 
         tutorialActor = new Actor() {

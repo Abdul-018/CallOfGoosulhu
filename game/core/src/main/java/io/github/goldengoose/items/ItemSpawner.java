@@ -64,9 +64,9 @@ public final class ItemSpawner {
             case TELE_PEARL:
                 return new TelePearl.TelePearlItem(pos, inventory, audio, session);
             case FRIED_FISH:
-                return new FriedFish(pos, assets.getTexture(Assets.FRIED_FISH), inventory, audio, session);
+                return new FriedFish(pos, assets.getTexture(Assets.FRIED_FISH), assets.getTexture(Assets.FRIED_FISH_SHEET), inventory, audio, session);
             case COFFEE:
-                return new CoffeeMug(pos, assets.getTexture(Assets.COFFEE), inventory, audio);
+                return new CoffeeMug(pos, assets.getTexture(Assets.COFFEE), assets.getTexture(Assets.COFFEE_SHEET), inventory, audio);
             default:
                 return new SoulBoots(pos, assets.getTexture(Assets.SOUL_BOOTS), inventory, audio);
         }

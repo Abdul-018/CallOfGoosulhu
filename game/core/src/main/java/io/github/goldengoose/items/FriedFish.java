@@ -16,11 +16,12 @@ public class FriedFish extends Item {
     public static final int PRICE = 50;
     private final GameSession session;
 
-    public FriedFish(Vector2 worldPos, Texture texture, Inventory inventory, AudioManager audio, GameSession session) {
+    public FriedFish(Vector2 worldPos, Texture texture, Texture sheet, Inventory inventory, AudioManager audio, GameSession session) {
         super(ID, "Fried Fish", worldPos, texture, inventory, audio);
-        setArtBounds(6, 9, 20, 15);
+        setArtBounds(3, 7, 27, 16);
         setPrice(PRICE);
         setEffect("LURE GEESE 10S");
+        setAnimation(loop(sheet, 32, 32));
         this.session = session;
     }
 
@@ -32,7 +33,7 @@ public class FriedFish extends Item {
             player.getPosition().x + (player.getWidth() - getWidth()) / 2f,
             player.getPosition().y
         );
-        session.getWorld().addEntity(new DroppedFish(dropPos, texture));
+        session.getWorld().addEntity(new DroppedFish(dropPos, texture, getAnimation()));
 
         if (audio != null) {
             audio.play(Assets.SFX_BREAD_DISPENSED, 0.8f, 0.1f);

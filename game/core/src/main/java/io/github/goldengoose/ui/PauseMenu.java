@@ -79,7 +79,7 @@ public class PauseMenu {
 
         Texture emptyTomeTexture = new Texture(Gdx.files.internal(Assets.SPELL_TOME_EMPTY));
 
-        tutMenu = new TutMenu(emptyTomeTexture);
+        tutMenu = new TutMenu(emptyTomeTexture, game.assets);
         tutorialActor = new Actor() {
             @Override
             public void draw(Batch batch, float parentAlpha) {

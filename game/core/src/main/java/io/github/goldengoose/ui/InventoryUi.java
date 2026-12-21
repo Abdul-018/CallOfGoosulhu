@@ -64,7 +64,7 @@ public class InventoryUi implements Disposable {
             float iconSize = Math.min(slotWidth, slotHeight) * 0.55f;
             float iconX = x + (slotWidth - iconSize) / 2f;
             float iconY = y + (slotHeight - iconSize) / 2f;
-            batch.draw(item.getTexture(), iconX, iconY, iconSize, iconSize);
+            batch.draw(item.getIconRegion(), iconX, iconY, iconSize, iconSize);
         }
     }
 
