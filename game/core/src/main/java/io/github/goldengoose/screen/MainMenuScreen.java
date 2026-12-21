@@ -29,6 +29,8 @@ import static io.github.goldengoose.assets.Assets.TUT_BUTTON;
 import static io.github.goldengoose.assets.Assets.LEADERBOARD_BUTTON;
 import static io.github.goldengoose.assets.Assets.PLAY_BUTTON;
 import static io.github.goldengoose.assets.Assets.QUIT_BUTTON;
+
+import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.GameSession;
 
 import io.github.goldengoose.ui.LeaderboardMenu;
@@ -76,6 +78,7 @@ public class MainMenuScreen implements Screen {
 
 
     public MainMenuScreen(final Cog game) {
+
         this.game = game;
     }
 

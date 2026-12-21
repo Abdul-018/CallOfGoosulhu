@@ -26,6 +26,7 @@ import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
+import io.github.goldengoose.ui.AchievementPopup;
 import io.github.goldengoose.ui.HelpOverlay;
 import io.github.goldengoose.ui.Hud;
 import io.github.goldengoose.ui.PauseMenu;
@@ -306,6 +307,9 @@ public class GameScreen implements Screen {
         float tentacles = Math.max(ending * 2f - 1f, 0f);
         hudViewport.apply();
         tentacleFade.draw(game.batch, hudViewport, tentacles);
+
+        AchievementPopup.draw();
+
     }
 
     // white flash when u go through a portal, starts full and fades out as the teleport finishes

@@ -28,6 +28,7 @@ import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.ui.SettingsMenu;
 import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.util.Utilities;
+import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.DepthRenderer;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.audio.AudioManager;
@@ -94,7 +95,7 @@ public class StartCutsceneScreen implements Screen {
 
 
     public StartCutsceneScreen(final Cog game) {
-        System.out.println("DIFFICULTY: "+GameSession.difficulty);
+        
         this.game = game;
         this.audio = game.audio;
 
