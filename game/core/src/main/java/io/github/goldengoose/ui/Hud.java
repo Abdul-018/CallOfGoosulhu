@@ -13,7 +13,6 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.items.Item;
 import io.github.goldengoose.spells.SpellTome;
-import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.KeyState;
 import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;

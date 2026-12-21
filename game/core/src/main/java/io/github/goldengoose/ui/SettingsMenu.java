@@ -1,10 +1,8 @@
 package io.github.goldengoose.ui;
 
-import java.util.ArrayList;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
-import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -16,7 +14,6 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.world.GameSession;
-import io.github.goldengoose.world.GameSession.Difficulty;
 import io.github.goldengoose.util.Utilities;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -26,12 +23,15 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.screen.MainMenuScreen;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+
+// New Code
+// Creates a settings menu where the player enters their name, chooses a skin and difficulty
+// The menu is rendered in when the play button is pressed
 
 public class SettingsMenu{
     private static final float SCALE_X = 6f;
@@ -67,9 +67,6 @@ public class SettingsMenu{
     
     private MainMenuScreen mainMenu;
 
-    private TextButton easyButton;
-    private TextButton mediumButton;
-    private TextButton hardButton;
     private ImageButton skin_1_button;
     private ImageButton skin_2_button;
     private ImageButton skin_3_button;
@@ -215,6 +212,8 @@ public class SettingsMenu{
             }
         });
 
+
+        // Difficulty selection buttons
         selectEasy.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -246,6 +245,7 @@ public class SettingsMenu{
             }
         });
 
+        // Skin selection buttons
         skin_1_button.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
