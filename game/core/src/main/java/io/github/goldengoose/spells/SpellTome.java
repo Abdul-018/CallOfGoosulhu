@@ -57,7 +57,7 @@ public class SpellTome {
     // THIS IS REQUIRED FOR ASSESSMENT 1, Items used counter: UR_COUNTER
     private int spellsUsedCounter;
     private String hoveredSpellName;
-    private Color hoveredSpellColor;
+    private Color hoveredSpellColor = Color.WHITE;
     private GameSession session;
     private boolean visible = true;
     private boolean wheelOpen = false;
