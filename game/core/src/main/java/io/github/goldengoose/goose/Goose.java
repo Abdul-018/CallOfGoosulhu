@@ -15,6 +15,7 @@ import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.Score;
+import io.github.goldengoose.world.Achievements.AchievementData;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.audio.AudioManager;
 
@@ -285,6 +286,7 @@ public class Goose extends Entity {
         if (!isTrapped()) {
             Score.add(50*(GameSession.difficulty_multiplier));
             Achievements.recordGooseDispersed();
+            System.out.println("Goose dispersed" + Achievements.geeseDispersed);
         }
         trappedTimer = Math.max(trappedTimer, duration);
     }

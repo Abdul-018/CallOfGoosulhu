@@ -5,6 +5,7 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Json;
 import com.badlogic.gdx.utils.JsonWriter;
+import io.github.goldengoose.ui.AchievementPopup;
 
 public class Achievements {
     private static final String JSON_FILE = "achievements.json";
@@ -82,25 +83,55 @@ public class Achievements {
 
     public static void recordGooseDispersed() {
         geeseDispersed++;
+
+        Achievement gooseShooer = getAll().get(1);
+
+        if (geeseDispersed == gooseShooer.goal){
+            AchievementPopup.show("GOOSE SHOOER!");
+        }
+
         save();
     }
 
     public static void recordItemUsed() {
         itemsUsed++;
+
+        Achievement itemCollector = getAll().get(2);
+
+        if (itemsUsed == itemCollector.goal){
+            AchievementPopup.show("ITEM COLLECTOR!");
+        }
+
         save();
     }
 
     public static void recordGameWon(int score) {
         gamesWon++;
+
         if (score > bestScore) {
             bestScore = score;
         }
+
+        Achievement veteran = getAll().get(4);
+
+        if (gamesWon == veteran.goal){
+            AchievementPopup.show("VETERAN!");
+        }else if (gamesWon == 1){
+            AchievementPopup.show("FIRST ESCAPE!");
+        }
+
         save();
     }
 
     public static void recordScore(int score) {
         if (score > bestScore) {
             bestScore = score;
+
+            Achievement highRoller = getAll().get(3);
+            if (score == highRoller.goal){
+                AchievementPopup.show("HIGH ROLLER!");
+            }
+
             save();
         }
     }
@@ -117,5 +148,16 @@ public class Achievements {
         list.add(new Achievement("High Roller", "Reach a score of 1000", bestScore, 1000));
         list.add(new Achievement("Veteran", "Win 3 games", gamesWon, 3));
         return list;
+    }
+
+    public static void reset(){
+        geeseDispersed = 0;
+        itemsUsed = 0;
+        gamesWon = 0;
+        bestScore = 0;
+        inventorySpace = 0;
+
+        save();
+
     }
 }
