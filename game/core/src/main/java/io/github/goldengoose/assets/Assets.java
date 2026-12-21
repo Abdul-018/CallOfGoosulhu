@@ -49,6 +49,7 @@ public class Assets {
     public static final String GOOSE_FRIENDLY_RUN = "friendly_goose_running.png";
     public static final String GOOSE_HALO = "goose_halo_sheet.png";
     public static final String SPELL_TOME = "spell_tome_w_writing.png";
+    public static final String SPELL_TOME_LOCKED = "spell_tome_w_writing_locked.png";
     public static final String SPELL_TOME_EMPTY = "spell_tome.png";
     public static final String TUT_BUTTON = "tutorial-button.png";
     public static final String INTERACT_KEY = "events/interact_key.png";
@@ -109,6 +110,7 @@ public class Assets {
     public static final String SFX_TELEPORT = "audio/sfx/teleport.wav";
     public static final String SFX_PEARL_THROW = "audio/sfx/pearl_throw.wav";
     public static final String SFX_PEARL_LAND = "audio/sfx/teleported.wav";
+    public static final String SFX_REVERSE_WHOOSH = "audio/sfx/reverse_whoosh.wav";
 
     public static final String MUSIC_OUTSIDE = "audio/music/outside.wav";
     public static final String MUSIC_IAN_WAND = "audio/music/ian_wand.wav";
@@ -147,7 +149,7 @@ public class Assets {
 
     private static final String[] SOUNDS = {
         SFX_PENTAGRAM_TRIGGER, SFX_SPELL_FAIL, SFX_ELDER_SIGN_SPELL, SFX_DISPENSER, SFX_BREAD_DISPENSED, SFX_DOOR, SFX_SPLASH,
-        SFX_PORTAL_OPEN, SFX_PORTAL_PULL, SFX_TELEPORT, SFX_PEARL_THROW, SFX_PEARL_LAND
+        SFX_PORTAL_OPEN, SFX_PORTAL_PULL, SFX_TELEPORT, SFX_PEARL_THROW, SFX_PEARL_LAND, SFX_REVERSE_WHOOSH
     };
 
     private static final String[] MUSIC_TRACKS = {
@@ -199,6 +201,7 @@ public class Assets {
         manager.load(GOOSE_FRIENDLY_RUN, Texture.class);
         manager.load(GOOSE_HALO, Texture.class);
         manager.load(SPELL_TOME, Texture.class);
+        manager.load(SPELL_TOME_LOCKED, Texture.class);
         manager.load(SPELL_TOME_EMPTY, Texture.class);
         manager.load(BREAD_DISPENSER, TextureAtlas.class);
         manager.load(INTERACT_KEY, Texture.class);
