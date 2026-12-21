@@ -38,6 +38,8 @@ import com.badlogic.gdx.utils.Align;
 // New buttons were added for the tutorial, play, exit and leaderboard/achievements menus
 
 public class MainMenuScreen implements Screen {
+    
+
     private static final float MENU_HEIGHT = 480f;
     private static final float MENU_WIDTH = 640f;
     private final int BUTTON_WIDTH = 100;

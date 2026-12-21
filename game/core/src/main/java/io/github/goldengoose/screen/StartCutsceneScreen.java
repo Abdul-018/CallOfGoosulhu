@@ -87,7 +87,6 @@ public class StartCutsceneScreen implements Screen {
 
 
     public StartCutsceneScreen(final Cog game) {
-        
         this.game = game;
         this.audio = game.audio;
 
