@@ -25,6 +25,10 @@ public class Inventory {
         }
     }
 
+    public boolean hasSpace(){
+        return !isFull();
+    }
+
     private boolean isEmpty(){
         if (inventory.size() == 0){
             return true;

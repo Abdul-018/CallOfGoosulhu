@@ -168,6 +168,7 @@ public class GameScreen implements Screen {
 
         if (!paused) {
             session.update(delta);
+            Score.update(delta);
             hud.update(delta, session.getTimer().getSecondsRemaining());
             hud.updatePatience(session.getPatienceSystem().getPatience());
 

@@ -56,6 +56,7 @@ public class Assets {
     public static final String BREAD = "events/bread.png";
     public static final String COFFEE = "maps/Modern House/Modern House/Coffee.png";
     public static final String FRIED_FISH = "maps/Modern House/Modern House/Fried fish.png";
+    public static final String SOUL_BOOTS = "soul_boots.png";
     public static final String HOURGLASS_GLASS = "ui/hourglass_glass.png";
     public static final String HOURGLASS_FRAME = "ui/hourglass_frame.png";
     public static final String PATIENCE_FRAME = "ui/patience_frame.png";
@@ -80,6 +81,10 @@ public class Assets {
     public static final String INVENTORY_SLOT_SELECTED_2 = "ui/inventory-slot-selected-2.png";
     public static final String INVENTORY_SLOT_SELECTED_3 = "ui/inventory-slot-selected-3.png";
 
+
+    public static final String INVENTORY_SLOT = "ui/inventory-slot.png";
+    public static final String INVENTORY_SLOT_SELECTED = "ui/inventory-slot-selected.png";
+    public static final String SHOP_POPUP = "ui/shop_popup.png";
     public static final String EASY_DIFFICULTY_ICON = "easy_difficulty_icon.png";
     public static final String MEDIUM_DIFFICULTY_ICON = "medium_difficulty_icon.png";
     public static final String HARD_DIFFICULTY_ICON = "hard_difficulty_icon.png";
@@ -208,6 +213,7 @@ public class Assets {
         manager.load(BREAD, Texture.class);
         manager.load(COFFEE, Texture.class);
         manager.load(FRIED_FISH, Texture.class);
+        manager.load(SOUL_BOOTS, Texture.class);
         manager.load(BREAD_SPIN, TextureAtlas.class);
         manager.load(HOURGLASS_GLASS, Texture.class);
         manager.load(HOURGLASS_FRAME, Texture.class);
@@ -232,14 +238,6 @@ public class Assets {
         manager.load(ACHIEVEMENTS_ICON, Texture.class);
         manager.load(PLAY_BUTTON, Texture.class);
         manager.load(QUIT_BUTTON, Texture.class);
-        manager.load(INVENTORY_SLOT_1, Texture.class);
-        manager.load(INVENTORY_SLOT_2, Texture.class);
-        manager.load(INVENTORY_SLOT_3, Texture.class);
-
-        manager.load(INVENTORY_SLOT_SELECTED_1, Texture.class);
-        manager.load(INVENTORY_SLOT_SELECTED_2, Texture.class);
-        manager.load(INVENTORY_SLOT_SELECTED_3, Texture.class);
-
         manager.load(EASY_DIFFICULTY_ICON, Texture.class);
         manager.load(MEDIUM_DIFFICULTY_ICON, Texture.class);
         manager.load(HARD_DIFFICULTY_ICON, Texture.class);

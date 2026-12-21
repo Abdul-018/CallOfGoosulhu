@@ -30,10 +30,14 @@ public class TelePearl{
         return output;
     }
     public static class TelePearlItem extends Item{
+        public static final int PRICE = 80;
         GameSession session;
         float age = 0;
         public TelePearlItem(Vector2 worldPos, Inventory inventory, AudioManager audio, GameSession sessionInput) {
             super("TelePearlItem", "TelePearl", worldPos, textures[0], inventory, audio);
+            setArtBounds(2, 2, 27, 27);
+            setPrice(PRICE);
+            setEffect("BLINK 3S SAFE");
             session = sessionInput;
         }
         @Override
@@ -44,7 +48,7 @@ public class TelePearl{
         }
         @Override
         public void update(float deltaTime) {
-            addBobTime(deltaTime);
+            super.update(deltaTime);
             age += deltaTime;
             if (age %2.5 >1.5f){
                 setTexture(textures[(int)((6*(age%2.5-1.5)+1)%6)]);
@@ -56,6 +60,7 @@ public class TelePearl{
         static final Texture entityTexture = textures[0];
         static float travelSpeed = 300;
         static float travelHeight = 50;
+        static final float SAFE_AFTER_LANDING = 3f;
         float age = 0;
         float travelTime = 0;
         Vector2 pos;
@@ -84,6 +89,7 @@ public class TelePearl{
             if (moveBynCheck(dx, dy, player.getCollisionMap()) || mult>=1){
                 session.getAudio().play(Assets.SFX_PEARL_LAND, 1f ,0f);
                 player.setPosition(pos.x, pos.y);
+                player.grantSafeTime(SAFE_AFTER_LANDING);
                 isBurnt = true;
             }
         }  

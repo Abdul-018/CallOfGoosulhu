@@ -410,6 +410,10 @@ public class SpellTome {
         return PADDING * scale + texture.getHeight() * scale * SCALE_Y;
     }
 
+    public float getLeft(Viewport hud) {
+        return getRight(hud) - texture.getWidth() * getPixel(hud);
+    }
+
     public float getRight(Viewport hud) {
         float scale = hud.getWorldWidth() / REFERENCE_WIDTH;
         return hud.getWorldWidth() - PADDING * scale;
