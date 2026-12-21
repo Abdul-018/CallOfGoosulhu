@@ -91,12 +91,14 @@ public class Player extends Entity {
     private int lastFrameIndex = -1;
 
     public static String name;
-    public static Texture skin = new Texture(Gdx.files.internal(Assets.SKIN_1));
+    public static Texture skin = new Texture(Gdx.files.internal(Assets.SKIN_1)); // Default skin if no skin is selected
 
 
     public Player(Assets assets, Texture texture){
         idleAnimations = createRowAnimations(skin, IDLE_ROW, IDLE_FRAME_TIME);
         walkAnimations = createRowAnimations(skin, WALK_ROW, WALK_FRAME_TIME);
+
+        // Default name as new_player if no name is entered
         if (name == null || name.trim().isEmpty()) {
             name = "new_player";
         }

@@ -83,10 +83,8 @@ public class GameScreen implements Screen {
 
 
     private final Inventory inventory;
-    //private final SettingsMenu SettingsMenu;
 
     private boolean paused = true;
-    private boolean escape = false;
     private boolean helping = false;
     private boolean tomeOpen = false;
     private boolean debug = false;

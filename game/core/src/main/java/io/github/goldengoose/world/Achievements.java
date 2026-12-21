@@ -84,6 +84,8 @@ public class Achievements {
     public static void recordGooseDispersed() {
         geeseDispersed++;
 
+        // Each achievement has a check to see if it has been achieved
+        // If the achievement is achieved, a call to popup is made, displaying the name of the achievement
         Achievement gooseShooer = getAll().get(1);
 
         if (geeseDispersed == gooseShooer.goal){
