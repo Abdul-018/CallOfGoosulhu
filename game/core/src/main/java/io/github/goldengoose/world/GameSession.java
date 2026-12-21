@@ -72,7 +72,7 @@ public class GameSession implements Disposable {
         player = new Player(assets, assets.getTexture(Assets.SKIN_1));
         player.setInvisibleShimmer(assets.getTexture(Assets.INVISIBILITY_SHIMMER));
 
-        spellTome = new SpellTome(assets.getTexture(Assets.SPELL_TOME));
+        spellTome = new SpellTome(assets.getTexture(Assets.SPELL_TOME), this);
         spellTome.addSpell(new PentagramTrapSpell(this, assets));
         spellTome.addSpell(new ElderSignSpell(this, assets));
         spellTome.addSpell(new PortalSpell(this, assets));
@@ -180,6 +180,10 @@ public class GameSession implements Disposable {
         enterAt(areaName, tmp.x, tmp.y);
     }
 
+    public void lockSpells(float t){
+        spellTome.addNoSpellTime(t);
+        spellTome.resetSpellCooldowns();
+    }
     /** same as enter but drops u at an exact spot instead of a named spawn, portals need this */
     public void enterAt(String areaName, float x, float y) {
         if (currentArea != null) currentArea.getWorld().removePlayer();
@@ -206,6 +210,7 @@ public class GameSession implements Disposable {
     public KeyState getKeyState() { return keyState; }
     public void setKeyState(KeyState state) { keyState = state; }
     public AudioManager getAudio() { return audio; }
+    public Assets getAssets() { return assets; }
     public Animation<TextureRegion> getPrompt() { return prompt; }
     public PortalManager getPortals() { return portals; }
     public void setDebug(boolean debug) { this.debug = debug; }

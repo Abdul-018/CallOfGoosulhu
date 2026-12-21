@@ -76,7 +76,10 @@ public class Lantern{
         public float getHeight() {
             return 25;
         }
-
+        @Override
+        public float getSortY() {
+            return pos.y;
+        }
         @Override
         public void emitLight(GameLighting lighting) {
             double d = Math.sqrt((player.getPosition().x-pos.x)*(player.getPosition().x-pos.x)+(player.getPosition().y-pos.y)*(player.getPosition().y-pos.y));
