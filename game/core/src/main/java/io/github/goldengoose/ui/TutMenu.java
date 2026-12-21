@@ -7,8 +7,10 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.util.Utilities;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -35,17 +37,20 @@ public class TutMenu {
     private final GlyphLayout layout = new GlyphLayout();
 
     private final Texture texture;
+    private final PageArrows pageArrows;
     private boolean open = false;
     private int currentPage = 0;
     private static final int MAX_PAGES = 2;
 
-    public TutMenu(Texture texture) {
+    public TutMenu(Texture texture, Assets assets) {
         this.texture = texture;
+        pageArrows = new PageArrows(assets);
     }
 
     public void setOpen(boolean open) {
         this.open = open;
         if (open) currentPage = 0;
+        else pageArrows.hide();
     }
     public boolean isOpen() { return open; }
 
@@ -63,6 +68,7 @@ public class TutMenu {
         if (!open) return;
 
         update();
+        currentPage = Math.max(0, Math.min(MAX_PAGES - 1, currentPage + pageArrows.clicked(hud)));
 
         float screenWidth = hud.getWorldWidth();
         float screenHeight = hud.getWorldHeight();
@@ -83,6 +89,13 @@ public class TutMenu {
 
         float leftPageX = x + (LEFT_PAGE_X + PAGE_PADDING) * SCALE_X;
         float rightPageX = x + (PAGE_X + PAGE_PADDING) * SCALE_X;
+
+        pageArrows.layout(x, y);
+        pageArrows.draw(batch, hud, currentPage > 0, currentPage < MAX_PAGES - 1);
+        Rectangle next = pageArrows.getNextBounds();
+        float counterX = next.x - 6f - pageWidth;
+        float counterY = next.y + (next.height + arrowFont.getCapHeight()) / 2f;
+        float textBottom = pageArrows.getTop() + 4f;
 
         if (currentPage == 0) {
             layout.setText(titleFont, "Controls", INK, pageWidth, Align.center, true);
@@ -110,7 +123,7 @@ public class TutMenu {
 
             bodyFont.setColor(INK);
             float startY = (leftBodyTop + pageBottom) / 2f + 80;
-            float spacing = 18;
+            float spacing = Math.min(18, (startY - textBottom - bodyFont.getCapHeight()) / (controls.length - 1));
 
             for (int i = 0; i< controls.length; i++){
                 float yPos = startY -(i*spacing);
@@ -157,10 +170,10 @@ public class TutMenu {
             bodyFont.getData().setLineHeight(25);
             String goal = "\nExplore the campus\n---\nDisperse geese using spells\n---\nStay away from geese to avoid losing patience\n---\nFind an escape portal before the timer runs out";
             layout.setText(bodyFont, goal, INK, pageWidth, Align.center, true);
-            bodyFont.draw(batch, layout, rightPageX, (rightBodyTop + pageBottom + layout.height) / 2f);
+            bodyFont.draw(batch, layout, rightPageX, (rightBodyTop + textBottom + layout.height) / 2f);
 
             arrowFont.setColor(INK);
-            arrowFont.draw(batch, "1/2", x + width - 5f * SCALE_X - pageWidth, y + 10f * SCALE_Y, pageWidth, Align.right, false);
+            arrowFont.draw(batch, "1/2", counterX, counterY, pageWidth, Align.right, false);
 
         } else if (currentPage == 1) {
             layout.setText(titleFont, "Mechanics", INK, pageWidth, Align.center, true);
@@ -169,14 +182,14 @@ public class TutMenu {
 
             String mechanics = "Tall Grass:\nPrevents you from being spotted by geese\n\n\nMud Puddles:\nSlows player movement speed\n\n\nEnraged Geese:\nUsing spells on them leads to a swarm of geese!";
             layout.setText(bodyFont, mechanics, INK, pageWidth, Align.center, true);
-            bodyFont.draw(batch, layout, leftPageX, (leftBodyTop + pageBottom + layout.height) / 2f);
+            bodyFont.draw(batch, layout, leftPageX, (leftBodyTop + textBottom + layout.height) / 2f);
 
             String mechanics2 = "Item Walls:\nAcquire items by approaching an item wall and pressing 'E'\nEach item purchase costs score!\n\n\nInventory Locking:\nWatch where you step! A wrong foot leads to a locked inventory!";
             layout.setText(bodyFont, mechanics2, INK, pageWidth, Align.center, true);
-            bodyFont.draw(batch, layout, rightPageX, (leftBodyTop+25 + pageBottom + layout.height) / 2f);
+            bodyFont.draw(batch, layout, rightPageX, (leftBodyTop+25 + textBottom + layout.height) / 2f);
 
             arrowFont.setColor(INK);
-            arrowFont.draw(batch, "2/2", x + width - 5f * SCALE_X - pageWidth, y + 10f * SCALE_Y, pageWidth, Align.right, false);
+            arrowFont.draw(batch, "2/2", counterX, counterY, pageWidth, Align.right, false);
         }
 
         arrowFont.setColor(Color.WHITE);

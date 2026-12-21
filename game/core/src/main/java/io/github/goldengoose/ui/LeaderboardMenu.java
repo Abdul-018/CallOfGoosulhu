@@ -13,6 +13,7 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.Achievements;
@@ -54,8 +55,7 @@ public class LeaderboardMenu {
 
     private final Rectangle leaderboardTabBounds = new Rectangle();
     private final Rectangle achievementsTabBounds = new Rectangle();
-    private final Rectangle prevPageBounds = new Rectangle();
-    private final Rectangle nextPageBounds = new Rectangle();
+    private final PageArrows pageArrows;
     private final Vector2 touchPos = new Vector2();
 
     private boolean open = false;
@@ -75,10 +75,11 @@ public class LeaderboardMenu {
     private static final Color BAR_FILL      = new Color(0.72f, 0.18f, 0.18f, 1f);
     private static final Color BAR_DONE      = new Color(0.78f, 0.58f, 0.12f, 1f);
 
-    public LeaderboardMenu(Texture bookTexture, Texture leaderboardIcon, Texture achievementsIcon) {
+    public LeaderboardMenu(Texture bookTexture, Texture leaderboardIcon, Texture achievementsIcon, Assets assets) {
         this.bookTexture = bookTexture;
         this.leaderboardIcon = leaderboardIcon;
         this.achievementsIcon = achievementsIcon;
+        pageArrows = new PageArrows(assets);
         baseScaleX = bodyFont.getData().scaleX;
         baseScaleY = bodyFont.getData().scaleY;
         com.badlogic.gdx.graphics.Pixmap pixmap = new com.badlogic.gdx.graphics.Pixmap(1, 1, com.badlogic.gdx.graphics.Pixmap.Format.RGBA8888);
@@ -94,6 +95,8 @@ public class LeaderboardMenu {
             showingAchievements = false;
             achievementSpread = 0;
             update();
+        } else {
+            pageArrows.hide();
         }
     }
 
@@ -169,9 +172,10 @@ public class LeaderboardMenu {
         float rightPageX = x + (PAGE_X + PAGE_PADDING) * SCALE_X;
 
         if (!showingAchievements) {
+            pageArrows.hide();
             drawLeaderboardPages(batch, leftPageX, rightPageX, pageTop, pageBottom, pageWidth);
         } else {
-            drawAchievementPages(batch, x, y, width, leftPageX, rightPageX, pageTop, pageBottom, pageWidth);
+            drawAchievementPages(batch, hud, x, y, width, leftPageX, rightPageX, pageTop, pageBottom, pageWidth);
         }
     }
 
@@ -200,11 +204,8 @@ public class LeaderboardMenu {
                 showAchievements();
             } else if (showingAchievements) {
                 int totalSpreads = getTotalAchievementSpreads();
-                if (prevPageBounds.contains(touchPos) && achievementSpread > 0) {
-                    achievementSpread--;
-                } else if (nextPageBounds.contains(touchPos) && achievementSpread < totalSpreads - 1) {
-                    achievementSpread++;
-                }
+                int turn = pageArrows.clicked(hud);
+                achievementSpread = Math.max(0, Math.min(totalSpreads - 1, achievementSpread + turn));
             }
         }
     }
@@ -237,7 +238,7 @@ public class LeaderboardMenu {
         bodyFont.getData().setScale(baseScaleX, baseScaleY);
     }
 
-    private void drawAchievementPages(SpriteBatch batch, float bookX, float bookY, float bookWidth,
+    private void drawAchievementPages(SpriteBatch batch, Viewport hud, float bookX, float bookY, float bookWidth,
                                       float leftPageX, float rightPageX,
                                       float pageTop, float pageBottom, float pageWidth) {
         Array<Achievements.Achievement> list = Achievements.getAll();
@@ -267,26 +268,17 @@ public class LeaderboardMenu {
         drawAchievementList(batch, list, leftEnd, rightEnd, rightPageX, bodyTop, pageWidth);
 
         bodyFont.getData().setScale(baseScaleX, baseScaleY);
-        float footerY = bookY - 14f;
-        float btnWidth = 48f;
-        float btnHeight = 32f;
-
-        prevPageBounds.set(bookX + bookWidth / 2f - 100f, footerY - btnHeight, btnWidth, btnHeight);
-        nextPageBounds.set(bookX + bookWidth / 2f + 52f, footerY - btnHeight, btnWidth, btnHeight);
 
         if (totalSpreads > 1) {
-            Color prevColor = achievementSpread > 0 ? Color.WHITE : Color.GRAY;
-            Color nextColor = achievementSpread < totalSpreads - 1 ? Color.WHITE : Color.GRAY;
+            pageArrows.layout(bookX, bookY);
+            pageArrows.draw(batch, hud, achievementSpread > 0, achievementSpread < totalSpreads - 1);
 
-            layout.setText(bodyFont, "<", prevColor, btnWidth, Align.center, false);
-            bodyFont.draw(batch, layout, prevPageBounds.x, footerY);
-
+            Rectangle next = pageArrows.getNextBounds();
             String pageText = (achievementSpread + 1) + " / " + totalSpreads;
-            layout.setText(bodyFont, pageText, Color.WHITE, 100f, Align.center, false);
-            bodyFont.draw(batch, layout, bookX + (bookWidth - 100f) / 2f, footerY);
-
-            layout.setText(bodyFont, ">", nextColor, btnWidth, Align.center, false);
-            bodyFont.draw(batch, layout, nextPageBounds.x, footerY);
+            layout.setText(bodyFont, pageText, INK, pageWidth, Align.right, false);
+            bodyFont.draw(batch, layout, next.x - 6f - pageWidth, next.y + (next.height + layout.height) / 2f);
+        } else {
+            pageArrows.hide();
         }
     }
 
@@ -303,19 +295,19 @@ public class LeaderboardMenu {
             bodyFont.getData().setScale(baseScaleX * 0.85f, baseScaleY * 0.85f);
             layout.setText(bodyFont, mark + a.title, color, pageWidth, Align.left, true);
             bodyFont.draw(batch, layout, pageX, y);
-            y -= layout.height + 8f; // extra gap below title
+            y -= layout.height + 4f; // extra gap below title
 
             // Description line (slightly smaller so it fits cleanly on one line)
             String detail = a.description + " (" + a.current + "/" + a.goal + ")";
             bodyFont.getData().setScale(baseScaleX * 0.62f, baseScaleY * 0.62f);
             layout.setText(bodyFont, detail, color, pageWidth - 10f, Align.left, true);
             bodyFont.draw(batch, layout, pageX + 10f, y);
-            y -= layout.height + 10f; // extra gap above divider
+            y -= layout.height + 6f; // extra gap above divider
 
             // Thin hand-ruled ink divider between entries
             if (i < end - 1) {
                 drawRect(batch, pageX, y, pageWidth, 1f, INK_FADED);
-                y -= 14f; // extra gap below divider
+                y -= 8f; // extra gap below divider
             }
         }
 

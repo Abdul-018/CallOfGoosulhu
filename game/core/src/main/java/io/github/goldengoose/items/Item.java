@@ -2,7 +2,9 @@ package io.github.goldengoose.items;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
@@ -28,6 +30,9 @@ public abstract class Item extends Entity {
     private static final float BUY_RANGE = 40f;
     private static Item nearbyItem;
     private static long nearbyFrame = -10;
+    private static final float FRAME_TIME = 0.15f;
+    private static float animTime = 0f;
+    private static long lastFrame = -1;
 
     protected final String id;
     protected final String name;
@@ -45,6 +50,8 @@ public abstract class Item extends Entity {
 
     private int price = 0;
     private String effect = "";
+    private Animation<TextureRegion> animation;
+    private TextureRegion staticRegion;
 
     public Item(String id, String name, Vector2 worldPos, Texture texture, Inventory inventory, AudioManager audio) {
         this.id = id;
@@ -109,7 +116,34 @@ public abstract class Item extends Entity {
     protected void setTexture(Texture textureInput) {
         texture = textureInput;
     }
+    protected void setAnimation(Animation<TextureRegion> animationInput) {
+        animation = animationInput;
+    }
+    public Animation<TextureRegion> getAnimation() {
+        return animation;
+    }
 
+    public TextureRegion getIconRegion() {
+        if (animation != null) return animation.getKeyFrame(animTime());
+        if (staticRegion == null || staticRegion.getTexture() != texture) staticRegion = new TextureRegion(texture);
+        return staticRegion;
+    }
+
+    // used one clock for every item so they still animate in the inventory
+    public static float animTime() {
+        if (Gdx.graphics.getFrameId() != lastFrame) {
+            lastFrame = Gdx.graphics.getFrameId();
+            animTime += Gdx.graphics.getDeltaTime();
+        }
+        return animTime;
+    }
+
+    public static Animation<TextureRegion> loop(Texture sheet, int frameWidth, int frameHeight) {
+        Animation<TextureRegion> anim = new Animation<>(FRAME_TIME, TextureRegion.split(sheet, frameWidth, frameHeight)[0]);
+        anim.setPlayMode(Animation.PlayMode.LOOP);
+        return anim;
+    }
+    
 
     @Override
     public void update(float deltaTime) {
@@ -122,15 +156,16 @@ public abstract class Item extends Entity {
         if (collected) return;
 
         float bobOffset = MathUtils.sin(bobTime * BOB_SPEED) * BOB_HEIGHT;
+        TextureRegion frame = getIconRegion();
         if (artW <= 0 || artH <= 0) {
-            batch.draw(texture, position.x, position.y + bobOffset, size, size);
+            batch.draw(frame, position.x, position.y + bobOffset, size, size);
         } else {
             float scale = DISPLAY_SIZE / Math.max(artW, artH);
             float drawW = artW * scale;
             float drawH = artH * scale;
-            batch.draw(texture,
+            batch.draw(frame.getTexture(),
                 position.x + (size - drawW) / 2f, position.y + (size - drawH) / 2f + bobOffset, drawW, drawH,
-                artX, artY, artW, artH, false, false);
+                frame.getRegionX() + artX, frame.getRegionY() + artY, artW, artH, false, false);
         }
     }
 
@@ -142,14 +177,15 @@ public abstract class Item extends Entity {
 
     public void drawIcon(SpriteBatch batch, float x, float y, float box) {
         if (texture == null) return;
+        TextureRegion frame = getIconRegion();
         if (artW <= 0 || artH <= 0) {
-            batch.draw(texture, x, y, box, box);
+            batch.draw(frame, x, y, box, box);
             return;
         }
         float scale = box / Math.max(artW, artH);
         float w = artW * scale;
         float h = artH * scale;
-        batch.draw(texture, x + (box - w) / 2f, y + (box - h) / 2f, w, h, artX, artY, artW, artH, false, false);
+        batch.draw(frame.getTexture(), x + (box - w) / 2f, y + (box - h) / 2f, w, h, frame.getRegionX() + artX, frame.getRegionY() + artY, artW, artH, false, false);
     }
 
     public String getEffect() {

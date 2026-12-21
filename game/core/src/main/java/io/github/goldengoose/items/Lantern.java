@@ -3,10 +3,12 @@ package io.github.goldengoose.items;
 import java.util.ArrayList;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
 
+import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.audio.AudioManager;
 import io.github.goldengoose.lighting.GameLighting;
 import io.github.goldengoose.player.Inventory;
@@ -18,14 +20,14 @@ public class Lantern{
     public static class LanternItem extends Item{
         public static final int PRICE = 70;
         static final float HEAL_AMOUNT = 0.25f;
-        static Texture itemTexture = new Texture("lantern32px.png");
         GameSession session;
         public LanternItem(Vector2 worldPos, Inventory inventory, AudioManager audio, GameSession sessionInput) {
-            super("LanternItem", "Lantern", worldPos, itemTexture, inventory, audio);
-            setArtBounds(9, 4, 14, 25);
+            super("LanternItem", "Lantern", worldPos, sessionInput.getAssets().getTexture(Assets.LANTERN), inventory, audio);
+            setArtBounds(8, 2, 16, 27);
             setPrice(PRICE);
             setEffect("HEAL AND GUARD");
             session = sessionInput;
+            setAnimation(loop(session.getAssets().getTexture(Assets.LANTERN_SHEET), 32, 32));
         }
         @Override
         public boolean use(Player player){
@@ -40,7 +42,7 @@ public class Lantern{
     public static class LanternEntity extends Entity{
         static float rad = 400;
         static final Color glowColor = new Color(245/255f,218/255f,165/255f,1f);
-        static final Texture entityTexture =  new Texture("lanterncrop.png");
+        final Animation<TextureRegion> animation;
         float remainingLifetime = 30;
         Vector2 pos;
         boolean isBurnt = false;
@@ -51,6 +53,7 @@ public class Lantern{
             session = sessionInput;
             pos = worldPos;
             player = playerInput;
+            animation = Item.loop(session.getAssets().getTexture(Assets.LANTERN_WORLD_SHEET), 14, 25);
             ActiveLanterns.add(this);
         }
         @Override
@@ -99,7 +102,7 @@ public class Lantern{
 
         @Override
         public void render(SpriteBatch batch) {
-            batch.draw(entityTexture, pos.x-7*1.33333333333333333333333333333f, pos.y-12.5f*1.33333333333333333333333333333f, 14*1.33333333333333333333333333333f, 25*1.33333333f);
+            batch.draw(animation.getKeyFrame(Item.animTime()), pos.x-7*1.33333333333333333333333333333f, pos.y-12.5f*1.33333333333333333333333333333f, 14*1.33333333333333333333333333333f, 25*1.33333333f);
         }
         
     }

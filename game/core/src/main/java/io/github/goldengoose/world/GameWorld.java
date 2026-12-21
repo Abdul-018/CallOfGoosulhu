@@ -62,7 +62,7 @@ public class GameWorld {
             if ("coffee".equalsIgnoreCase(spawn.getName())) {
                 float x = spawn.getProperties().get("x", Float.class);
                 float y = spawn.getProperties().get("y", Float.class);
-                addEntity(new CoffeeMug(new Vector2(x, y), assets.getTexture(Assets.COFFEE), session.getInventory(), session.getAudio()));
+                addEntity(new CoffeeMug(new Vector2(x, y), assets.getTexture(Assets.COFFEE), assets.getTexture(Assets.COFFEE_SHEET), session.getInventory(), session.getAudio()));
             }
         }
 
