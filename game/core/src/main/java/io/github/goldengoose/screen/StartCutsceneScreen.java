@@ -95,7 +95,7 @@ public class StartCutsceneScreen implements Screen {
 
 
     public StartCutsceneScreen(final Cog game) {
-        
+        Achievements.reset();
         this.game = game;
         this.audio = game.audio;
 

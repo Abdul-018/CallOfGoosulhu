@@ -43,6 +43,8 @@ import com.badlogic.gdx.utils.Align;
  * The title screen, with Play, Quit and the tutorial book button.
  */
 public class MainMenuScreen implements Screen {
+    
+
     private static final float MENU_HEIGHT = 480f;
     private static final float MENU_WIDTH = 640f;
     private static final float MENU_MID = MENU_WIDTH /2;
