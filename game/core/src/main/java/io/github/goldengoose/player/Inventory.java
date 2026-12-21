@@ -93,7 +93,7 @@ public class Inventory {
         return lockTimer;
     }
 
-    // gotta call this every frame or the lock never runs out
+    // called every frame from GameSession so the lock runs out
     public void update(float delta) {
         if (lockTimer > 0f) {
             lockTimer -= delta;

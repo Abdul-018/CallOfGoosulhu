@@ -9,7 +9,6 @@ import java.util.List;
 
 public class InventoryLock extends HiddenEvent {
 
-    // 10s locked then 20s chill b4 it can hit again
     private static final float LOCK_SECONDS = 10f;
     private static final float COOLDOWN_SECONDS = 20f;
 
@@ -23,7 +22,7 @@ public class InventoryLock extends HiddenEvent {
         this.pits = pits;
     }
 
-    // pits r solid innit u cant get inside em so just check if ur touching
+    // pits are solid, so the player only ever touches one and is never inside it
     @Override
     public boolean contains(Entity other) {
         if (!(other instanceof Player player)) {

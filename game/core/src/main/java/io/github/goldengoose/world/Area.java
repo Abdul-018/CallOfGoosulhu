@@ -176,7 +176,7 @@ public class Area implements Disposable {
         for (MapObject object : layer.getObjects()) {
             if (object instanceof RectangleMapObject rect && "Pit".equals(object.getName())) {
                 Rectangle pit = rect.getRectangle();
-                // bump it out 4px each side touching dont count otherwise
+                // grow each pit a little so touching its edge counts
                 pits.add(new Rectangle(pit.x - PIT_TOUCH_MARGIN, pit.y - PIT_TOUCH_MARGIN, pit.width + PIT_TOUCH_MARGIN * 2, pit.height + PIT_TOUCH_MARGIN * 2));
             }
         }
