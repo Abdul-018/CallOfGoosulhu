@@ -36,7 +36,12 @@ public class AchievementPopup {
 
     private static SpriteBatch batch = new SpriteBatch();
 
-    private static float timer = 0;
+    private static float timer = 0f;
+
+    private static float alpha=0f;
+    private static final float FADE_IN_TIME = 0.5f;
+    private static final float DISPLAY_TIME = 5f;
+    private static final float FADE_OUT_TIME = 1f;
 
     // Draws the popup at the top of the screen, with the name of the achievement unlocked
     public static void draw(){
