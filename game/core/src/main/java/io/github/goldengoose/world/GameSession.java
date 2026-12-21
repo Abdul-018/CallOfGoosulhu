@@ -1,7 +1,9 @@
 package io.github.goldengoose.world;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -16,10 +18,7 @@ import io.github.goldengoose.GameTimer;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.audio.AudioManager;
 import io.github.goldengoose.hidden_events.HiddenEventsHandler;
-import io.github.goldengoose.items.CoffeeMug;
-import io.github.goldengoose.items.FriedFish;
 import io.github.goldengoose.items.Lantern;
-import io.github.goldengoose.items.TelePearl;
 import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.spells.ElderSignSpell;
@@ -57,6 +56,7 @@ public class GameSession implements Disposable {
     private final PortalManager portals;
     private KeyState keyState = KeyState.NONE;
 
+    private final Set<String> spawnedUniqueItems = new HashSet<>();
     private final Map<String, Area> areas = new HashMap<>();
     private Area currentArea;
     private Door overlappingDoor;
@@ -78,7 +78,7 @@ public class GameSession implements Disposable {
         player = new Player(assets, assets.getTexture(Assets.SKIN_1));
         player.setInvisibleShimmer(assets.getTexture(Assets.INVISIBILITY_SHIMMER));
 
-        spellTome = new SpellTome(assets.getTexture(Assets.SPELL_TOME));
+        spellTome = new SpellTome(assets.getTexture(Assets.SPELL_TOME), this);
         spellTome.addSpell(new PentagramTrapSpell(this, assets));
         spellTome.addSpell(new ElderSignSpell(this, assets));
         spellTome.addSpell(new PortalSpell(this, assets));
@@ -94,16 +94,6 @@ public class GameSession implements Disposable {
 
         enter(startArea, startSpawn);
         Lantern.ActiveLanterns.clear();
-        currentArea.getWorld().addEntity(new Lantern.LanternItem(new Vector2(player.position.x - 64, player.position.y),inventory,audio,this));
-        currentArea.getWorld().addEntity(new TelePearl.TelePearlItem(new Vector2(player.position.x, player.position.y+32),inventory,audio,this));
-        float coffeeX = player.position.x + (player.getWidth() / 2f) - 10f;
-        float coffeeY = player.position.y - 32f;
-        currentArea.getWorld().addEntity(
-            new FriedFish(new Vector2(coffeeX + 40f, coffeeY), assets.getTexture(Assets.FRIED_FISH), inventory, audio, this)
-        );
-        currentArea.getWorld().addEntity(
-            new CoffeeMug(new Vector2(coffeeX, coffeeY), assets.getTexture(Assets.COFFEE), inventory, audio)
-        );
     }
 
     public void update(float delta) {
@@ -121,7 +111,7 @@ public class GameSession implements Disposable {
         if (player.isProtectedByLantern()){
             damageMult = 0.5f;
         }
-        patienceSystem.update(delta, currentArea.getWorld().getGeese(), player.isTeleporting(), damageMult);
+        patienceSystem.update(delta, currentArea.getWorld().getGeese(), player.isTeleporting() || player.isSafe(), damageMult);
         objectiveSystem.update(delta, keyState, currentArea.getName(), player.getPosition());
         pulseTime += delta;
         checkDoors();
@@ -187,6 +177,10 @@ public class GameSession implements Disposable {
         enterAt(areaName, tmp.x, tmp.y);
     }
 
+    public void lockSpells(float t){
+        spellTome.addNoSpellTime(t);
+        spellTome.resetSpellCooldowns();
+    }
     /** same as enter but drops u at an exact spot instead of a named spawn, portals need this */
     public void enterAt(String areaName, float x, float y) {
         if (currentArea != null) currentArea.getWorld().removePlayer();
@@ -213,7 +207,10 @@ public class GameSession implements Disposable {
     public KeyState getKeyState() { return keyState; }
     public void setKeyState(KeyState state) { keyState = state; }
     public AudioManager getAudio() { return audio; }
+    public Assets getAssets() { return assets; }
     public Animation<TextureRegion> getPrompt() { return prompt; }
+
+    public boolean claimUniqueItem(String itemId) { return spawnedUniqueItems.add(itemId); }
     public PortalManager getPortals() { return portals; }
     public void setDebug(boolean debug) { this.debug = debug; }
 

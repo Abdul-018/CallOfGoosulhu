@@ -49,12 +49,14 @@ public class Assets {
     public static final String GOOSE_FRIENDLY_RUN = "friendly_goose_running.png";
     public static final String GOOSE_HALO = "goose_halo_sheet.png";
     public static final String SPELL_TOME = "spell_tome_w_writing.png";
+    public static final String SPELL_TOME_LOCKED = "spell_tome_w_writing_locked.png";
     public static final String SPELL_TOME_EMPTY = "spell_tome.png";
     public static final String TUT_BUTTON = "tutorial-button.png";
     public static final String INTERACT_KEY = "events/interact_key.png";
     public static final String BREAD = "events/bread.png";
     public static final String COFFEE = "maps/Modern House/Modern House/Coffee.png";
     public static final String FRIED_FISH = "maps/Modern House/Modern House/Fried fish.png";
+    public static final String SOUL_BOOTS = "soul_boots.png";
     public static final String HOURGLASS_GLASS = "ui/hourglass_glass.png";
     public static final String HOURGLASS_FRAME = "ui/hourglass_frame.png";
     public static final String PATIENCE_FRAME = "ui/patience_frame.png";
@@ -79,6 +81,8 @@ public class Assets {
     public static final String INVENTORY_SLOT_SELECTED_2 = "ui/inventory-slot-selected-2.png";
     public static final String INVENTORY_SLOT_SELECTED_3 = "ui/inventory-slot-selected-3.png";
 
+
+    public static final String SHOP_POPUP = "ui/shop_popup.png";
     public static final String EASY_DIFFICULTY_ICON = "easy_difficulty_icon.png";
     public static final String MEDIUM_DIFFICULTY_ICON = "medium_difficulty_icon.png";
     public static final String HARD_DIFFICULTY_ICON = "hard_difficulty_icon.png";
@@ -109,6 +113,7 @@ public class Assets {
     public static final String SFX_TELEPORT = "audio/sfx/teleport.wav";
     public static final String SFX_PEARL_THROW = "audio/sfx/pearl_throw.wav";
     public static final String SFX_PEARL_LAND = "audio/sfx/teleported.wav";
+    public static final String SFX_REVERSE_WHOOSH = "audio/sfx/reverse_whoosh.wav";
 
     public static final String MUSIC_OUTSIDE = "audio/music/outside.wav";
     public static final String MUSIC_IAN_WAND = "audio/music/ian_wand.wav";
@@ -147,7 +152,7 @@ public class Assets {
 
     private static final String[] SOUNDS = {
         SFX_PENTAGRAM_TRIGGER, SFX_SPELL_FAIL, SFX_ELDER_SIGN_SPELL, SFX_DISPENSER, SFX_BREAD_DISPENSED, SFX_DOOR, SFX_SPLASH,
-        SFX_PORTAL_OPEN, SFX_PORTAL_PULL, SFX_TELEPORT, SFX_PEARL_THROW, SFX_PEARL_LAND
+        SFX_PORTAL_OPEN, SFX_PORTAL_PULL, SFX_TELEPORT, SFX_PEARL_THROW, SFX_PEARL_LAND, SFX_REVERSE_WHOOSH
     };
 
     private static final String[] MUSIC_TRACKS = {
@@ -199,12 +204,14 @@ public class Assets {
         manager.load(GOOSE_FRIENDLY_RUN, Texture.class);
         manager.load(GOOSE_HALO, Texture.class);
         manager.load(SPELL_TOME, Texture.class);
+        manager.load(SPELL_TOME_LOCKED, Texture.class);
         manager.load(SPELL_TOME_EMPTY, Texture.class);
         manager.load(BREAD_DISPENSER, TextureAtlas.class);
         manager.load(INTERACT_KEY, Texture.class);
         manager.load(BREAD, Texture.class);
         manager.load(COFFEE, Texture.class);
         manager.load(FRIED_FISH, Texture.class);
+        manager.load(SOUL_BOOTS, Texture.class);
         manager.load(BREAD_SPIN, TextureAtlas.class);
         manager.load(HOURGLASS_GLASS, Texture.class);
         manager.load(HOURGLASS_FRAME, Texture.class);
@@ -237,6 +244,7 @@ public class Assets {
         manager.load(INVENTORY_SLOT_SELECTED_2, Texture.class);
         manager.load(INVENTORY_SLOT_SELECTED_3, Texture.class);
 
+        manager.load(SHOP_POPUP, Texture.class);
         manager.load(EASY_DIFFICULTY_ICON, Texture.class);
         manager.load(MEDIUM_DIFFICULTY_ICON, Texture.class);
         manager.load(HARD_DIFFICULTY_ICON, Texture.class);

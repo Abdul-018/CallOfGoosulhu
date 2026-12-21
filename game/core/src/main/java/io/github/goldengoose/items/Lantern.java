@@ -16,16 +16,22 @@ import io.github.goldengoose.world.GameSession;
 public class Lantern{
     
     public static class LanternItem extends Item{
+        public static final int PRICE = 70;
+        static final float HEAL_AMOUNT = 0.25f;
         static Texture itemTexture = new Texture("lantern32px.png");
         GameSession session;
         public LanternItem(Vector2 worldPos, Inventory inventory, AudioManager audio, GameSession sessionInput) {
             super("LanternItem", "Lantern", worldPos, itemTexture, inventory, audio);
+            setArtBounds(9, 4, 14, 25);
+            setPrice(PRICE);
+            setEffect("HEAL AND GUARD");
             session = sessionInput;
         }
         @Override
         public boolean use(Player player){
             Vector2 playerPos = player.getPosition();
             Vector2 targetPos = new Vector2(playerPos.x + 14,playerPos.y);
+            session.getPatienceSystem().restore(HEAL_AMOUNT);
             session.getWorld().addEntity(new LanternEntity(targetPos, player, session));
             return true;
         }
@@ -35,7 +41,7 @@ public class Lantern{
         static float rad = 400;
         static final Color glowColor = new Color(245/255f,218/255f,165/255f,1f);
         static final Texture entityTexture =  new Texture("lanterncrop.png");
-        float remainingLifetime = 25;
+        float remainingLifetime = 30;
         Vector2 pos;
         boolean isBurnt = false;
         Player player;
@@ -76,7 +82,10 @@ public class Lantern{
         public float getHeight() {
             return 25;
         }
-
+        @Override
+        public float getSortY() {
+            return pos.y;
+        }
         @Override
         public void emitLight(GameLighting lighting) {
             double d = Math.sqrt((player.getPosition().x-pos.x)*(player.getPosition().x-pos.x)+(player.getPosition().y-pos.y)*(player.getPosition().y-pos.y));

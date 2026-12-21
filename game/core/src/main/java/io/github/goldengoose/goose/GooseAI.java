@@ -177,7 +177,7 @@ public class GooseAI {
         // same goes for when theyre mid teleport
         // and when theyre invisible
         boolean playerHidden = goose.getPlayer().isHidden() || goose.getPlayer().isTeleporting()
-            || goose.getPlayer().isInvisible();
+            || goose.getPlayer().isSafe() || goose.getPlayer().isInvisible();
         // purified geese never notice u
         boolean detected = !goose.isPurified() && !playerHidden && (canSeePlayer() || canHearPlayer(true)) && hasLineOfSight();
 

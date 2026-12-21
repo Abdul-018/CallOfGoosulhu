@@ -31,7 +31,8 @@ public class Player extends Entity {
     //------------
     private static final float SPEED = 120f;
     private static final float MUD_SPEED = 90f;
-    private static final float SOUL_BOOTS_SPEED = SPEED * 1.2f;
+    private static final float SOUL_BOOTS_MUD_SPEED = SPEED * 1.6f;
+    private static final float SOUL_BOOTS_SPEED = SPEED * 1.25f;
 
     // Amelia frames are 16x32 on the sheet, drawn at double size to match our 32px tiles
     private static final int FRAME_WIDTH = 16;
@@ -82,6 +83,7 @@ public class Player extends Entity {
     private float speedBoostDuration = 0f;
     private float speedMultiplier = 1f;
     private float invisibleTimer = 0f;
+    private float safeTimer = 0f;
     private Animation<TextureRegion> invisibleShimmer;
 
     private CollisionMap collision;
@@ -185,7 +187,8 @@ public class Player extends Entity {
     }
 
     /**
-     * FR_MUD: puts the soul boots on for the rest of the run, so mud speeds the player up instead
+     * FR_MUD: puts the soul boots on for the rest of the run: mud speeds the player up instead of slowing
+     * them, and they walk a bit faster everywhere else too
      */
     public void equipSoulBoots() {
         soulBoots = true;
@@ -211,9 +214,11 @@ public class Player extends Entity {
             }
         }
         if (invisibleTimer > 0f) invisibleTimer = Math.max(0f, invisibleTimer - deltaTime);
+        if (safeTimer > 0f) safeTimer = Math.max(0f, safeTimer - deltaTime);
 
-        float mudSpeed = soulBoots ? SOUL_BOOTS_SPEED : MUD_SPEED;
-        float baseSpeed = inMud ? mudSpeed : SPEED;
+        float mudSpeed = soulBoots ? SOUL_BOOTS_MUD_SPEED : MUD_SPEED;
+        float walkSpeed = soulBoots ? SOUL_BOOTS_SPEED : SPEED;
+        float baseSpeed = inMud ? mudSpeed : walkSpeed;
         float speed = baseSpeed * speedMultiplier;
         // cant walk about while ur teleporting
         if (isTeleporting()) velocity.setZero();
@@ -317,6 +322,14 @@ public class Player extends Entity {
     /** starts the teleport, ur invulnerable and cant move till the white flash fades */
     public void beginTeleport() {
         teleportTimer = TELEPORT_TIME;
+    }
+
+    public void grantSafeTime(float seconds) {
+        safeTimer = Math.max(safeTimer, seconds);
+    }
+
+    public boolean isSafe() {
+        return safeTimer > 0f;
     }
 
     public boolean isTeleporting() {
