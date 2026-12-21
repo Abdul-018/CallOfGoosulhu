@@ -82,8 +82,6 @@ public class Assets {
     public static final String INVENTORY_SLOT_SELECTED_3 = "ui/inventory-slot-selected-3.png";
 
 
-    public static final String INVENTORY_SLOT = "ui/inventory-slot.png";
-    public static final String INVENTORY_SLOT_SELECTED = "ui/inventory-slot-selected.png";
     public static final String SHOP_POPUP = "ui/shop_popup.png";
     public static final String EASY_DIFFICULTY_ICON = "easy_difficulty_icon.png";
     public static final String MEDIUM_DIFFICULTY_ICON = "medium_difficulty_icon.png";
@@ -238,6 +236,15 @@ public class Assets {
         manager.load(ACHIEVEMENTS_ICON, Texture.class);
         manager.load(PLAY_BUTTON, Texture.class);
         manager.load(QUIT_BUTTON, Texture.class);
+        manager.load(INVENTORY_SLOT_1, Texture.class);
+        manager.load(INVENTORY_SLOT_2, Texture.class);
+        manager.load(INVENTORY_SLOT_3, Texture.class);
+
+        manager.load(INVENTORY_SLOT_SELECTED_1, Texture.class);
+        manager.load(INVENTORY_SLOT_SELECTED_2, Texture.class);
+        manager.load(INVENTORY_SLOT_SELECTED_3, Texture.class);
+
+        manager.load(SHOP_POPUP, Texture.class);
         manager.load(EASY_DIFFICULTY_ICON, Texture.class);
         manager.load(MEDIUM_DIFFICULTY_ICON, Texture.class);
         manager.load(HARD_DIFFICULTY_ICON, Texture.class);

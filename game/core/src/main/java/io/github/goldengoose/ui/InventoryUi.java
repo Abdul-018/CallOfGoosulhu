@@ -69,7 +69,7 @@ public class InventoryUi implements Disposable {
     }
 
     public void drawIconSlot(SpriteBatch batch, float x, float y, float size, Item item) {
-        batch.draw(inventorySlotTexture, x, y, size, size);
+        batch.draw(inventorySlotTexture_1, x, y, size, size);
         item.drawIcon(batch, x + size * 0.275f, y + size * 0.275f, size * 0.45f);
     }
 

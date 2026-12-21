@@ -31,7 +31,7 @@ public class Hud implements Disposable {
 
 
 
-    private static final float HUD_SCALE = 225f;
+    static final float HUD_SCALE = 225f;
     private static final float SPEND_COUNTDOWN_SECONDS = 0.35f;
     private static final float SPEND_RECEIPT_SECONDS = 1f;
     private static final float RECEIPT_SINK_START = 0.8f;
