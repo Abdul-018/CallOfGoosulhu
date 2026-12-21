@@ -58,6 +58,7 @@ public class Player extends Entity {
     public static final float TELEPORT_TIME = 0.35f;
     public static final float INVISIBLE_TIME = 10f;
     private static final float INVISIBLE_ALPHA = 0.5f;
+    private static final Color HIDDEN_TINT = new Color(0.7f, 1f, 0.7f, 0.6f);
     // starts flashing this long before it wears off
     private static final float FLASH_TIME = 3f;
     private static final float SHIMMER_FRAME_TIME = 0.1f;
@@ -267,6 +268,9 @@ public class Player extends Entity {
     @Override
     public void render(SpriteBatch batch) {
         boolean invisibleLook = startInvisibleLook(batch);
+        if (!invisibleLook && isHidden()) {
+            batch.setColor(HIDDEN_TINT);
+        }
         if (transformed) {
             batch.draw(gooseSprite, position.x, position.y, 36f, 36f);
             if (invisibleLook) drawShimmer(batch, 36f, 36f, 1f, 0f);

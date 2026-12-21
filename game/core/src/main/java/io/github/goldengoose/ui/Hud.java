@@ -126,6 +126,12 @@ public class Hud implements Disposable {
             drawSpeedBoostTimer(batch, font, pixel, player);
         }
 
+        if (player != null && player.isHidden()) {
+            font.setColor(0.5f, 1f, 0.5f, 1f);
+            font.draw(batch, "HIDDEN IN TALL GRASS", 0, 23f + InventoryUi.HEIGHT * pixel + 62f, width, Align.center, false);
+            font.setColor(Color.WHITE);
+        }
+
         int seconds = MathUtils.ceil(secondsLeft);
 
         if (secondsLeft <= 29f) {
