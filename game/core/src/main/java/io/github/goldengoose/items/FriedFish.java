@@ -9,14 +9,18 @@ import io.github.goldengoose.player.Player;
 import io.github.goldengoose.world.GameSession;
 
 /**
- * Collectible Fried Fish item. When used, drops on the ground to distract all geese for 5 seconds.
+ * Collectible Fried Fish item. When used, drops on the ground to distract all geese for 10 seconds.
  */
 public class FriedFish extends Item {
     public static final String ID = "fried_fish";
+    public static final int PRICE = 50;
     private final GameSession session;
 
     public FriedFish(Vector2 worldPos, Texture texture, Inventory inventory, AudioManager audio, GameSession session) {
         super(ID, "Fried Fish", worldPos, texture, inventory, audio);
+        setArtBounds(6, 9, 20, 15);
+        setPrice(PRICE);
+        setEffect("LURE GEESE 10S");
         this.session = session;
     }
 

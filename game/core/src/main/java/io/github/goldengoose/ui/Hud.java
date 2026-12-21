@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Align;
@@ -29,6 +30,14 @@ public class Hud implements Disposable {
     private static final float DAMAGE_PULSE_SPEED = 5f;
 
     private static final float HUD_SCALE = 225f;
+    private static final float SPEND_COUNTDOWN_SECONDS = 0.35f;
+    private static final float SPEND_RECEIPT_SECONDS = 1f;
+    private static final float RECEIPT_SINK_START = 0.8f;
+    private static final Color SPEND_CORAL = Color.valueOf("FF887F");
+    private static final Color RECEIPT_INK = Color.valueOf("100D12");
+    private static final Color RECEIPT_WOOD = Color.valueOf("76513A");
+    private static final Color RECEIPT_FILL = Color.valueOf("20171A");
+    private final GlyphLayout receiptLayout = new GlyphLayout();
 
     private final float totalSeconds;
     private final Hourglass hourglass;
@@ -37,6 +46,7 @@ public class Hud implements Disposable {
     private final Texture[] vignettes;
     private final Texture damageVignette;
     private final InventoryUi inventoryUi;
+    private final ShopPopup shopPopup;
     private float secondsLeft, patience = 1f, clock;
     private boolean draining;
     private float damageStrength;
@@ -54,6 +64,7 @@ public class Hud implements Disposable {
             assets.getTexture(Assets.VIGNETTE_0), assets.getTexture(Assets.VIGNETTE_1), assets.getTexture(Assets.VIGNETTE_2) };
         damageVignette = makeDamageVignette();
         inventoryUi = new InventoryUi(assets);
+        shopPopup = new ShopPopup(assets);
         coffeeTexture = assets.getTexture(Assets.COFFEE);
         Pixmap pm = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         pm.setColor(Color.WHITE);
@@ -101,6 +112,14 @@ public class Hud implements Disposable {
             inventoryUi.drawSlot(batch, (x * 180), 23, pixel, selected, item);
         }
 
+        Item focused = Item.getFocusedItem();
+        if (focused != null) {
+            float slotsRight = 2 * 180 + InventoryUi.WIDTH * pixel;
+            float gap = 8 * pixel;
+            shopPopup.draw(batch, font, inventoryUi, focused, inventory, pixel, slotsRight + gap,
+                tome.getLeft(viewport) - gap, 23, InventoryUi.HEIGHT * pixel + 50, clock);
+        }
+
         if (player != null && player.hasSpeedBoost()) {
             drawSpeedBoostTimer(batch, font, pixel, player);
         }
@@ -121,7 +140,19 @@ public class Hud implements Disposable {
         ring.draw(batch, width - margin - ringSize, height - margin - ringSize, pixel);
 
 
-        font.draw(batch, "SCORE: " + Score.get(), 0, height - margin -pixel, width - margin, Align.center, false);
+        float scoreY = height - margin - pixel;
+        float sinceSpend = Score.secondsSinceSpend();
+        int shownScore = Score.get();
+        boolean counting = sinceSpend < SPEND_COUNTDOWN_SECONDS;
+        if (counting) {
+            shownScore += Math.round(Score.getLastSpend() * (1f - sinceSpend / SPEND_COUNTDOWN_SECONDS));
+            font.setColor(SPEND_CORAL);
+        }
+        font.draw(batch, "SCORE: " + shownScore, 0, scoreY, width - margin, Align.center, false);
+        font.setColor(Color.WHITE);
+        if (sinceSpend < SPEND_RECEIPT_SECONDS) {
+            drawReceipt(batch, font, width - margin, scoreY - font.getLineHeight() - pixel, pixel, sinceSpend);
+        }
 
         float cardPixel = tome.getPixel(viewport);
         float cardX = tome.getRight(viewport) - KeyCard.WIDTH * cardPixel;
@@ -129,6 +160,31 @@ public class Hud implements Disposable {
         keyCard.draw(batch, keyState, cardX, cardY, cardPixel);
 
         batch.end();
+    }
+
+    private void drawReceipt(SpriteBatch batch, BitmapFont font, float spanWidth, float topY, float pixel, float seconds) {
+        float fade = 1f;
+        if (seconds > RECEIPT_SINK_START) {
+            float t = (seconds - RECEIPT_SINK_START) / (SPEND_RECEIPT_SECONDS - RECEIPT_SINK_START);
+            topY -= 6f * pixel * t;
+            fade = 1f - t;
+        }
+        receiptLayout.setText(font, "-" + Score.getLastSpend() + " PAID",
+            new Color(SPEND_CORAL.r, SPEND_CORAL.g, SPEND_CORAL.b, fade), 0, Align.left, false);
+        float padX = 4f * pixel, padY = 2f * pixel;
+        float w = receiptLayout.width + 2f * padX;
+        float h = receiptLayout.height + 2f * padY;
+        float x = Math.round(spanWidth / 2f - w / 2f);
+        float y = Math.round(topY - h);
+
+        batch.setColor(RECEIPT_INK.r, RECEIPT_INK.g, RECEIPT_INK.b, fade);
+        batch.draw(whitePixel, x - pixel, y - pixel, w + 2f * pixel, h + 2f * pixel);
+        batch.setColor(RECEIPT_WOOD.r, RECEIPT_WOOD.g, RECEIPT_WOOD.b, fade);
+        batch.draw(whitePixel, x, y, w, h);
+        batch.setColor(RECEIPT_FILL.r, RECEIPT_FILL.g, RECEIPT_FILL.b, fade);
+        batch.draw(whitePixel, x + pixel, y + pixel, w - 2f * pixel, h - 2f * pixel);
+        batch.setColor(Color.WHITE);
+        font.draw(batch, receiptLayout, x + padX, y + h - padY);
     }
 
     private void drawSpeedBoostTimer(SpriteBatch batch, BitmapFont font, float pixel, Player player) {

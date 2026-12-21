@@ -11,6 +11,7 @@ import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.goose.Goose;
 import io.github.goldengoose.items.CoffeeMug;
+import io.github.goldengoose.items.ItemSpawner;
 import io.github.goldengoose.lighting.GameLighting;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.hidden_events.HiddenEvent;
@@ -64,6 +65,8 @@ public class GameWorld {
                 addEntity(new CoffeeMug(new Vector2(x, y), assets.getTexture(Assets.COFFEE), session.getInventory(), session.getAudio()));
             }
         }
+
+        ItemSpawner.spawn(map, this, session, assets);
 
         MapObject keyCard = spawns.getObjects().get("keyCard");
         if (keyCard == null) return;

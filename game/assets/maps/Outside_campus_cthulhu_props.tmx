@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="90" height="90" tilewidth="32" tileheight="32" infinite="0" nextlayerid="22" nextobjectid="3748">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="90" height="90" tilewidth="32" tileheight="32" infinite="0" nextlayerid="22" nextobjectid="3777">
  <properties>
   <property name="based_on" value="Outside_campus_MAIN.tmx"/>
   <property name="theme" value="cthulhu"/>
@@ -3467,35 +3467,86 @@
 </data>
  </layer>
  <objectgroup id="21" name="Item Spawns">
-  <object id="3739" x="545.946" y="1771.62">
+  <object id="3748" x="1777.03" y="840.541">
    <point/>
   </object>
-  <object id="3740" x="570.27" y="958.108">
+  <object id="3749" x="1009.46" y="793.243">
    <point/>
   </object>
-  <object id="3741" x="987.838" y="418.919">
+  <object id="3750" x="1552.7" y="632.432">
    <point/>
   </object>
-  <object id="3742" x="1409.46" y="608.108">
+  <object id="3751" x="694.595" y="391.892">
    <point/>
   </object>
-  <object id="3743" x="2232.43" y="613.514">
+  <object id="3752" x="490.541" y="977.027">
    <point/>
   </object>
-  <object id="3744" x="1835.14" y="989.189">
+  <object id="3753" x="552.703" y="1860.81">
    <point/>
   </object>
-  <object id="3745" x="2294.59" y="1406.76">
+  <object id="3754" x="460.811" y="2454.05">
    <point/>
   </object>
-  <object id="3746" x="568.919" y="2393.24">
+  <object id="3755" x="1105.41" y="2256.76">
    <point/>
   </object>
-  <object id="3747" x="1214.86" y="2177.03">
+  <object id="3756" x="1740.54" y="2243.24">
+   <point/>
+  </object>
+  <object id="3757" x="2079.73" y="2501.35">
+   <point/>
+  </object>
+  <object id="3758" x="2327.03" y="2013.51">
+   <point/>
+  </object>
+  <object id="3759" x="2243.24" y="1322.97">
+   <point/>
+  </object>
+  <object id="3760" x="1448.65" y="1104.05">
+   <point/>
+  </object>
+  <object id="3763" x="804.054" y="1200">
+   <point/>
+  </object>
+  <object id="3764" x="443.243" y="1283.78">
+   <point/>
+  </object>
+  <object id="3765" x="1279.73" y="2102.7">
+   <point/>
+  </object>
+  <object id="3766" x="1343.24" y="2505.41">
+   <point/>
+  </object>
+  <object id="3767" x="2039.19" y="1622.97">
+   <point/>
+  </object>
+  <object id="3768" x="1505.41" y="1441.89">
+   <point/>
+  </object>
+  <object id="3769" x="1067.57" y="395.946">
+   <point/>
+  </object>
+  <object id="3771" x="428.378" y="710.811">
+   <point/>
+  </object>
+  <object id="3772" x="1947.3" y="1129.73">
+   <point/>
+  </object>
+  <object id="3773" x="2383.78" y="779.73">
+   <point/>
+  </object>
+  <object id="3774" x="2414.86" y="366.216">
+   <point/>
+  </object>
+  <object id="3775" x="2450" y="1568.92">
+   <point/>
+  </object>
+  <object id="3776" x="1564.86" y="1909.46">
    <point/>
   </object>
  </objectgroup>
- <objectgroup id="18" name="Spawns">
+ <objectgroup id="18" name="Spawns" visible="0">
   <object id="988" name="start" x="1900" y="1784">
    <point/>
   </object>
@@ -3508,7 +3559,7 @@
   </object>
   <object id="1034" name="bread_dispenser" x="1494.08" y="1112.25" width="58.25" height="55.9167"/>
  </objectgroup>
- <objectgroup id="20" name="GooseSpawns">
+ <objectgroup id="20" name="GooseSpawns" visible="0">
   <object id="990" x="736.545" y="2111.67">
    <point/>
   </object>
@@ -3648,7 +3699,7 @@
    <point/>
   </object>
  </objectgroup>
- <objectgroup id="19" name="Doors">
+ <objectgroup id="19" name="Doors" visible="0">
   <object id="987" name="Ian_Wand_Door" x="1003.08" y="1956.87" width="76.8477" height="50.6828">
    <properties>
     <property name="locked" type="bool" value="true"/>

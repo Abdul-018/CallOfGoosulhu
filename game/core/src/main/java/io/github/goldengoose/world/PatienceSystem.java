@@ -47,6 +47,10 @@ public class PatienceSystem {
         patience = MathUtils.clamp(patience, 0.0f, 1.0f);
     }
 
+    public void restore(float amount) {
+        patience = MathUtils.clamp(patience + amount, 0.0f, 1.0f);
+    }
+
     public float getPatience() {
         return patience;
     }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="57" height="61" tilewidth="32" tileheight="32" infinite="0" backgroundcolor="#140e1e" nextlayerid="19" nextobjectid="803">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="57" height="61" tilewidth="32" tileheight="32" infinite="0" backgroundcolor="#140e1e" nextlayerid="19" nextobjectid="818">
  <properties>
   <property name="name" value="Computer Science Building (CSE)"/>
   <property name="theme" value="cthulhu"/>
@@ -878,28 +878,49 @@
   </object>
  </objectgroup>
  <objectgroup id="18" name="Item Spawns">
-  <object id="795" x="793" y="1682">
+  <object id="803" x="696" y="1748">
    <point/>
   </object>
-  <object id="796" x="1613" y="1003">
+  <object id="804" x="314" y="1121">
    <point/>
   </object>
-  <object id="797" x="433" y="1334">
+  <object id="805" x="111" y="848">
    <point/>
   </object>
-  <object id="798" x="440" y="717">
+  <object id="806" x="533" y="490">
    <point/>
   </object>
-  <object id="799" x="532" y="405">
+  <object id="807" x="905" y="369">
    <point/>
   </object>
-  <object id="800" x="879" y="290">
+  <object id="808" x="1275" y="631">
    <point/>
   </object>
-  <object id="801" x="1122" y="1089">
+  <object id="809" x="752" y="761">
    <point/>
   </object>
-  <object id="802" x="838" y="885">
+  <object id="810" x="1524" y="770">
+   <point/>
+  </object>
+  <object id="811" x="1008" y="1258">
+   <point/>
+  </object>
+  <object id="812" x="661" y="1091">
+   <point/>
+  </object>
+  <object id="813" x="1265" y="1687">
+   <point/>
+  </object>
+  <object id="814" x="970" y="1768">
+   <point/>
+  </object>
+  <object id="815" x="1519" y="1518">
+   <point/>
+  </object>
+  <object id="816" x="1641" y="1270">
+   <point/>
+  </object>
+  <object id="817" x="339" y="784">
    <point/>
   </object>
  </objectgroup>
