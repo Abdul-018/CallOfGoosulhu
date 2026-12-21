@@ -78,7 +78,6 @@ public class MainMenuScreen implements Screen {
 
 
     public MainMenuScreen(final Cog game) {
-        Achievements.reset();
 
         this.game = game;
     }
