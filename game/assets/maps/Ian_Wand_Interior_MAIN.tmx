@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="57" height="61" tilewidth="32" tileheight="32" infinite="0" backgroundcolor="#140e1e" nextlayerid="18" nextobjectid="795">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="57" height="61" tilewidth="32" tileheight="32" infinite="0" backgroundcolor="#140e1e" nextlayerid="19" nextobjectid="803">
  <properties>
   <property name="name" value="Computer Science Building (CSE)"/>
   <property name="theme" value="cthulhu"/>
@@ -874,6 +874,32 @@
    <point/>
   </object>
   <object id="787" x="1259.28" y="1171.71">
+   <point/>
+  </object>
+ </objectgroup>
+ <objectgroup id="18" name="Item Spawns">
+  <object id="795" x="793" y="1682">
+   <point/>
+  </object>
+  <object id="796" x="1613" y="1003">
+   <point/>
+  </object>
+  <object id="797" x="433" y="1334">
+   <point/>
+  </object>
+  <object id="798" x="440" y="717">
+   <point/>
+  </object>
+  <object id="799" x="532" y="405">
+   <point/>
+  </object>
+  <object id="800" x="879" y="290">
+   <point/>
+  </object>
+  <object id="801" x="1122" y="1089">
+   <point/>
+  </object>
+  <object id="802" x="838" y="885">
    <point/>
   </object>
  </objectgroup>

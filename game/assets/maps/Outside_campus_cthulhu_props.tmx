@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="90" height="90" tilewidth="32" tileheight="32" infinite="0" nextlayerid="21" nextobjectid="3739">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="90" height="90" tilewidth="32" tileheight="32" infinite="0" nextlayerid="22" nextobjectid="3748">
  <properties>
   <property name="based_on" value="Outside_campus_MAIN.tmx"/>
   <property name="theme" value="cthulhu"/>
@@ -3368,11 +3368,6 @@
   <object id="3338" name="dead_tree" gid="5411" x="1354" y="2879" width="64" height="96"/>
   <object id="3339" name="tree_round_small_2" gid="5404" x="2140" y="2880" width="64" height="96"/>
   <object id="3654" name="bush_round" gid="5414" x="258.667" y="1049.33" width="64" height="96"/>
-  <object id="3657" name="buy_wall_2" x="434.137" y="940.726" width="95.9459" height="62.1622"/>
-  <object id="3658" name="buy_wall_1" x="2358.08" y="332.909" width="95.9459" height="62.1622"/>
-  <object id="3659" name="buy_wall_3" x="2451.52" y="1040.01" width="95.9459" height="62.1622"/>
-  <object id="3660" name="buy_wall_4" x="2142.51" y="2198.13" width="95.9459" height="62.1622"/>
-  <object id="3663" name="buy_wall_5" x="378.022" y="1562.77" width="95.9459" height="62.1622"/>
  </objectgroup>
  <layer id="8" name="Fences (map bounds)" width="90" height="90">
   <properties>
@@ -3471,6 +3466,35 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
+ <objectgroup id="21" name="Item Spawns">
+  <object id="3739" x="545.946" y="1771.62">
+   <point/>
+  </object>
+  <object id="3740" x="570.27" y="958.108">
+   <point/>
+  </object>
+  <object id="3741" x="987.838" y="418.919">
+   <point/>
+  </object>
+  <object id="3742" x="1409.46" y="608.108">
+   <point/>
+  </object>
+  <object id="3743" x="2232.43" y="613.514">
+   <point/>
+  </object>
+  <object id="3744" x="1835.14" y="989.189">
+   <point/>
+  </object>
+  <object id="3745" x="2294.59" y="1406.76">
+   <point/>
+  </object>
+  <object id="3746" x="568.919" y="2393.24">
+   <point/>
+  </object>
+  <object id="3747" x="1214.86" y="2177.03">
+   <point/>
+  </object>
+ </objectgroup>
  <objectgroup id="18" name="Spawns">
   <object id="988" name="start" x="1900" y="1784">
    <point/>
