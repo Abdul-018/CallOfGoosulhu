@@ -16,9 +16,11 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import io.github.goldengoose.util.Utilities;
+
+import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import io.github.goldengoose.util.Utilities;
+import io.github.goldengoose.world.GameSession;
 /**
  * UR_START_TOME: The player receives a spellbook with 5 (2 for A1) starting spells as the initial starting items. <br>
  * UR_COUNTERS, FR_COUNTERS: Keeps track of the number of spells <br>
@@ -47,7 +49,8 @@ public class SpellTome {
     private static final float WHEEL_BORDER_THICKNESS = 2.5f;
      
 
-    private final Texture texture;
+    private Texture texture;
+    private Texture defaultTexture;
     private final List<Spell> spells = new ArrayList<>();
     private int selectedSpell = 0;
 
@@ -55,7 +58,7 @@ public class SpellTome {
     private int spellsUsedCounter;
     private String hoveredSpellName;
     private Color hoveredSpellColor;
-
+    private GameSession session;
     private boolean visible = true;
     private boolean wheelOpen = false;
     private int hoveredWheelIndex = -1;
@@ -66,9 +69,10 @@ public class SpellTome {
     
 
 
-    public SpellTome(Texture texture) {
+    public SpellTome(Texture texture, GameSession sessionInput) {
         this.texture = texture;
-
+        session = sessionInput;
+        defaultTexture = session.getAssets().getTexture(Assets.SPELL_TOME);
     }
 
     public void setVisible(boolean visible) {
@@ -326,6 +330,7 @@ public class SpellTome {
         }else{
             noSpellTime += inpt;
         }
+        this.texture = session.getAssets().getTexture(Assets.SPELL_TOME_LOCKED);
     }
 
     /**
@@ -385,6 +390,7 @@ public class SpellTome {
         if (noSpellTime <= 0){
             for (Spell spell : spells) {
                 spell.reduceCooldown(deltaTime);
+                texture = defaultTexture;
             }
         }else{noSpellTime-=deltaTime;}
     }
