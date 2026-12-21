@@ -2,9 +2,7 @@ package io.github.goldengoose.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.CogFonts;
@@ -16,6 +14,11 @@ import io.github.goldengoose.world.ObjectiveSystem;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
+// New code
+// When 'H' is pressed, a help overlay is displayed
+// Overlay contains details about the different UI elements, alongside the current objective 
+// An arrow overlay is drawn, which shows the direction to the objective
+// The game pauses when the overlay is visible, and resumes when it's closed
 public class HelpOverlay {
     private final Stage stage;
     private final BitmapFont font = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 20);

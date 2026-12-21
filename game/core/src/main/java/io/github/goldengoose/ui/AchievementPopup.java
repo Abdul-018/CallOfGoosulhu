@@ -7,10 +7,11 @@ import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.Gdx;
 import io.github.goldengoose.util.Utilities;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.BitmapFont.Glyph;
 
 import io.github.goldengoose.assets.CogFonts;
 
+// New code
+// Creates popups when achievements are achieved
 public class AchievementPopup {
     
     private static final float XCOORD = 350;
@@ -29,7 +30,7 @@ public class AchievementPopup {
     private static float timer = 0;
     private static final float DISPLAY_TIME = 3f;
 
-
+    // Draws the popup at the top of the screen, with the name of the achievement unlocked
     public static void draw(){
         if (!visible) return;
 

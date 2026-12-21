@@ -1,10 +1,8 @@
 package io.github.goldengoose.spells;
 
 import com.badlogic.gdx.math.Vector2;
-import io.github.goldengoose.player.Player;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.world.GameSession;
-import io.github.goldengoose.world.GameWorld;
 import com.badlogic.gdx.graphics.Color;
 
 

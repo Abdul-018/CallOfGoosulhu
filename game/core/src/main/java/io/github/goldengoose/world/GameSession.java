@@ -214,8 +214,11 @@ public class GameSession implements Disposable {
     public PortalManager getPortals() { return portals; }
     public void setDebug(boolean debug) { this.debug = debug; }
 
-    public static Difficulty difficulty = Difficulty.EASY;
-    public static float difficulty_multiplier = 1f; 
+
+    // New code
+    public static Difficulty difficulty = Difficulty.EASY; // Setting the default difficulty to easy
+    public static float difficulty_multiplier = 1f; // Difficulty multiplier that changes geese interactions and score values
+
 
 
     public enum Difficulty{
@@ -224,6 +227,7 @@ public class GameSession implements Disposable {
         HARD
     }
 
+    // Setting the game difficulty and multiplier according to the player's selection
     public static void setDifficulty(Difficulty newDifficulty){
         difficulty = newDifficulty;
         if (difficulty == Difficulty.MEDIUM){
