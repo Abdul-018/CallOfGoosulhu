@@ -250,6 +250,7 @@ public class SettingsMenu{
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 Player.changeSkin(skin_1);
+                Player.selectedSkin = 1;
                 skin_1_button.getImage().setColor(Color.GOLD);
                 skin_2_button.getImage().setColor(Color.WHITE);
                 skin_3_button.getImage().setColor(Color.WHITE);
@@ -262,6 +263,8 @@ public class SettingsMenu{
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 Player.changeSkin(skin_2);
+                Player.selectedSkin = 2;
+
                 skin_1_button.getImage().setColor(Color.WHITE);
                 skin_2_button.getImage().setColor(Color.GOLD);
                 skin_3_button.getImage().setColor(Color.WHITE);
@@ -272,6 +275,8 @@ public class SettingsMenu{
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 Player.changeSkin(skin_3);
+                Player.selectedSkin = 3;
+
                 skin_1_button.getImage().setColor(Color.WHITE);
                 skin_2_button.getImage().setColor(Color.WHITE);
                 skin_3_button.getImage().setColor(Color.GOLD);
@@ -284,6 +289,8 @@ public class SettingsMenu{
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 Player.changeSkin(skin_4);
+                Player.selectedSkin = 4;
+
                 skin_1_button.getImage().setColor(Color.WHITE);
                 skin_2_button.getImage().setColor(Color.WHITE);
                 skin_3_button.getImage().setColor(Color.WHITE);
