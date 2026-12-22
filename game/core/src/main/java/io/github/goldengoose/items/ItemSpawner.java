@@ -19,7 +19,10 @@ import io.github.goldengoose.world.GameWorld;
 public final class ItemSpawner {
     public static final String LAYER_NAME = "Item Spawns";
 
-    private static final float SPAWN_FRACTION = 0.4f;
+    private static final float EASY_SPAWN = 1.0f;
+    private static final float MEDIUM_SPAWN = 0.7f;
+    private static final float HARD_SPAWN = 0.35f;
+
     private static final float HALF_PICKUP = 16f;
 
     private static final int LANTERN = 0;
@@ -47,8 +50,18 @@ public final class ItemSpawner {
         if (session.claimUniqueItem(SoulBoots.ID)) firstKinds.add(SOUL_BOOTS);
         for (int kind = 0; kind < REGULAR_KINDS; kind++) firstKinds.add(kind);
 
+        float spawnFraction;
+        if (GameSession.difficulty == GameSession.Difficulty.EASY){
+            spawnFraction = EASY_SPAWN;
+        }else if (GameSession.difficulty == GameSession.Difficulty.MEDIUM){
+            spawnFraction = MEDIUM_SPAWN;
+        }else{
+            spawnFraction = HARD_SPAWN;
+        }
+
+
         Collections.shuffle(points);
-        int count = MathUtils.clamp(Math.round(points.size() * SPAWN_FRACTION), Math.min(firstKinds.size(), points.size()), points.size());
+        int count = MathUtils.clamp(Math.round(points.size() * spawnFraction), Math.min(firstKinds.size(), points.size()), points.size());
         for (int i = 0; i < count; i++) {
             int kind = i < firstKinds.size() ? firstKinds.get(i) : MathUtils.random(REGULAR_KINDS - 1);
             world.addEntity(createItem(kind, points.get(i), session, assets));
