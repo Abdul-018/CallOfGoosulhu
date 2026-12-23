@@ -120,6 +120,11 @@ public class Hud implements Disposable {
             shopPopup.draw(batch, font, inventoryUi, focused, inventory, pixel, slotsRight + gap,
                 tome.getLeft(viewport) - gap, 23, InventoryUi.HEIGHT * pixel + 50, clock);
         }
+        if (inventory != null && inventory.isLocked()) {
+            font.setColor(1f, 0.3f, 0.3f, 1f);
+            font.draw(batch, "INVENTORY LOCKED " + MathUtils.ceil(inventory.getLockTimeLeft()) + "s", 12f, 23f + InventoryUi.HEIGHT * pixel + 62f);
+            font.setColor(Color.WHITE);
+        }
 
         if (player != null && player.hasSpeedBoost()) {
             drawSpeedBoostTimer(batch, font, pixel, player);

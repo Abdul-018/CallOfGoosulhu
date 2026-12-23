@@ -26,6 +26,7 @@ import io.github.goldengoose.goose.Goose;
 import io.github.goldengoose.hidden_events.BreadDispenser;
 import io.github.goldengoose.hidden_events.GooseEnrage;
 import io.github.goldengoose.hidden_events.HiddenEventsHandler;
+import io.github.goldengoose.hidden_events.InventoryLock;
 import io.github.goldengoose.hidden_events.KeycardMagnetiser;
 import io.github.goldengoose.hidden_events.MagicSuckHole;
 import io.github.goldengoose.hidden_events.TallGrass;
@@ -50,6 +51,7 @@ public class Area implements Disposable {
     private final TiledMapTileLayer mudLayer;
     private float grassStrength = 0f;
     private static final float GRASS_FADE_SPEED = 4f;
+    private static final float PIT_TOUCH_MARGIN = 4f;
 
     private final Animation<TextureRegion> prompt;
     private final List<Door> doors = new ArrayList<>();
@@ -82,6 +84,7 @@ public class Area implements Disposable {
         loadDoors();
         loadMagnetiser();
         loadBreadDispenser(assets);
+        loadInventoryLock(session);
         loadPortal();
         loadMagicHole(session);
     }
@@ -167,6 +170,23 @@ public class Area implements Disposable {
 
         KeycardMagnetiser magnetiser = new KeycardMagnetiser(world, prompt, rect.getRectangle());
         eventManager.register(magnetiser);
+    }
+
+    private void loadInventoryLock(GameSession session) {
+        MapLayer layer = map.getLayers().get("Collision");
+        if (layer == null) return;
+
+        List<Rectangle> pits = new ArrayList<>();
+        for (MapObject object : layer.getObjects()) {
+            if (object instanceof RectangleMapObject rect && "Pit".equals(object.getName())) {
+                Rectangle pit = rect.getRectangle();
+                // grow each pit a little so touching its edge counts
+                pits.add(new Rectangle(pit.x - PIT_TOUCH_MARGIN, pit.y - PIT_TOUCH_MARGIN, pit.width + PIT_TOUCH_MARGIN * 2, pit.height + PIT_TOUCH_MARGIN * 2));
+            }
+        }
+        if (!pits.isEmpty()) {
+            eventManager.register(new InventoryLock(session.getInventory(), pits));
+        }
     }
 
     private void loadBreadDispenser(Assets assets){

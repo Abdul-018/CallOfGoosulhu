@@ -15,6 +15,7 @@ public class Inventory {
     public static int currentItemIndex = 0;
 
     private ArrayList<Item> inventory;
+    private float lockTimer = 0f;
 
     public Inventory(){
         inventory = new ArrayList<>(SIZE);
@@ -29,7 +30,7 @@ public class Inventory {
     }
 
     public boolean hasSpace(){
-        return !isFull();
+        return !isFull() && !isLocked();
     }
 
     private boolean isEmpty(){
@@ -41,6 +42,9 @@ public class Inventory {
     }
 
     public boolean pickup(Item item){
+        if (isLocked()) {
+            return false;
+        }
         if (!isFull() && item != null){
             inventory.add(item);
             return true;
@@ -73,6 +77,7 @@ public class Inventory {
     }
 
     public boolean useCoffeeItem(Player player) {
+        if (isLocked()) return false;
         Item item = getItem();
         if (item == null || player == null) return false;
 
@@ -84,6 +89,25 @@ public class Inventory {
             return true;
         }
         return false;
+    }
+
+    public void lock(float seconds) {
+        lockTimer = Math.max(lockTimer, seconds);
+    }
+
+    public boolean isLocked() {
+        return lockTimer > 0f;
+    }
+
+    public float getLockTimeLeft() {
+        return lockTimer;
+    }
+
+    // called every frame from GameSession so the lock runs out
+    public void update(float delta) {
+        if (lockTimer > 0f) {
+            lockTimer -= delta;
+        }
     }
 
     public void printItems(){
