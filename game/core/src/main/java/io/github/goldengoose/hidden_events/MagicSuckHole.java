@@ -45,6 +45,7 @@ public class MagicSuckHole extends HiddenEvent {
         if (trigger()) {
             age = -20f;
             session.getAudio().play(Assets.SFX_REVERSE_WHOOSH, 0.5f ,0f);
+            hole.Reveal();
             session.lockSpells(5f);
         }
     }
@@ -63,7 +64,7 @@ public class MagicSuckHole extends HiddenEvent {
     private class MagicSuckHoleEntity extends Entity {
         static final Color glowColor = new Color(162/255f,27/255f,230/255f,1f);
         Vector2 pos;
-        Texture texture;
+        boolean isRevealed = false;
         public MagicSuckHoleEntity(Vector2 worldPos){
             pos = worldPos;
             texture = textures[0];
@@ -72,9 +73,14 @@ public class MagicSuckHole extends HiddenEvent {
         public void update(float deltaTime) {
         }
 
+        public void Reveal(){
+            isRevealed = true;
+        }
         @Override
         public void render(SpriteBatch batch) {
-            batch.draw(texture, pos.x-getWidth()*1.33333333333333333333333333333f/2, pos.y-getHeight()*1.33333333333333333333333333333f/2, getWidth()*1.33333333333333333333333333333f, getHeight()*1.33333333333333333333333333333f);
+            if (isRevealed){
+                batch.draw(texture, pos.x-getWidth()*1.33333333333333333333333333333f/2, pos.y-getHeight()*1.33333333333333333333333333333f/2, getWidth()*1.33333333333333333333333333333f, getHeight()*1.33333333333333333333333333333f);
+            }
         }
 
         @Override
@@ -90,7 +96,9 @@ public class MagicSuckHole extends HiddenEvent {
 
         @Override
         public void emitLight(GameLighting lighting) {
-            lighting.addLight(pos.x, pos.y, 100, glowColor,((int)Math.abs(age*3)%2)/3f+1f/3f);
+            if (isRevealed){
+                lighting.addLight(pos.x, pos.y, 100, glowColor,((int)Math.abs(age*3)%2)/3f+1f/3f);
+            }
         }
         @Override
         public float getSortY() {
