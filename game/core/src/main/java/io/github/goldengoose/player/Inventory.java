@@ -30,7 +30,7 @@ public class Inventory {
     }
 
     public boolean hasSpace(){
-        return !isFull();
+        return !isFull() && !isLocked();
     }
 
     private boolean isEmpty(){
