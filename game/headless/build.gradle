@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id 'jacoco'
+}
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx-backend-headless:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+    useJUnitPlatform()
+    workingDir = file("../assets")
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
+    sourceDirectories.setFrom(files(project(':core').sourceSets.main.allSource.srcDirs))
+    classDirectories.setFrom(files(project(':core').sourceSets.main.output))
+    executionData.setFrom(files("$buildDir/jacoco/test.exec"))
+
+    reports {
+        html.required = true
+        xml.required = true
+    }
+}
