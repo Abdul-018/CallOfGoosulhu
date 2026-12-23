@@ -130,6 +130,14 @@ public class Hud implements Disposable {
             drawSpeedBoostTimer(batch, font, pixel, player);
         }
 
+        if (player != null && player.isHidden()) {
+            font.setColor(0.5f, 1f, 0.5f, 1f);
+            // sits above the speed boost bar so the two never overlap
+            float hiddenY = 23f + (InventoryUi.HEIGHT + 14f) * pixel + 62f + font.getLineHeight();
+            font.draw(batch, "HIDDEN IN TALL GRASS", 0, hiddenY, width, Align.center, false);
+            font.setColor(Color.WHITE);
+        }
+
         int seconds = MathUtils.ceil(secondsLeft);
 
         if (secondsLeft <= 29f) {
