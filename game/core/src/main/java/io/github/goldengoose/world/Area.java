@@ -86,7 +86,15 @@ public class Area implements Disposable {
         loadBreadDispenser(assets);
         loadInventoryLock(session);
         loadPortal();
-        loadMagicHole(session);
+        if (name.equals("Outside_campus_cthulhu_props")){
+            loadMagicHole(1120, 640, session);
+            loadMagicHole(620, 1820, session);
+            loadMagicHole(1920, 1880, session);
+        }else if (name.equals("Ron_Cooke_Interior_MAIN")) {
+            loadMagicHole(1420, 920, session);
+            loadMagicHole(336, 70, session);
+            loadMagicHole(1060, 900, session);
+        }
     }
     public void update(float delta) {
         eventManager.update(delta);
@@ -201,8 +209,9 @@ public class Area implements Disposable {
         eventManager.register(new BreadDispenser(world, assets.getAtlas(Assets.BREAD_DISPENSER), prompt, r.x, r.y, r.width, r.height));
     }
 
-    private void loadMagicHole(GameSession session){
-        eventManager.register(new MagicSuckHole(1120, 640, session, world));
+    private void loadMagicHole(float centerX,float centerY,GameSession session){
+        eventManager.register(new MagicSuckHole(centerX, centerY, session, world));
+        //eventManager.register(new MagicSuckHole(1120, 640, session, world));
     }
 
 
