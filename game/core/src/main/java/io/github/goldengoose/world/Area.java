@@ -229,6 +229,14 @@ public class Area implements Disposable {
     public String getName() { return name; }
     public Rectangle getPortal() { return portal; }
 
+    public Rectangle getMapRect(String layerName, String objectName) {
+        MapLayer layer = map.getLayers().get(layerName);
+        if (layer == null) return null;
+        MapObject object = layer.getObjects().get(objectName);
+        if (!(object instanceof RectangleMapObject rect)) return null;
+        return rect.getRectangle();
+    }
+
     @Override
     public void dispose() {
         map.dispose();

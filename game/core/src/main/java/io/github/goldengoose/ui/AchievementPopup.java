@@ -14,8 +14,8 @@ import io.github.goldengoose.assets.CogFonts;
 // Creates popups when achievements are achieved
 public class AchievementPopup {
     
-    private static final float XCOORD = 350;
-    private static final float YCOORD = 650;
+    private static float XCOORD = 350;
+    private static float YCOORD = 650;
     private static final float WIDTH = 600;
     private static final float HEIGHT = 150;
     
@@ -61,6 +61,11 @@ public class AchievementPopup {
             visible = false;
             return;
         }
+
+        // keeps it top middle even if u resize the window
+        XCOORD = (Gdx.graphics.getWidth() - WIDTH)/2;
+        YCOORD = Gdx.graphics.getHeight() - HEIGHT - 10;
+        batch.getProjectionMatrix().setToOrtho2D(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
         batch.begin();
         batch.setColor(1f, 1f,1f,alpha);

@@ -28,6 +28,7 @@ import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.ui.AchievementPopup;
 import io.github.goldengoose.ui.HelpOverlay;
+import io.github.goldengoose.ui.GuideArrow;
 import io.github.goldengoose.ui.Hud;
 import io.github.goldengoose.ui.PauseMenu;
 import io.github.goldengoose.ui.TentacleFade;
@@ -66,6 +67,7 @@ public class GameScreen implements Screen {
 
     private final PauseMenu pauseMenu;
     private final HelpOverlay helpOverlay;
+    private final GuideArrow guideArrow;
     private final TomeMenu tomeMenu;
     private final BitmapFont hudFont = Utilities.createFont(CogFonts.UNCIALANTIQUA, 24);
     private final BitmapFont objectiveFont = Utilities.smooth(Utilities.createFont(CogFonts.UNCIALANTIQUA, 40, 2f, Color.BLACK, Color.WHITE));
@@ -100,6 +102,7 @@ public class GameScreen implements Screen {
         session = new GameSession(game.assets, game.audio, worldViewport, "Outside_campus_cthulhu_props", "start");
         pauseMenu = new PauseMenu(game);
         helpOverlay = new HelpOverlay(game, worldViewport);
+        guideArrow = new GuideArrow(game.assets);
 
         tomeMenu = new TomeMenu(game, game.assets.getTexture(Assets.SPELL_TOME_EMPTY), session.getSpellTome());
         hud = new Hud(game.assets, 5 * 60);
@@ -248,6 +251,7 @@ public class GameScreen implements Screen {
         game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
         session.draw(game.batch);
+        guideArrow.draw(game.batch, session, delta);
         game.batch.end();
 
         if (debug) renderDebug();
