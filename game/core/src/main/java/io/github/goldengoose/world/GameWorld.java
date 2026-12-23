@@ -16,7 +16,6 @@ import io.github.goldengoose.lighting.GameLighting;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.hidden_events.HiddenEvent;
 import io.github.goldengoose.goose.Bread;
-import io.github.goldengoose.ui.KeyCard;
 import io.github.goldengoose.audio.AudioManager;
 
 import java.util.ArrayList;

@@ -21,10 +21,10 @@ public class Assets {
     public static final String CORRUPTED_GOOSE_RUN = "corrupted_goose_running.png";
     public static final String ENRAGED_GOOSE_WALK = "enraged_goose_walking.png";
     public static final String ENRAGED_GOOSE_RUN = "enraged_goose_running.png";
-    public static final String SKIN_1 = "Characters/Amelia_16x16.png";
-    public static final String SKIN_2 = "Characters/Bob_16x16.png";
-    public static final String SKIN_3 = "Characters/Alex_16x16.png";
-    public static final String SKIN_4 = "Characters/Adam_16x16.png";
+    public static final String SKIN_1 = "Characters/skin_1.png";
+    public static final String SKIN_2 = "Characters/skin_2.png";
+    public static final String SKIN_3 = "Characters/skin_3.png";
+    public static final String SKIN_4 = "Characters/skin_4.png";
     public static final String SKIN_1_BUTTON = "Characters/Skin_1_Button.png";
     public static final String SKIN_2_BUTTON = "Characters/Skin_2_Button.png";
     public static final String SKIN_3_BUTTON = "Characters/Skin_3_Button.png";
@@ -187,6 +187,7 @@ public class Assets {
         manager.load(SKIN_2, Texture.class);
         manager.load(SKIN_3, Texture.class);
         manager.load(SKIN_4, Texture.class);
+
 
         manager.load(SKIN_1_BUTTON, Texture.class);
         manager.load(SKIN_2_BUTTON, Texture.class);

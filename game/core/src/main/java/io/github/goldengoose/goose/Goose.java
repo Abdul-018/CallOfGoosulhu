@@ -15,7 +15,6 @@ import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.Score;
-import io.github.goldengoose.world.Achievements.AchievementData;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.audio.AudioManager;
 
@@ -36,8 +35,6 @@ public class Goose extends Entity {
     private static final float ICON_POP_SECONDS = 0.15f;
     private static final float ICON_FADE_SECONDS = 0.3f;
     private static final float ICON_SCALE = 1.5f;
-    private final Vector2 lureTarget = new Vector2();
-    private float lureTimer = 0f;
 
     public static void setAlertIcon(TextureRegion region){
         alertIcon = region;
@@ -84,7 +81,6 @@ public class Goose extends Entity {
     private final CollisionMap collision;
 
     private AudioManager audio;
-    private boolean honk;
     private float trappedTimer = 0f;
     private boolean purified = false;
     // own timer so the halo still bobs when its stood still

@@ -3,6 +3,7 @@ package io.github.goldengoose.player;
 import java.util.Arrays;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -67,8 +68,8 @@ public class Player extends Entity {
     //------------
 
     private final Vector2 velocity = new Vector2();
-    private final Animation<TextureRegion>[] idleAnimations;
-    private final Animation<TextureRegion>[] walkAnimations;
+    private Animation<TextureRegion>[] idleAnimations;
+    private Animation<TextureRegion>[] walkAnimations;
     private float stateTime = 0f;
     private int facing = FACING_DOWN;
     private boolean moving = false;
@@ -92,12 +93,15 @@ public class Player extends Entity {
     private int lastFrameIndex = -1;
 
     public static String name;
-    public static Texture skin = new Texture(Gdx.files.internal(Assets.SKIN_1));
+    public static Texture skin = new Texture(Gdx.files.internal(Assets.SKIN_1)); // Default skin if no skin is selected
+    public static int selectedSkin = 1;
 
 
     public Player(Assets assets, Texture texture){
         idleAnimations = createRowAnimations(skin, IDLE_ROW, IDLE_FRAME_TIME);
         walkAnimations = createRowAnimations(skin, WALK_ROW, WALK_FRAME_TIME);
+
+        // Default name as new_player if no name is entered
         if (name == null || name.trim().isEmpty()) {
             name = "new_player";
         }
@@ -193,6 +197,8 @@ public class Player extends Entity {
      */
     public void equipSoulBoots() {
         soulBoots = true;
+
+
     }
 
     public boolean hasSoulBoots() {
@@ -280,6 +286,11 @@ public class Player extends Entity {
 
         Animation<TextureRegion>[] animations = moving ? walkAnimations : idleAnimations;
         TextureRegion frame = animations[facing].getKeyFrame(stateTime);
+
+        if (soulBoots){
+            drawGlow(batch, frame);
+        }
+
         float scale = 1f - pulling;
         batch.draw(frame, position.x, position.y, DRAW_WIDTH / 2f, DRAW_HEIGHT / 2f, DRAW_WIDTH, DRAW_HEIGHT,
             scale, scale, pulling * PULL_SPIN);
@@ -373,5 +384,43 @@ public class Player extends Entity {
 
     public static void changeSkin(Texture newSkin){
         skin = newSkin;
+    }
+
+    private void drawGlow(SpriteBatch batch, TextureRegion frame){
+        Color previousColor = batch.getColor().cpy();
+        
+        batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
+
+        batch.setColor(0.2f, 0.7f, 1f, 0.25f);
+
+        float offset = 3f;
+        float scale = 1f-pulling;
+
+        for (int x = -1; x<=1;x++){
+            for (int y = -1; y <= 1; y++){
+
+                if (x == 0 && y==0) continue;
+
+                batch.draw(
+                    frame,
+                    position.x + x * offset,
+                    position.y + y * offset,
+                    DRAW_WIDTH/2f,
+                    DRAW_HEIGHT/2f,
+                    DRAW_WIDTH,
+                    DRAW_HEIGHT,
+                    scale,
+                    scale,
+                    pulling*PULL_SPIN
+                );
+            }
+        }
+
+        batch.setBlendFunction(
+            GL20.GL_SRC_ALPHA,
+            GL20.GL_ONE_MINUS_SRC_ALPHA
+        );
+
+        batch.setColor(previousColor);
     }
 }

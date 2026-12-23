@@ -3,13 +3,11 @@ package io.github.goldengoose.screen;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.maps.MapProperties;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
@@ -25,12 +23,9 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
-import io.github.goldengoose.ui.SettingsMenu;
 import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.util.Utilities;
-import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.DepthRenderer;
-import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.audio.AudioManager;
 import io.github.goldengoose.player.Player;
 
@@ -57,9 +52,6 @@ public class StartCutsceneScreen implements Screen {
     private static final float HAND_HEIGHT = 32f;
     private static final float BREAD_THROW_HEIGHT = 48f;
     private static final float PULL_SPIN = 720f;
-    private static final float VIGNETTE_SHAKE = 6f;
-    private static final float VIGNETTE_START_ZOOM = 1.8f;
-    private static final float VIGNETTE_END_ZOOM = 1.05f;
     private int lastWalkFrame = -1;
     private static final float PLAYER_MIDDLE = 16f * SCALE;
 
@@ -95,7 +87,6 @@ public class StartCutsceneScreen implements Screen {
 
 
     public StartCutsceneScreen(final Cog game) {
-        
         this.game = game;
         this.audio = game.audio;
 

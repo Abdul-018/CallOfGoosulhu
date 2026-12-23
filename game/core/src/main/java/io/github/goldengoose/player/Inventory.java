@@ -6,6 +6,9 @@ import io.github.goldengoose.world.Achievements;
 
 import java.util.ArrayList;
 
+// New code
+// Added an inventory which players can pickup and use different items
+
 public class Inventory {
     
     public static final int SIZE = 3;
@@ -105,6 +108,7 @@ public class Inventory {
         return true;
     }
 
+    // Keybinds for the inventory using numbers
     public static boolean selectByKey(int keycode) {
         if (keycode >= Input.Keys.NUM_1 && keycode <= Input.Keys.NUM_9) {
             int index = keycode - Input.Keys.NUM_1;
