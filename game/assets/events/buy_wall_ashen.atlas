@@ -1,0 +1,160 @@
+
+buy_wall_ashen.png
+size: 2816, 112
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+wall_rise
+  rotate: false
+  xy: 0, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 0
+wall_rise
+  rotate: false
+  xy: 128, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 1
+wall_rise
+  rotate: false
+  xy: 256, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 2
+wall_rise
+  rotate: false
+  xy: 384, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 3
+wall_rise
+  rotate: false
+  xy: 512, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 4
+wall_rise
+  rotate: false
+  xy: 640, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 5
+wall_rise
+  rotate: false
+  xy: 768, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 6
+wall_rise
+  rotate: false
+  xy: 896, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 7
+wall_rise
+  rotate: false
+  xy: 1024, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 8
+wall_rise
+  rotate: false
+  xy: 1152, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 9
+wall_idle
+  rotate: false
+  xy: 1280, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 0
+wall_idle
+  rotate: false
+  xy: 1408, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 1
+wall_idle
+  rotate: false
+  xy: 1536, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 2
+wall_idle
+  rotate: false
+  xy: 1664, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 3
+wall_wake
+  rotate: false
+  xy: 1792, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 0
+wall_wake
+  rotate: false
+  xy: 1920, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 1
+wall_wake
+  rotate: false
+  xy: 2048, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 2
+wall_awake
+  rotate: false
+  xy: 2176, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 0
+wall_awake
+  rotate: false
+  xy: 2304, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 1
+wall_awake
+  rotate: false
+  xy: 2432, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 2
+wall_awake
+  rotate: false
+  xy: 2560, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 3
+wall_spent
+  rotate: false
+  xy: 2688, 0
+  size: 128, 112
+  orig: 128, 112
+  offset: 0, 0
+  index: 0

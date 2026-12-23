@@ -1,21 +1,26 @@
 package io.github.goldengoose.spells;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.Logger;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import io.github.goldengoose.assets.Assets;
+import io.github.goldengoose.assets.CogFonts;
+import io.github.goldengoose.util.Utilities;
+import io.github.goldengoose.world.GameSession;
 /**
  * UR_START_TOME: The player receives a spellbook with 5 (2 for A1) starting spells as the initial starting items. <br>
  * UR_COUNTERS, FR_COUNTERS: Keeps track of the number of spells <br>
@@ -26,7 +31,6 @@ public class SpellTome {
     private static final float SCALE_X = 2f;
     private static final float SCALE_Y = 1.5f;
     private static final float PADDING = 20f;
-
     private static final float ICON_OFFSET_X = 11f;
     private static final float ICON_OFFSET_Y = 19f;
 
@@ -43,22 +47,32 @@ public class SpellTome {
     private static final float WHEEL_SLICE_GAP = 6.5f;
     // Thickness of the golden-bronze trim and cyan hover selection border
     private static final float WHEEL_BORDER_THICKNESS = 2.5f;
+     
 
-    private final Texture texture;
+    private Texture texture;
+    private Texture defaultTexture;
     private final List<Spell> spells = new ArrayList<>();
     private int selectedSpell = 0;
 
     // THIS IS REQUIRED FOR ASSESSMENT 1, Items used counter: UR_COUNTER
     private int spellsUsedCounter;
-
+    private String hoveredSpellName;
+    private Color hoveredSpellColor = Color.WHITE;
+    private GameSession session;
     private boolean visible = true;
     private boolean wheelOpen = false;
     private int hoveredWheelIndex = -1;
+    float noSpellTime = 0f;
     private final Vector2 touchPos = new Vector2();
 
-    public SpellTome(Texture texture) {
-        this.texture = texture;
+    private final BitmapFont bodyFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 22);
+    
 
+
+    public SpellTome(Texture texture, GameSession sessionInput) {
+        this.texture = texture;
+        session = sessionInput;
+        defaultTexture = session.getAssets().getTexture(Assets.SPELL_TOME);
     }
 
     public void setVisible(boolean visible) {
@@ -81,6 +95,9 @@ public class SpellTome {
      * @param hud the HUD viewport used to unproject screen coordinates
      */
     private void updateWheelHover(Viewport hud) {
+        hoveredSpellName = "";
+        
+
         if (!wheelOpen || spells.isEmpty()) {
             hoveredWheelIndex = -1;
             return;
@@ -178,6 +195,8 @@ public class SpellTome {
             // Draw slice border
             if (i == hoveredWheelIndex) {
                 shapes.setColor(0.55f, 0.92f, 0.98f, 0.95f);
+                hoveredSpellName = spells.get(hoveredWheelIndex).getName().toUpperCase();
+                hoveredSpellColor = spells.get(hoveredWheelIndex).getColor();
             } else if (i == selectedSpell) {
                 shapes.setColor(0.72f, 0.62f, 0.40f, 0.75f);
             } else {
@@ -261,6 +280,22 @@ public class SpellTome {
         int count = spells.size();
         float sliceAngle = 360f / count;
 
+
+        bodyFont.setColor(hoveredSpellColor);  
+        
+        GlyphLayout layout = new GlyphLayout();
+        layout.setText(bodyFont, hoveredSpellName);
+
+        bodyFont.draw(
+          batch,
+          hoveredSpellName,
+          centerX - layout.width /2f,
+          centerY + layout.height /2f  
+        );    
+
+        
+
+
         for (int i = 0; i < count; i++) {
             Spell spell = spells.get(i);
             Texture icon = spell.getTexture();
@@ -287,6 +322,15 @@ public class SpellTome {
         }
         // Reset batch tint so subsequent UI sprites render normally
         batch.setColor(Color.WHITE);
+    }
+
+    public void addNoSpellTime(float inpt){
+        if (noSpellTime <= 0){
+            noSpellTime = inpt;
+        }else{
+            noSpellTime += inpt;
+        }
+        this.texture = session.getAssets().getTexture(Assets.SPELL_TOME_LOCKED);
     }
 
     /**
@@ -343,8 +387,17 @@ public class SpellTome {
     }
 
     public void update(float deltaTime) {
+        if (noSpellTime <= 0){
+            for (Spell spell : spells) {
+                spell.reduceCooldown(deltaTime);
+                texture = defaultTexture;
+            }
+        }else{noSpellTime-=deltaTime;}
+    }
+
+    public void resetSpellCooldowns(){
         for (Spell spell : spells) {
-            spell.reduceCooldown(deltaTime);
+            spell.setCooldownPercent(1f);
         }
     }
 
@@ -355,6 +408,10 @@ public class SpellTome {
     public float getTop(Viewport hud) {
         float scale = hud.getWorldWidth() / REFERENCE_WIDTH;
         return PADDING * scale + texture.getHeight() * scale * SCALE_Y;
+    }
+
+    public float getLeft(Viewport hud) {
+        return getRight(hud) - texture.getWidth() * getPixel(hud);
     }
 
     public float getRight(Viewport hud) {
@@ -374,15 +431,7 @@ public class SpellTome {
                     return true;
                 }
 
-                if (keycode == Input.Keys.RIGHT) {
-                    selectSpell((selectedSpell + 1) % spells.size());
-                    return true;
-                } else if (keycode == Input.Keys.LEFT) {
-                    selectSpell(
-                        (selectedSpell - 1 + spells.size()) % spells.size()
-                    );
-                    return true;
-                } else if (keycode == Input.Keys.UP || keycode == Input.Keys.DOWN) {
+                if (keycode == Input.Keys.UP || keycode == Input.Keys.DOWN) {
                     // up/down picks the portal colour, only if portal is the one selected
                     if (!(getSelectedSpell() instanceof PortalSpell portal)) return false;
                     if (visible) portal.setColour(keycode == Input.Keys.UP ? Portal.Colour.BLUE : Portal.Colour.ORANGE);
@@ -441,4 +490,6 @@ public class SpellTome {
             }
         };
     }
+
+
 }

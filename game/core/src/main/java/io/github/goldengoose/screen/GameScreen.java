@@ -26,6 +26,7 @@ import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
+import io.github.goldengoose.ui.AchievementPopup;
 import io.github.goldengoose.ui.HelpOverlay;
 import io.github.goldengoose.ui.Hud;
 import io.github.goldengoose.ui.PauseMenu;
@@ -33,6 +34,7 @@ import io.github.goldengoose.ui.TentacleFade;
 import io.github.goldengoose.ui.TomeMenu;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.util.Utilities;
+import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.ObjectiveSystem;
 import io.github.goldengoose.world.Score;
@@ -73,13 +75,14 @@ public class GameScreen implements Screen {
     private final TentacleFade tentacleFade;
     private final Texture whitePixel;
 
+    private float opacity = 0.75f;
+
     private final Texture easyDifficultyTexture;
     private final Texture mediumDifficultyTexture;
     private final Texture hardDifficultyTexture;
 
 
     private final Inventory inventory;
-    //private final SettingsMenu SettingsMenu;
 
     private boolean paused = true;
     private boolean helping = false;
@@ -104,7 +107,6 @@ public class GameScreen implements Screen {
 
         inventory = new Inventory();
         Score.reset();
-        //SettingsMenu = new SettingsMenu(game.assets.getTexture(Assets.DIFFICULTY_MENU));
 
         Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         pixmap.setColor(Color.WHITE);
@@ -129,39 +131,43 @@ public class GameScreen implements Screen {
     @Override
     public void render(float delta) {
         if (!tomeOpen && InputManager.pause()) {
+            opacity = 0.75f;
             paused = !paused;
             pauseMenu.setVisible(paused);
             pauseMenu.closeTutorial();
         }
         if ((paused == tomeOpen) && InputManager.tome()) {
             tomeOpen = !tomeOpen;
+            opacity = 0.75f;
             paused = tomeOpen;
             session.getSpellTome().setVisible(!tomeOpen);
         }
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F3))  {
+        if (tomeOpen && InputManager.escape()) {
+            tomeOpen = false;
+            paused = tomeOpen;
+        }
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F3)) {
             debug = !debug;
             session.setDebug(debug);
         }
 
-        if(Gdx.input.isKeyJustPressed(Input.Keys.SPACE)){
-            inventory.cycleInventory();
-        }
-
-        if(Gdx.input.isButtonJustPressed(Input.Buttons.RIGHT)){
-            System.out.println("USED");
-            //Do item action
-        }
-
-        if(InputManager.help()){
-            //Open help menu
+        if (InputManager.help()) {
+            // Open help menu
             helping = !helping;
+            opacity = 0.35f;
+            paused = helping;
             helpOverlay.setVisible(helping);
         }
-
+        if (helping && InputManager.escape()) {
+            helping = false;
+            helpOverlay.setVisible(false);
+        }
 
         if (!paused) {
             session.update(delta);
+            Score.update(delta);
             hud.update(delta, session.getTimer().getSecondsRemaining());
             hud.updatePatience(session.getPatienceSystem().getPatience());
 
@@ -169,7 +175,7 @@ public class GameScreen implements Screen {
                 surviveTime += delta;
                 while (surviveTime >= 1f) {
                     surviveTime -= 1f;
-                    Score.add(2*(GameSession.difficulty_multiplier));
+                    Score.add(2 * (GameSession.difficulty_multiplier));
                 }
             }
 
@@ -178,18 +184,21 @@ public class GameScreen implements Screen {
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
                 gameOverTimer = 2f;
                 gameOverWon = false;
+                Achievements.recordScore(Score.get());
             }
             if (session.getPatienceSystem().isTransformed() && !gameOver) {
                 gameOver = true;
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
                 gameOverTimer = 2f;
                 gameOverWon = false;
+                Achievements.recordScore(Score.get());
             }
             Player player = session.getPlayer();
             Rectangle portal = session.getArea().getPortal();
             if (portal != null && !gameOver && portal.overlaps(player.getHitbox(playerFeet))) {
                 gameOver = true;
                 gameOverWon = true;
+                Achievements.recordGameWon(Score.get());
                 pullTime = 0f;
                 pullStart.set(player.getPosition());
                 portal.getCenter(pullEnd);
@@ -245,7 +254,8 @@ public class GameScreen implements Screen {
 
         hudViewport.apply();
         drawTeleportFlash();
-        hud.draw(game.batch, hudViewport, hudFont, session.getSpellTome(), session.getKeyState(), session.getInventory(), session.getPlayer());        shapes.setProjectionMatrix(hudViewport.getCamera().combined);
+        hud.draw(game.batch, hudViewport, hudFont, session.getSpellTome(), session.getKeyState(), session.getInventory(), session.getPlayer());
+        shapes.setProjectionMatrix(hudViewport.getCamera().combined);
         shapes.begin(ShapeRenderer.ShapeType.Filled);
         session.getSpellTome().drawShapes(shapes, hudViewport);
         shapes.end();
@@ -261,7 +271,7 @@ public class GameScreen implements Screen {
             Gdx.gl.glEnable(GL20.GL_BLEND);
             shapes.setProjectionMatrix(hudViewport.getCamera().combined);
             shapes.begin(ShapeRenderer.ShapeType.Filled);
-            shapes.setColor(0f, 0f, 0f, 0.75f);
+            shapes.setColor(0f, 0f, 0f, opacity);
             shapes.rect(0, 0, hudViewport.getWorldWidth(), hudViewport.getWorldHeight());
             shapes.end();
             pauseMenu.act(delta);
@@ -278,12 +288,11 @@ public class GameScreen implements Screen {
             Gdx.gl.glEnable(GL20.GL_BLEND);
             shapes.setProjectionMatrix(hudViewport.getCamera().combined);
             shapes.begin(ShapeRenderer.ShapeType.Filled);
-            shapes.setColor(0f, 0f, 0f, 0.5f);
+            shapes.setColor(0f, 0f, 0f, opacity);
             shapes.rect(0, 0, hudViewport.getWorldWidth(), hudViewport.getWorldHeight());
             shapes.end();
 
-            helpOverlay.draw(game.batch);
-           
+            helpOverlay.draw(game.batch, hudViewport, session.getSpellTome());
         }
 
         if (tomeOpen) {
@@ -296,6 +305,9 @@ public class GameScreen implements Screen {
         float tentacles = Math.max(ending * 2f - 1f, 0f);
         hudViewport.apply();
         tentacleFade.draw(game.batch, hudViewport, tentacles);
+
+        AchievementPopup.draw();
+
     }
 
     // white flash when u go through a portal, starts full and fades out as the teleport finishes
@@ -327,7 +339,7 @@ public class GameScreen implements Screen {
         game.batch.begin();
         objectiveFont.setColor(1f, 1f, 1f, obj.getAlpha());
         objectiveFont.draw(game.batch, obj.getCurrentObjective(),
-            (w - textWidth) / 2f, h * 0.95f, textWidth, Align.center, true);
+            (w - textWidth) / 2f, h * 0.93f, textWidth, Align.center, true);
         objectiveFont.setColor(Color.WHITE);
         game.batch.end();
     }

@@ -2,7 +2,12 @@ package io.github.goldengoose.player;
 
 import com.badlogic.gdx.Input;
 import io.github.goldengoose.items.Item;
+import io.github.goldengoose.world.Achievements;
+
 import java.util.ArrayList;
+
+// New code
+// Added an inventory which players can pickup and use different items
 
 public class Inventory {
     
@@ -22,6 +27,10 @@ public class Inventory {
         }else{
             return false;
         }
+    }
+
+    public boolean hasSpace(){
+        return !isFull();
     }
 
     private boolean isEmpty(){
@@ -73,6 +82,7 @@ public class Inventory {
         if (item == null || player == null) return false;
 
         if (item.use(player)) {
+            Achievements.recordItemUsed();
             if (item.isConsumable()) {
                 remove(currentItemIndex);
             }
@@ -122,6 +132,7 @@ public class Inventory {
         return true;
     }
 
+    // Keybinds for the inventory using numbers
     public static boolean selectByKey(int keycode) {
         if (keycode >= Input.Keys.NUM_1 && keycode <= Input.Keys.NUM_9) {
             int index = keycode - Input.Keys.NUM_1;

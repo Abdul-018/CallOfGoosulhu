@@ -20,6 +20,11 @@ public class InputManager {
         return Gdx.input.isKeyJustPressed(Input.Keys.T);
     }
 
+    public static boolean escape(){
+        return Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE);
+
+    }
+
     public static boolean interact(){
         return Gdx.input.isKeyJustPressed(Input.Keys.E);
     }

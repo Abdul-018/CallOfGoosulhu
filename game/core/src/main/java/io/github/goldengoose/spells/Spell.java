@@ -2,9 +2,10 @@ package io.github.goldengoose.spells;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Vector2;
-import io.github.goldengoose.player.Player;
+
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.world.GameSession;
+import com.badlogic.gdx.graphics.Color;
 
 /**
  * Base class for every spell in the tome. Checks the range and cooldown and plays the cast or fail
@@ -21,6 +22,7 @@ public abstract class Spell {
     protected String name = "";
     protected String description = "";
     protected String castSound;
+    protected Color color;
 
     public Spell(GameSession session, Assets assets) {
         this.session = session;
@@ -65,15 +67,23 @@ public abstract class Spell {
         cooldownCounter -= deltaTime;
     }
 
+
     public Texture getTexture() {
         return texture;
     }
     public String getName() { return name; }
+
+    public Color getColor() {return color;}
+
     public String getDescription() { return description; }
 
 
     public float getCooldownPercent() {
         if (cooldown <= 0) return 0f;
         return Math.max(0f, cooldownCounter / cooldown);
+    }
+
+    public void setCooldownPercent(float inpt) {
+        cooldownCounter = cooldown*Math.min(Math.max(0f, inpt), 1f);
     }
 }

@@ -13,15 +13,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import io.github.goldengoose.Cog;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.ui.UiStyles;
 import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.assets.CogFonts;
-import io.github.goldengoose.player.Inventory;
-import io.github.goldengoose.player.Player;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
@@ -29,7 +26,6 @@ import static io.github.goldengoose.assets.Assets.TUT_BUTTON;
 import static io.github.goldengoose.assets.Assets.LEADERBOARD_BUTTON;
 import static io.github.goldengoose.assets.Assets.PLAY_BUTTON;
 import static io.github.goldengoose.assets.Assets.QUIT_BUTTON;
-import io.github.goldengoose.world.GameSession;
 
 import io.github.goldengoose.ui.LeaderboardMenu;
 import io.github.goldengoose.ui.SettingsMenu;
@@ -37,13 +33,15 @@ import io.github.goldengoose.ui.TutMenu;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.utils.Align;
 
-/**
- * The title screen, with Play, Quit and the tutorial book button.
- */
+// New code
+// The title screen was updated to remove potentially controversial or scary imagery
+// New buttons were added for the tutorial, play, exit and leaderboard/achievements menus
+
 public class MainMenuScreen implements Screen {
+    
+
     private static final float MENU_HEIGHT = 480f;
     private static final float MENU_WIDTH = 640f;
-    private static final float MENU_MID = MENU_WIDTH /2;
     private final int BUTTON_WIDTH = 100;
     private final int BUTTON_HEIGHT = 100;
     private static final float EDGE_GAP = 20f;
@@ -62,6 +60,9 @@ public class MainMenuScreen implements Screen {
     private Actor tutorialActor;
     private Actor settingsActor;
     private Table mainTable;
+
+    // New code
+    // Added new buttons to the home screen in replacement of text buttons
     private ImageButton tutButton;
     private ImageButton leaderboardButton;
     private SettingsMenu SettingsMenu;
@@ -76,6 +77,7 @@ public class MainMenuScreen implements Screen {
 
 
     public MainMenuScreen(final Cog game) {
+
         this.game = game;
     }
 
@@ -115,9 +117,14 @@ public class MainMenuScreen implements Screen {
 
         Texture emptyTomeTexture = new Texture(Gdx.files.internal(Assets.SPELL_TOME_EMPTY));
 
-        tutMenu = new TutMenu(emptyTomeTexture);
+        tutMenu = new TutMenu(emptyTomeTexture, game.assets);
         SettingsMenu = new SettingsMenu(emptyTomeTexture,this);
-        leaderboardMenu = new LeaderboardMenu(emptyTomeTexture);
+        leaderboardMenu = new LeaderboardMenu(
+            emptyTomeTexture,
+            leaderboardTexture,
+            game.assets.getTexture(Assets.ACHIEVEMENTS_ICON),
+            game.assets
+        );
 
         tutorialActor = new Actor() {
             @Override

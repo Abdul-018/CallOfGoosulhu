@@ -19,7 +19,6 @@ import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.ui.UiStyles;
 import io.github.goldengoose.util.Utilities;
-import io.github.goldengoose.audio.AudioManager;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.world.Leaderboard;
 import io.github.goldengoose.world.Score;

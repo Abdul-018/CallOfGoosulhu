@@ -3,6 +3,7 @@ package io.github.goldengoose.player;
 import java.util.Arrays;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -17,6 +18,7 @@ import io.github.goldengoose.ui.PatienceRing;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
+import com.badlogic.gdx.Gdx;
 
 /**
  * UR_AVATAR: "The player will control an avatar representing an undergraduate student" <br>
@@ -30,6 +32,8 @@ public class Player extends Entity {
     //------------
     private static final float SPEED = 120f;
     private static final float MUD_SPEED = 90f;
+    private static final float SOUL_BOOTS_MUD_SPEED = SPEED * 1.6f;
+    private static final float SOUL_BOOTS_SPEED = SPEED * 1.25f;
 
     // Amelia frames are 16x32 on the sheet, drawn at double size to match our 32px tiles
     private static final int FRAME_WIDTH = 16;
@@ -63,8 +67,8 @@ public class Player extends Entity {
     //------------
 
     private final Vector2 velocity = new Vector2();
-    private final Animation<TextureRegion>[] idleAnimations;
-    private final Animation<TextureRegion>[] walkAnimations;
+    private Animation<TextureRegion>[] idleAnimations;
+    private Animation<TextureRegion>[] walkAnimations;
     private float stateTime = 0f;
     private int facing = FACING_DOWN;
     private boolean moving = false;
@@ -73,12 +77,14 @@ public class Player extends Entity {
     private int hidingCount = 0;
     private boolean transformed = false;
     private boolean inMud = false;
+    private boolean soulBoots = false;
     private float pulling = 0f;
     private float teleportTimer = 0f;
     private float speedBoostTimer = 0f;
     private float speedBoostDuration = 0f;
     private float speedMultiplier = 1f;
     private float invisibleTimer = 0f;
+    private float safeTimer = 0f;
     private Animation<TextureRegion> invisibleShimmer;
 
     private CollisionMap collision;
@@ -86,14 +92,19 @@ public class Player extends Entity {
     private int lastFrameIndex = -1;
 
     public static String name;
+    public static Texture skin = new Texture(Gdx.files.internal(Assets.SKIN_1)); // Default skin if no skin is selected
+    public static int selectedSkin = 1;
 
-    public Player(Texture texture) {
-        this.texture = texture;
-        idleAnimations = createRowAnimations(texture, IDLE_ROW, IDLE_FRAME_TIME);
-        walkAnimations = createRowAnimations(texture, WALK_ROW, WALK_FRAME_TIME);
+
+    public Player(Assets assets, Texture texture){
+        idleAnimations = createRowAnimations(skin, IDLE_ROW, IDLE_FRAME_TIME);
+        walkAnimations = createRowAnimations(skin, WALK_ROW, WALK_FRAME_TIME);
+
+        // Default name as new_player if no name is entered
         if (name == null || name.trim().isEmpty()) {
             name = "new_player";
         }
+
     }
 
     /**
@@ -179,6 +190,20 @@ public class Player extends Entity {
         return Math.min(1f, speedBoostTimer / speedBoostDuration);
     }
 
+    /**
+     * FR_MUD: puts the soul boots on for the rest of the run: mud speeds the player up instead of slowing
+     * them, and they walk a bit faster everywhere else too
+     */
+    public void equipSoulBoots() {
+        soulBoots = true;
+
+
+    }
+
+    public boolean hasSoulBoots() {
+        return soulBoots;
+    }
+
     public void setInvisibleShimmer(Texture sheet) {
         invisibleShimmer = new Animation<>(SHIMMER_FRAME_TIME, TextureRegion.split(sheet, DRAW_WIDTH, DRAW_HEIGHT)[0]);
         invisibleShimmer.setPlayMode(Animation.PlayMode.LOOP);
@@ -195,8 +220,11 @@ public class Player extends Entity {
             }
         }
         if (invisibleTimer > 0f) invisibleTimer = Math.max(0f, invisibleTimer - deltaTime);
+        if (safeTimer > 0f) safeTimer = Math.max(0f, safeTimer - deltaTime);
 
-        float baseSpeed = inMud ? MUD_SPEED : SPEED;
+        float mudSpeed = soulBoots ? SOUL_BOOTS_MUD_SPEED : MUD_SPEED;
+        float walkSpeed = soulBoots ? SOUL_BOOTS_SPEED : SPEED;
+        float baseSpeed = inMud ? mudSpeed : walkSpeed;
         float speed = baseSpeed * speedMultiplier;
         // cant walk about while ur teleporting
         if (isTeleporting()) velocity.setZero();
@@ -254,6 +282,11 @@ public class Player extends Entity {
 
         Animation<TextureRegion>[] animations = moving ? walkAnimations : idleAnimations;
         TextureRegion frame = animations[facing].getKeyFrame(stateTime);
+
+        if (soulBoots){
+            drawGlow(batch, frame);
+        }
+
         float scale = 1f - pulling;
         batch.draw(frame, position.x, position.y, DRAW_WIDTH / 2f, DRAW_HEIGHT / 2f, DRAW_WIDTH, DRAW_HEIGHT,
             scale, scale, pulling * PULL_SPIN);
@@ -302,6 +335,14 @@ public class Player extends Entity {
         teleportTimer = TELEPORT_TIME;
     }
 
+    public void grantSafeTime(float seconds) {
+        safeTimer = Math.max(safeTimer, seconds);
+    }
+
+    public boolean isSafe() {
+        return safeTimer > 0f;
+    }
+
     public boolean isTeleporting() {
         return teleportTimer > 0f;
     }
@@ -335,5 +376,47 @@ public class Player extends Entity {
 
     public static void changeName(String newName){
         name = newName;
+    }
+
+    public static void changeSkin(Texture newSkin){
+        skin = newSkin;
+    }
+
+    private void drawGlow(SpriteBatch batch, TextureRegion frame){
+        Color previousColor = batch.getColor().cpy();
+        
+        batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
+
+        batch.setColor(0.2f, 0.7f, 1f, 0.25f);
+
+        float offset = 3f;
+        float scale = 1f-pulling;
+
+        for (int x = -1; x<=1;x++){
+            for (int y = -1; y <= 1; y++){
+
+                if (x == 0 && y==0) continue;
+
+                batch.draw(
+                    frame,
+                    position.x + x * offset,
+                    position.y + y * offset,
+                    DRAW_WIDTH/2f,
+                    DRAW_HEIGHT/2f,
+                    DRAW_WIDTH,
+                    DRAW_HEIGHT,
+                    scale,
+                    scale,
+                    pulling*PULL_SPIN
+                );
+            }
+        }
+
+        batch.setBlendFunction(
+            GL20.GL_SRC_ALPHA,
+            GL20.GL_ONE_MINUS_SRC_ALPHA
+        );
+
+        batch.setColor(previousColor);
     }
 }

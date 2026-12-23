@@ -11,7 +11,7 @@ import java.util.Set;
  */
 public class ObjectiveSystem {
 
-    private String currentObjective = "";
+    private static String currentObjective = "";
     private float displayTimer = 0f;
     private static final float DISPLAY_TIME = 5f;
     private boolean visitedInfoDesk = false;
@@ -59,7 +59,7 @@ public class ObjectiveSystem {
         boolean inStaffRoom = inRonCooke && STAFF_ROOM_ZONE.contains(playerPos);
 
         if (keyState == KeyState.NONE && onCampus  && !shown("Find a way out")) {
-            return "Find a way out";
+            return "Find a way out\n\nPress 'H' for help";
         }
         if (keyState == KeyState.NONE && nearIanWandDoor && !shown("You need a keycard - check near the bin lorry")) {
             return "You need a keycard - check near the bin lorry";
@@ -101,7 +101,7 @@ public class ObjectiveSystem {
         return shownObjectives.contains(objective);
     }
 
-    public String getCurrentObjective() { return currentObjective; }
+    public static String getCurrentObjective() { return currentObjective; }
 
     public boolean isVisible() { return !currentObjective.isEmpty(); }
 

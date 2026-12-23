@@ -4,6 +4,8 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+
+import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.Score;
@@ -31,6 +33,7 @@ public class GooseAI {
     private static final float IDLE_SPEED = 20f*(GameSession.difficulty_multiplier);
     private static final float CHASING_SPEED = 40f*(GameSession.difficulty_multiplier);
     private static final float FLEE_SPEED = 50f;
+    private static final float ENRAGED_SPEED_MULTIPLIER = 2.5f;
 
     // Min and max x/y dist goose will wander from current pos when idle
     private static final float MIN_WANDER_RANGE = 40f;
@@ -131,6 +134,9 @@ public class GooseAI {
     }
 
     public void lureTo(Vector2 target, float duration) {
+        if (lureTimer <= 0f) {
+            Achievements.recordGooseDispersed();
+        }
         lureTarget.set(target);
         lureTimer = duration;
     }
@@ -171,7 +177,7 @@ public class GooseAI {
         // same goes for when theyre mid teleport
         // and when theyre invisible
         boolean playerHidden = goose.getPlayer().isHidden() || goose.getPlayer().isTeleporting()
-            || goose.getPlayer().isInvisible();
+            || goose.getPlayer().isSafe() || goose.getPlayer().isInvisible();
         // purified geese never notice u
         boolean detected = !goose.isPurified() && !playerHidden && (canSeePlayer() || canHearPlayer(true)) && hasLineOfSight();
 
@@ -287,6 +293,9 @@ public class GooseAI {
         float speed = state == GooseState.FLEEING ? FLEE_SPEED
             : state != GooseState.IDLE   ? CHASING_SPEED
             : IDLE_SPEED;
+        if (goose.isEnraged()) {
+            speed *= ENRAGED_SPEED_MULTIPLIER;
+        }
 
         //goose.getPosition().mulAdd(velocity, speed * deltaTime);
         goose.moveBy(velocity.x * speed * deltaTime, velocity.y * speed * deltaTime, goose.getCollision());
@@ -443,10 +452,14 @@ public class GooseAI {
             bread = newBread;
             eating = false;
             Score.add(5*(GameSession.difficulty_multiplier));
+            Achievements.recordGooseDispersed();
         }
     }
 
     public void scareFrom(Vector2 source) {
+        if (fleeTimer <= 0f) {
+            Achievements.recordGooseDispersed();
+        }
         fleeFrom.set(source);
         fleeTimer = FLEE_LINGER;
     }

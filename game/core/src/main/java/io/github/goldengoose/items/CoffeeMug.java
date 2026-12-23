@@ -9,11 +9,16 @@ import io.github.goldengoose.player.Player;
 
 public class CoffeeMug extends Item {
     public static final String ID = "coffee";
+    public static final int PRICE = 30;
     private static final float SPEED_MULTIPLIER = 2.0f;
-    private static final float BOOST_DURATION = 10f;
+    private static final float BOOST_DURATION = 15f;
 
-    public CoffeeMug(Vector2 worldPos, Texture texture, Inventory inventory, AudioManager audio) {
+    public CoffeeMug(Vector2 worldPos, Texture texture, Texture sheet, Inventory inventory, AudioManager audio) {
         super(ID, "Coffee Mug", worldPos, texture, inventory, audio);
+        setArtBounds(2, 0, 14, 15);
+        setPrice(PRICE);
+        setEffect("2X SPEED 15S");
+        setAnimation(loop(sheet, 16, 16));
     }
 
     @Override

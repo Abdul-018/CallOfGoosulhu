@@ -1,7 +1,12 @@
 package io.github.goldengoose.world;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapProperties;
@@ -14,21 +19,19 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.graphics.g2d.Animation;
-import io.github.goldengoose.assets.Assets;
-import io.github.goldengoose.hidden_events.KeycardMagnetiser;
-import io.github.goldengoose.lighting.GameLighting;
-import io.github.goldengoose.goose.Bread;
-import io.github.goldengoose.hidden_events.BreadDispenser;
-import io.github.goldengoose.hidden_events.HiddenEventsHandler;
-import io.github.goldengoose.hidden_events.TallGrass;
-import io.github.goldengoose.hidden_events.InventoryLock;
-import io.github.goldengoose.player.Player;
-import io.github.goldengoose.goose.Goose;
 
-import java.util.ArrayList;
-import java.util.List;
+import io.github.goldengoose.assets.Assets;
+import io.github.goldengoose.goose.Bread;
+import io.github.goldengoose.goose.Goose;
+import io.github.goldengoose.hidden_events.BreadDispenser;
+import io.github.goldengoose.hidden_events.GooseEnrage;
+import io.github.goldengoose.hidden_events.HiddenEventsHandler;
+import io.github.goldengoose.hidden_events.InventoryLock;
+import io.github.goldengoose.hidden_events.KeycardMagnetiser;
+import io.github.goldengoose.hidden_events.MagicSuckHole;
+import io.github.goldengoose.hidden_events.TallGrass;
+import io.github.goldengoose.lighting.GameLighting;
+import io.github.goldengoose.player.Player;
 
 /**
  * UR_CAMPUS_MAP: "The game must take place on a UoY campus-style map with limits to where the player should be able to go"
@@ -69,6 +72,7 @@ public class Area implements Disposable {
         eventManager = new HiddenEventsHandler(world);
         tallGrass = new TallGrass(map);
         eventManager.register(tallGrass);
+        eventManager.register(new GooseEnrage(world));
         Goose.setConfusedIcon(new TextureRegion(assets.getTexture(Assets.CONFUSED_ICON)));
         Goose.setAlertIcon(new TextureRegion(assets.getTexture(Assets.ALERT_ICON)));
         Goose.setHalo(assets.getTexture(Assets.GOOSE_HALO));
@@ -82,8 +86,8 @@ public class Area implements Disposable {
         loadBreadDispenser(assets);
         loadInventoryLock(session);
         loadPortal();
+        loadMagicHole(session);
     }
-
     public void update(float delta) {
         eventManager.update(delta);
         checkMudPuddles();
@@ -196,6 +200,11 @@ public class Area implements Disposable {
         Rectangle r = rect.getRectangle();
         eventManager.register(new BreadDispenser(world, assets.getAtlas(Assets.BREAD_DISPENSER), prompt, r.x, r.y, r.width, r.height));
     }
+
+    private void loadMagicHole(GameSession session){
+        eventManager.register(new MagicSuckHole(1120, 640, session, world));
+    }
+
 
     private void loadPortal() {
         if (!name.equals("Ian_Wand_Interior_MAIN")) return;

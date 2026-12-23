@@ -6,15 +6,16 @@ import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.goose.Goose;
 import io.github.goldengoose.items.CoffeeMug;
+import io.github.goldengoose.items.ItemSpawner;
 import io.github.goldengoose.lighting.GameLighting;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.hidden_events.HiddenEvent;
 import io.github.goldengoose.goose.Bread;
-import io.github.goldengoose.ui.KeyCard;
 import io.github.goldengoose.audio.AudioManager;
 
 import java.util.ArrayList;
@@ -26,6 +27,8 @@ import java.util.List;
  * lets them interact, and passes them onto drawing and lighting.
  */
 public class GameWorld {
+    private static final float CORRUPTED_GOOSE_CHANCE = 1f / 5f;
+
     private final List<Entity> entities = new ArrayList<>();
     private final List<Entity> depthEntities = new ArrayList<>();
     private final List<Entity> pendingEntities = new ArrayList<>();
@@ -47,6 +50,7 @@ public class GameWorld {
                 float y = spawn.getProperties().get("y", Float.class);
                 Goose goose = new Goose(player, new Vector2(x, y), collision, assets);
                 goose.setAudio(session.getAudio());
+                goose.setCorrupted(spawn.getProperties().get("corrupted", false, Boolean.class) || MathUtils.random() < CORRUPTED_GOOSE_CHANCE);
                 entities.add(goose);
             }
         }
@@ -57,9 +61,11 @@ public class GameWorld {
             if ("coffee".equalsIgnoreCase(spawn.getName())) {
                 float x = spawn.getProperties().get("x", Float.class);
                 float y = spawn.getProperties().get("y", Float.class);
-                addEntity(new CoffeeMug(new Vector2(x, y), assets.getTexture(Assets.COFFEE), session.getInventory(), session.getAudio()));
+                addEntity(new CoffeeMug(new Vector2(x, y), assets.getTexture(Assets.COFFEE), assets.getTexture(Assets.COFFEE_SHEET), session.getInventory(), session.getAudio()));
             }
         }
+
+        ItemSpawner.spawn(map, this, session, assets);
 
         MapObject keyCard = spawns.getObjects().get("keyCard");
         if (keyCard == null) return;
