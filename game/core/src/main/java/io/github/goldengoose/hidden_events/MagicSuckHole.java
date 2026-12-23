@@ -12,6 +12,7 @@ import io.github.goldengoose.lighting.GameLighting;
 import io.github.goldengoose.world.Entity;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.GameWorld;
+import io.github.goldengoose.world.Score;
 
 public class MagicSuckHole extends HiddenEvent {
     static final float defW = 300f;
@@ -46,6 +47,11 @@ public class MagicSuckHole extends HiddenEvent {
             age = -20f;
             session.getAudio().play(Assets.SFX_REVERSE_WHOOSH, 0.5f ,0f);
             hole.Reveal();
+            if (Score.get() >= 30){
+                Score.add(-30);
+            }else{
+                Score.add(-Score.get());
+            }
             session.lockSpells(5f);
         }
     }
@@ -54,6 +60,7 @@ public class MagicSuckHole extends HiddenEvent {
     @Override
     protected void onUpdate(float deltaTime) {
         age += deltaTime;
+        System.out.println(session.getPlayer().getPosition().x+",  "+session.getPlayer().getPosition().y);
         if (canTrigger()){
             hole.setTexture(textures[(int)(age*3)%6]);
         }else{
