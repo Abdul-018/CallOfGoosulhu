@@ -1,5 +1,5 @@
-package io.github.goldengoose.screen;
-
+import io.github.goldengoose.screen.StartCutsceneScreen;
+import io.github.goldengoose.screen.GameScreen;
 import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
