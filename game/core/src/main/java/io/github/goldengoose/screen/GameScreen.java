@@ -183,11 +183,9 @@ public class GameScreen implements Screen {
                 }
             }
 
-            if (hasLostDueToTime(session.getTimer()) && !gameOver) {
-                gameOver = true;
+            if (checkTimer(session.getTimer())) {
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
                 gameOverTimer = 2f;
-                gameOverWon = false;
                 Achievements.recordScore(Score.get());
             }
             if (session.getPatienceSystem().isTransformed() && !gameOver) {
@@ -389,8 +387,13 @@ public class GameScreen implements Screen {
         shapes.end();
     }
 
-    public boolean hasLostDueToTime(GameTimer timer){
-        return timer.isTimeUp();
+    public boolean checkTimer(GameTimer timer){
+        if (timer.isTimeUp() && !gameOver){
+            gameOver = true;
+            gameOverWon = false;
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -402,6 +405,10 @@ public class GameScreen implements Screen {
     }
     public static Vector2 getMouseWorldPositionStatic(){
         return new Vector2(mouseWorldPositionStatic.x,mouseWorldPositionStatic.y);
+    }
+
+    public boolean getGameOverWon(){
+        return this.gameOverWon;
     }
 
     @Override

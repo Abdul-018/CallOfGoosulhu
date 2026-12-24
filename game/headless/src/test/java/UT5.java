@@ -167,14 +167,16 @@ public class UT5 {
 
         GameScreen mockScreen = new GameScreen(mockGame);
 
-        assertFalse(mockScreen.hasLostDueToTime(mockTimer));
+        assertFalse(mockScreen.checkTimer(mockTimer));
 
         mockTimer.update(300f);
 
         assertEquals(0f, mockTimer.getSecondsRemaining(), 0.001f);
         assertTrue(mockTimer.isTimeUp());
 
-        assertTrue(mockScreen.hasLostDueToTime(mockTimer));
+
+        assertTrue(mockScreen.checkTimer(mockTimer));
+        assertFalse(mockScreen.getGameOverWon());
 
     }
 
