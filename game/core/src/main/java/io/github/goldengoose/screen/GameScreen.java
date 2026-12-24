@@ -20,6 +20,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import io.github.goldengoose.GameTimer;
 
 import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.Assets;
@@ -182,7 +183,7 @@ public class GameScreen implements Screen {
                 }
             }
 
-            if (session.getTimer().isTimeUp() && !gameOver) {
+            if (hasLostDueToTime(session.getTimer()) && !gameOver) {
                 gameOver = true;
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
                 gameOverTimer = 2f;
@@ -386,6 +387,10 @@ public class GameScreen implements Screen {
         shapes.begin(ShapeRenderer.ShapeType.Line);
         session.getWorld().renderDebug(shapes);
         shapes.end();
+    }
+
+    public boolean hasLostDueToTime(GameTimer timer){
+        return timer.isTimeUp();
     }
 
     @Override
