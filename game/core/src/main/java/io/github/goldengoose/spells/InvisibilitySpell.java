@@ -7,6 +7,7 @@ import io.github.goldengoose.world.GameSession;
 import com.badlogic.gdx.graphics.Color;
 
 
+// New code
 /**
  * invisibility spell for the tome. click anywhere and u vanish in a puff of smoke, geese cant see or
  * hear u till it wears off

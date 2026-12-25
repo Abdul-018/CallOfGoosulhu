@@ -8,40 +8,51 @@ import com.badlogic.gdx.Input;
  * Esc to pause.
  */
 public class InputManager {
+    public static boolean locked = false;
+
     public static boolean pause() {
+        if (locked) return false;
         return Gdx.input.isKeyJustPressed(Input.Keys.P) || Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE);
     }
 
     public static boolean help(){
+        if (locked) return false;
         return Gdx.input.isKeyJustPressed(Input.Keys.H);
     }
 
     public static boolean tome() {
+        if (locked) return false;
         return Gdx.input.isKeyJustPressed(Input.Keys.T);
     }
 
     public static boolean escape(){
+        if (locked) return false;
         return Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE);
 
     }
 
     public static boolean interact(){
+        if (locked) return false;
         return Gdx.input.isKeyJustPressed(Input.Keys.E);
     }
 
     public static boolean isUp(boolean justPressed) {
+        if (locked) return false;
         return justPressed ? Gdx.input.isKeyJustPressed(Input.Keys.W) : Gdx.input.isKeyPressed(Input.Keys.W);
     }
 
     public static boolean isDown(boolean justPressed) {
+        if (locked) return false;
         return justPressed ? Gdx.input.isKeyJustPressed(Input.Keys.S) : Gdx.input.isKeyPressed(Input.Keys.S);
     }
 
     public static boolean isLeft(boolean justPressed) {
+        if (locked) return false;
         return justPressed ? Gdx.input.isKeyJustPressed(Input.Keys.A) : Gdx.input.isKeyPressed(Input.Keys.A);
     }
 
     public static boolean isRight(boolean justPressed) {
+        if (locked) return false;
         return justPressed ? Gdx.input.isKeyJustPressed(Input.Keys.D) : Gdx.input.isKeyPressed(Input.Keys.D);
     }
 

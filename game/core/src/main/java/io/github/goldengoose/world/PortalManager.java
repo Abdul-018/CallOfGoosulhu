@@ -10,6 +10,7 @@ import io.github.goldengoose.player.Player;
 import io.github.goldengoose.spells.Portal;
 import io.github.goldengoose.util.InputManager;
 
+// New code
 /**
  * keeps tabs on the blue + orange portal for the whole run (they can be in diff areas too). shows the
  * E prompt when ur stood on one thats ready and chucks u over to the other one

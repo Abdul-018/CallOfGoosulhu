@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.world.Entity;
 
+// New code
 /**
  * the puff of smoke when u go invisible, plays once over the player then disappears
  */

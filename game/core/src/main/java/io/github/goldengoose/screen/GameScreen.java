@@ -133,6 +133,9 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float delta) {
+        InputManager.locked = session.getPlayer().isTransformed();
+        if (InputManager.locked) Gdx.input.setInputProcessor(null);
+
         if (!tomeOpen && InputManager.pause()) {
             opacity = 0.75f;
             paused = !paused;
@@ -310,7 +313,7 @@ public class GameScreen implements Screen {
         hudViewport.apply();
         tentacleFade.draw(game.batch, hudViewport, tentacles);
 
-        AchievementPopup.draw();
+        AchievementPopup.draw(hudViewport);
 
     }
 

@@ -6,6 +6,7 @@ import io.github.goldengoose.goose.Goose;
 import io.github.goldengoose.world.GameSession;
 import com.badlogic.gdx.graphics.Color;
 
+// New code
 /**
  * purification spell, click goose to make it friendly
  */

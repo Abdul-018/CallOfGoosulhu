@@ -64,6 +64,7 @@ public class Leaderboard {
         prefs.flush();
     }
 
+    // New code
     // saves online then gets the top 10, uses the local one if ur offline
     public static void submitAndFetch(String name, int score, BiConsumer<Array<Entry>, Boolean> onLoaded) {
         addScore(name, score);
