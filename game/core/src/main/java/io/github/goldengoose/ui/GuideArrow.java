@@ -13,6 +13,7 @@ import io.github.goldengoose.world.Door;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.KeyState;
 
+// New code
 // arrow above the player on easy mode pointing where to go
 public class GuideArrow {
     TextureRegion arrow;

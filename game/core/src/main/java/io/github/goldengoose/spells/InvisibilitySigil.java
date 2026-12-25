@@ -12,6 +12,7 @@ import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.Entity;
 import io.github.goldengoose.world.RenderLayer;
 
+// New code
 /**
  * the purple circle left on the floor when u go invisible. grows, shimmers for a sec then fades out
  */

@@ -44,6 +44,7 @@ public class Goose extends Entity {
         confusedIcon = region;
     }
 
+    // New code
     // halo for purified geese
     private static Animation<TextureRegion> halo;
     private static final int HALO_WIDTH = 10;

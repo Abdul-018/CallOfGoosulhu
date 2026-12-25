@@ -6,6 +6,7 @@ import io.github.goldengoose.world.GameSession;
 import com.badlogic.gdx.graphics.Color;
 
 
+// New code
 /**
  * portal spell for the tome. up/down arrows swap between blue n orange, cast it and a portal of that
  * colour pops up where u click. stand on one, hit E, out the other one u go

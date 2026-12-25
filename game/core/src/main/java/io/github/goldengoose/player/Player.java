@@ -298,6 +298,8 @@ public class Player extends Entity {
         batch.setColor(Color.WHITE);
     }
 
+    // New code
+    // Animation for the invisibility spell
     // tints the batch see through + purple while invisible, flashes back to normal near the end as a warning
     private boolean startInvisibleLook(SpriteBatch batch) {
         if (!isInvisible()) return false;

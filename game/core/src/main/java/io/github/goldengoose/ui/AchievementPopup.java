@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.Gdx;
 import io.github.goldengoose.util.Utilities;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.viewport.Viewport;
 
 import io.github.goldengoose.assets.CogFonts;
 
@@ -44,7 +45,7 @@ public class AchievementPopup {
     private static final float FADE_OUT_TIME = 1f;
 
     // Draws the popup at the top of the screen, with the name of the achievement unlocked
-    public static void draw(){
+    public static void draw(Viewport viewport){
         if (!visible) return;
 
         timer += Gdx.graphics.getDeltaTime();
@@ -63,9 +64,9 @@ public class AchievementPopup {
         }
 
         // keeps it top middle even if u resize the window
-        XCOORD = (Gdx.graphics.getWidth() - WIDTH)/2;
-        YCOORD = Gdx.graphics.getHeight() - HEIGHT - 10;
-        batch.getProjectionMatrix().setToOrtho2D(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        XCOORD = (viewport.getWorldWidth() - WIDTH)/2;
+        YCOORD = viewport.getWorldHeight() - HEIGHT - 10;
+        batch.setProjectionMatrix(viewport.getCamera().combined);
 
         batch.begin();
         batch.setColor(1f, 1f,1f,alpha);
