@@ -240,6 +240,10 @@ public class GameSession implements Disposable {
         }
     }
 
+    public static Difficulty getDifficulty(){
+        return difficulty;
+    }
+
 
     @Override
     public void dispose() {
