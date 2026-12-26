@@ -89,7 +89,7 @@ public class Assets {
     public static final String INVENTORY_SLOT_SELECTED_2 = "ui/inventory-slot-selected-2.png";
     public static final String INVENTORY_SLOT_SELECTED_3 = "ui/inventory-slot-selected-3.png";
 
-    public static final String MAP = "map.png";
+    public static final String MAP = "map_2.png";
 
 
     public static final String SHOP_POPUP = "ui/shop_popup.png";

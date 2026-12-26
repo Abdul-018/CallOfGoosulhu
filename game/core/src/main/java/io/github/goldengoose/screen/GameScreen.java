@@ -183,6 +183,10 @@ public class GameScreen implements Screen {
             paused = mapOpen;
         }
 
+        if (mapOpen && InputManager.escape()){
+            mapOpen = false;
+        }
+
 
         if (!paused) {
             session.update(delta);
