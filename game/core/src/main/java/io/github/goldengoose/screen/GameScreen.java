@@ -39,6 +39,7 @@ import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.ObjectiveSystem;
 import io.github.goldengoose.world.Score;
+import io.github.goldengoose.ui.MapOverlay;
 
 /**
 - UR_WIN: "The player must get to the escape portal by dispersing the obstructing geese, before the timer ends, to win." (See portal)
@@ -85,10 +86,12 @@ public class GameScreen implements Screen {
 
 
     private final Inventory inventory;
+    private final MapOverlay map;
 
     private boolean paused = true;
     private boolean helping = false;
     private boolean tomeOpen = false;
+    private boolean mapOpen = false;
     private boolean debug = false;
     private boolean gameOver = false;
     private float surviveTime = 0f;
@@ -124,6 +127,8 @@ public class GameScreen implements Screen {
         easyDifficultyTexture = game.assets.getTexture(Assets.EASY_DIFFICULTY_ICON);
         mediumDifficultyTexture = game.assets.getTexture(Assets.MEDIUM_DIFFICULTY_ICON);
         hardDifficultyTexture = game.assets.getTexture(Assets.HARD_DIFFICULTY_ICON);
+
+        map = new MapOverlay(game, hudViewport);
     }
 
     @Override
@@ -154,6 +159,7 @@ public class GameScreen implements Screen {
             paused = tomeOpen;
         }
 
+
         if (Gdx.input.isKeyJustPressed(Input.Keys.F3)) {
             debug = !debug;
             session.setDebug(debug);
@@ -170,6 +176,13 @@ public class GameScreen implements Screen {
             helping = false;
             helpOverlay.setVisible(false);
         }
+
+        if (InputManager.map()){
+            mapOpen = !mapOpen;
+            opacity = 0.9f;
+            paused = mapOpen;
+        }
+
 
         if (!paused) {
             session.update(delta);
@@ -315,6 +328,11 @@ public class GameScreen implements Screen {
 
         AchievementPopup.draw(hudViewport);
 
+        if (mapOpen){
+            
+            map.draw(game.batch);
+        }
+
     }
 
     // white flash when u go through a portal, starts full and fades out as the teleport finishes
@@ -413,6 +431,7 @@ public class GameScreen implements Screen {
         hud.dispose();
         tentacleFade.dispose();
         whitePixel.dispose();
+        map.dispose();
     }
 
     @Override public void pause() {}
