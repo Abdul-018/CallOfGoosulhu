@@ -138,6 +138,7 @@ public class UT12 {
 
 
         MainMenuScreen mockMainMenu = new MainMenuScreen(mockGame);
+        mockMainMenu.show();
 
         Texture mockSettingsTexture = new Texture(Gdx.files.internal(Assets.SPELL_TOME_EMPTY));
         SettingsMenu mockSettings = new SettingsMenu(mockSettingsTexture, mockMainMenu);
