@@ -127,6 +127,7 @@ public class FT11 {
         TextureAtlas stubAtlas = mock(TextureAtlas.class, withSettings().stubOnly());
         when(stubAtlas.findRegions(anyString())).thenReturn(new Array<>());
         when(stubAssets.getAtlas(anyString())).thenReturn(stubAtlas);
+        Score.reset();
     }
 
     @AfterEach
@@ -137,86 +138,77 @@ public class FT11 {
     @Test
     void scoreAddsCorrectly(){
 
-        Score mockScore1 = new Score();
+        Score mockScore = new Score();
 
-        assertEquals(0, mockScore1.get());
+        assertEquals(0, Score.get());
 
-        mockScore1.add(100);
+        Score.add(100);
 
-        assertEquals(100, mockScore1.get());
+        assertEquals(100, Score.get());
 
-        mockScore1.add(50);
-        mockScore1.add(10);
-        mockScore1.add(0);
+        Score.add(50);
+        Score.add(10);
+        Score.add(0);
 
-        assertEquals(160, mockScore1.get());
+        assertEquals(160, Score.get());
 
     }
 
     @Test
     void scoreSpendCorrectly(){
 
-        Score mockScore2 = new Score();
+        Score.add(100);
+        assertTrue(Score.spend(50));
+        assertEquals(50, Score.get());
 
-        mockScore2.add(100);
-        assertTrue(mockScore2.spend(50));
-        assertEquals(50, mockScore2.get());
+        assertFalse(Score.spend(100));
+        assertEquals(50, Score.get());
 
-        assertFalse(mockScore2.spend(100));
-        assertEquals(50, mockScore2.get());
-
-        assertTrue(mockScore2.spend(50));
-        assertEquals(0, mockScore2.get());
+        assertTrue(Score.spend(50));
+        assertEquals(0, Score.get());
     }
 
     @Test
     void retrieveLastSpendEqualsLastSpend(){
-        
-        Score mockScore3 = new Score();
+    
+        assertEquals(0, Score.getLastSpend());
 
-        assertEquals(0, mockScore3.getLastSpend());
+        Score.add(100);
+        Score.spend(50);
 
-        mockScore3.add(100);
-
-
-        mockScore3.spend(50);
-
-        assertEquals(50, mockScore3.getLastSpend());
+        assertEquals(50, Score.getLastSpend());
 
     }
 
     @Test
     void timeSinceLastSpendUpdatesCorrectly(){
 
-        Score mockScore4 = new Score();
+        assertEquals(Float.MAX_VALUE, Score.secondsSinceSpend());
 
-        assertEquals(Float.MAX_VALUE, mockScore4.secondsSinceSpend());
+        Score.add(100);
+        Score.spend(50);
 
-        GameTimer mockTimer = new GameTimer(300);
+        Score.update(10f);
 
-        mockTimer.update(10f);
-
-        assertEquals(10f, mockScore4.secondsSinceSpend(), 0.001f);
+        assertEquals(10f, Score.secondsSinceSpend(), 0.001f);
 
     }
 
     @Test
     void resetScoreZeroCheck(){
 
-        Score mockScore5 = new Score();
-
-        mockScore5.add(100);
+        Score.add(100);
         
-        assertEquals(100, mockScore5.get());
+        assertEquals(100, Score.get());
 
-        mockScore5.reset();
+        Score.reset();
 
-        assertEquals(0,mockScore5.get());
-        assertEquals(0, mockScore5.getLastSpend());
-        assertEquals(Float.MAX_VALUE, mockScore5.secondsSinceSpend());
+        assertEquals(0,Score.get());
+        assertEquals(0, Score.getLastSpend());
+        assertEquals(Float.MAX_VALUE, Score.secondsSinceSpend());
 
-        mockScore5.add(50);
-        assertEquals(50, mockScore5.get());
+        Score.add(50);
+        assertEquals(50, Score.get());
 
 
     }
