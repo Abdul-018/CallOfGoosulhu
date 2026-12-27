@@ -82,6 +82,7 @@ public class Inventory {
         if (item == null || player == null) return false;
 
         if (item.use(player)) {
+            //NEW records when an item is used
             Achievements.recordItemUsed();
             if (item.isConsumable()) {
                 remove(currentItemIndex);

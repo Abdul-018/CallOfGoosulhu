@@ -77,6 +77,10 @@ public class SpellTome {
 
     public void setVisible(boolean visible) {
         this.visible = visible;
+
+        //Added a new radial spell wheel which was inspired by elden rig
+        //Lets the player quickly choose which spell to use by holding tab
+
         // Making sure that the radial wheel closes if the tome HUD is hidden
         if (!visible) {
             wheelOpen = false;

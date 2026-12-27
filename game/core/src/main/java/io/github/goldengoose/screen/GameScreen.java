@@ -207,6 +207,7 @@ public class GameScreen implements Screen {
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
                 gameOverTimer = 2f;
                 gameOverWon = false;
+                //NEW to record score after game
                 Achievements.recordScore(Score.get());
             }
             if (session.getPatienceSystem().isTransformed() && !gameOver) {
@@ -214,6 +215,7 @@ public class GameScreen implements Screen {
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
                 gameOverTimer = 2f;
                 gameOverWon = false;
+                //NEW to record score after game
                 Achievements.recordScore(Score.get());
             }
             Player player = session.getPlayer();
@@ -221,6 +223,7 @@ public class GameScreen implements Screen {
             if (portal != null && !gameOver && portal.overlaps(player.getHitbox(playerFeet))) {
                 gameOver = true;
                 gameOverWon = true;
+                //NEW to reecord score after game won
                 Achievements.recordGameWon(Score.get());
                 pullTime = 0f;
                 pullStart.set(player.getPosition());

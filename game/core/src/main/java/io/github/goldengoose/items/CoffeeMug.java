@@ -6,6 +6,7 @@ import io.github.goldengoose.audio.AudioManager;
 import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
 
+//NEW coffee mug class which increases player speed for set duration when dropped
 
 public class CoffeeMug extends Item {
     public static final String ID = "coffee";

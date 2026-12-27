@@ -17,10 +17,10 @@ import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.world.Entity;
 import io.github.goldengoose.world.Score;
 
-/**
- * Base class for collectible and usable items.
- * Handles world rendering, bobbing animation, player pickup collision, and inventory usage.
- */
+
+ // NEW base class added for collectible and usable items
+ // Handles world rendering, bobbing animation, player pickup collision, and inventory usage
+
 public abstract class Item extends Entity {
     private static final float DEFAULT_SIZE = 32f;
     private static final float BOB_HEIGHT = 3f;

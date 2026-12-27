@@ -282,6 +282,7 @@ public class Goose extends Entity {
         displace();
         if (!isTrapped()) {
             Score.add(50*(GameSession.difficulty_multiplier));
+            //New to record when goose dispersed
             Achievements.recordGooseDispersed();
             System.out.println("Goose dispersed" + Achievements.geeseDispersed);
         }
@@ -330,6 +331,7 @@ public class Goose extends Entity {
     }
 
     public void purify() {
+        //NEW to record when a goose is dispersed
         if (!purified) {
             purified = true;
             Achievements.recordGooseDispersed();
