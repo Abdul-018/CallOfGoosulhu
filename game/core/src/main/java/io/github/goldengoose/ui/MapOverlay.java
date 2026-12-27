@@ -11,7 +11,10 @@ import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.spells.SpellTome;
 import com.badlogic.gdx.utils.Align;
 import io.github.goldengoose.util.Utilities;
+import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.ObjectiveSystem;
+import io.github.goldengoose.world.GameSession.Difficulty;
+
 import com.badlogic.gdx.graphics.Texture;
 import io.github.goldengoose.assets.Assets;
 import com.badlogic.gdx.graphics.Color;
@@ -21,6 +24,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g3d.utils.ShapeCache;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import io.github.goldengoose.world.GameSession;
 
 public class MapOverlay {
 
@@ -39,6 +43,7 @@ public class MapOverlay {
     public static float y;
 
     private final Circle playerIndicator;
+    private final Circle keycardZone;
 
 
     public MapOverlay(Cog game, Viewport viewport) {
@@ -67,8 +72,10 @@ public class MapOverlay {
 
 
         playerIndicator = new Circle();
+        keycardZone = new Circle();
+        
+        keycardZone.setRadius(20*GameSession.difficulty_multiplier);
         playerIndicator.setRadius(10);
-
     }
 
     public void draw(SpriteBatch batch) {
@@ -100,19 +107,22 @@ public class MapOverlay {
 
 
         ShapeRenderer shapeRenderer = new ShapeRenderer();
-        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
+        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);        
+
+        float newX = (playerIndicator.x * scale)+100;
+        float newY = (playerIndicator.y * scale)-120;
 
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-        
         shapeRenderer.setColor(Color.RED);
-
-        float newX = (playerIndicator.x * scale)+110;
-        float newY = (playerIndicator.y*scale)-120;
-
         shapeRenderer.circle(newX,newY,10);
-        System.out.println("X" + playerIndicator.x* scale + "Y" + playerIndicator.y* scale);
         shapeRenderer.end();
-    
+
+        Gdx.gl.glLineWidth(10f);
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+        shapeRenderer.setColor(Color.BLUE);
+        shapeRenderer.circle(700,550,GameSession.difficulty_multiplier*150);
+        shapeRenderer.end();
+
     }
 
     public void update(){
