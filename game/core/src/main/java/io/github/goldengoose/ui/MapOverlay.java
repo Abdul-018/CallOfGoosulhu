@@ -25,6 +25,7 @@ import com.badlogic.gdx.graphics.g3d.utils.ShapeCache;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import io.github.goldengoose.world.GameSession;
+import com.badlogic.gdx.graphics.GL20;
 
 public class MapOverlay {
 
@@ -38,12 +39,20 @@ public class MapOverlay {
     private final Stage stage;
 
     private final Color fontColor;
+    private final Color keycardColor;
+    private final Color magnetiserColor;
+    private final Color portalColor;
 
     public static  float x;
     public static float y;
 
+    private float indicatorX;
+    private float indicatorY;
+
     private final Circle playerIndicator;
     private final Circle keycardZone;
+
+    private final float OPACITY = 0.4f;
 
 
     public MapOverlay(Cog game, Viewport viewport) {
@@ -54,6 +63,9 @@ public class MapOverlay {
 
 
         fontColor = new Color(157f/255f,136f/255f,94f/255f,1f);
+        keycardColor = new Color(255/255f,255/255f,255/255f,OPACITY);
+        magnetiserColor = new Color(52/255f,182/255f,224/255f,OPACITY);
+        portalColor = new Color(190/255f,95/255f,204/255f,OPACITY);
 
         Label title = new Label("MAP", UiStyles.label(titleFont));
         title.getStyle().fontColor = fontColor;
@@ -107,21 +119,54 @@ public class MapOverlay {
 
 
         ShapeRenderer shapeRenderer = new ShapeRenderer();
-        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);        
+        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined); 
+        
+        Gdx.gl.glEnable(GL20.GL_BLEND);
+        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 
-        float newX = (playerIndicator.x * scale)+100;
-        float newY = (playerIndicator.y * scale)-120;
+        float newX = x+ ((playerIndicator.x-325)* scale);
+        float newY = y+ ((playerIndicator.y -325) * scale);
+
+        float keycardX = x+ ((1250)* scale); 
+        float keycardY = y+ ((1550)* scale); 
+
+        float magnetiserX = x+ ((1400)* scale);
+        float magnetiserY = y+ ((1100)* scale); 
+
+        float portalX = x+ ((700)* scale);
+        float portalY = y+ ((1000)* scale);
 
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
         shapeRenderer.setColor(Color.RED);
         shapeRenderer.circle(newX,newY,10);
         shapeRenderer.end();
 
-        Gdx.gl.glLineWidth(10f);
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-        shapeRenderer.setColor(Color.BLUE);
-        shapeRenderer.circle(700,550,GameSession.difficulty_multiplier*150);
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+
+        int phase = 3;
+
+        switch (phase) {
+            case 1:
+                indicatorX = keycardX;
+                indicatorY = keycardY;
+                shapeRenderer.setColor(keycardColor);
+                break;
+            case 2:
+                indicatorX = magnetiserX;
+                indicatorY = magnetiserY;
+                shapeRenderer.setColor(magnetiserColor);
+                break;
+            case 3:
+                indicatorX = portalX;
+                indicatorY = portalY;
+                shapeRenderer.setColor(portalColor);
+                break;
+        }
+            
+        
+        shapeRenderer.circle(indicatorX,indicatorY,GameSession.difficulty_multiplier*150);
         shapeRenderer.end();
+        Gdx.gl.glDisable(GL20.GL_BLEND);
 
     }
 
