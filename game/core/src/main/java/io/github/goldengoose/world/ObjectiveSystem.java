@@ -21,6 +21,8 @@ public class ObjectiveSystem {
     private static final Rectangle STAFF_ROOM_ZONE = new Rectangle(12, 12, 244, 302);
     private static final Rectangle IAN_WAND_DOOR_ZONE = new Rectangle(330, 160, 150, 100);
 
+    private static int phase = 2;
+
     public void update(float delta, KeyState keyState, String currentArea, Vector2 playerPos) {
         if (displayTimer > 0) displayTimer -= delta;
 
@@ -59,39 +61,51 @@ public class ObjectiveSystem {
         boolean inStaffRoom = inRonCooke && STAFF_ROOM_ZONE.contains(playerPos);
 
         if (keyState == KeyState.NONE && onCampus  && !shown("Find a way out")) {
+            phase = 1;
             return "Find a way out\n\nPress 'H' for help";
         }
         if (keyState == KeyState.NONE && nearIanWandDoor && !shown("You need a keycard - check near the bin lorry")) {
+            phase = 1;
             return "You need a keycard - check near the bin lorry";
         }
         if (keyState == KeyState.NONE && inIanWand && !shown("You need a keycard - check near the bin lorry")) {
+            phase = 1;
             return "You need a keycard - check near the bin lorry";
         }
         if (keyState == KeyState.UNMAGNETISED && onCampus && !nearIanWandDoor && !shown("Try to use the keycard to get into Ian Wand")) {
+            phase = 2;
             return "Try to use the keycard to get into Ian Wand";
         }
         if (keyState == KeyState.UNMAGNETISED && nearIanWandDoor && !shown("This keycard is not magnetised - go to Ron Cooke")) {
+            phase = 2;
             return "This keycard is not magnetised - go to Ron Cooke";
         }
         if (keyState == KeyState.UNMAGNETISED && inIanWand && !shown("This keycard is not magnetised - go to Ron Cooke")) {
+            phase = 2;
             return "This keycard is not magnetised - go to Ron Cooke";
         }
         if (keyState == KeyState.UNMAGNETISED && inStaffRoom && !shown("Use the keycard magnetiser")) {
+            phase = 2;
             return "Use the keycard magnetiser";
         }
         if (keyState == KeyState.UNMAGNETISED && inInfoDesk && !shown("The keycard magnetiser is in the Staff Room")) {
+            phase = 2;
             return "The keycard magnetiser is in the Staff Room";
         }
         if (keyState == KeyState.UNMAGNETISED && inRonCooke && !visitedInfoDesk && !shown("Go to the Information Desk")) {
+            phase = 2;
             return "Go to the Information Desk";
         }
         if (keyState == KeyState.UNMAGNETISED && inRonCooke && visitedInfoDesk && !shown("Find the Staff Room")) {
+            phase = 2;
             return "Find the Staff Room";
         }
         if (keyState == KeyState.MAGNETISED && inRonCooke && !shown("Your keycard is ready - go back to Ian Wand")) {
+            phase = 3;
             return "Your keycard is ready - go back to Ian Wand";
         }
         if (keyState == KeyState.MAGNETISED && inIanWand && !shown("Find a way back home")) {
+            phase = 3;
             return "Find a way back home";
         }
         return "";
@@ -106,4 +120,6 @@ public class ObjectiveSystem {
     public boolean isVisible() { return !currentObjective.isEmpty(); }
 
     public float getAlpha() { return Math.min(1f, displayTimer); }
+
+    public static int getPhase(){return phase;}
 }
