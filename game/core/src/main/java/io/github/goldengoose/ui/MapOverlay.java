@@ -25,6 +25,7 @@ import com.badlogic.gdx.graphics.g3d.utils.ShapeCache;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import io.github.goldengoose.world.GameSession;
+import io.github.goldengoose.player.Player;
 import com.badlogic.gdx.graphics.GL20;
 
 public class MapOverlay {
@@ -33,7 +34,7 @@ public class MapOverlay {
     private final Viewport viewport;
 
     private final BitmapFont titleFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 36);
-    private final BitmapFont bodyFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 12);
+    private final BitmapFont bodyFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 16);
 
     private final Table table = new Table();
     private final Stage stage;
@@ -42,6 +43,7 @@ public class MapOverlay {
     private final Color keycardColor;
     private final Color magnetiserColor;
     private final Color portalColor;
+    private final Color playerColor;
 
     public static  float x;
     public static float y;
@@ -50,9 +52,11 @@ public class MapOverlay {
     private float indicatorY;
 
     private final Circle playerIndicator;
-    private final Circle keycardZone;
+    private final Circle objectiveZone;
 
     private final float OPACITY = 0.4f;
+
+    private int phase = 1;
 
 
     public MapOverlay(Cog game, Viewport viewport) {
@@ -66,27 +70,55 @@ public class MapOverlay {
         keycardColor = new Color(255/255f,255/255f,255/255f,OPACITY);
         magnetiserColor = new Color(52/255f,182/255f,224/255f,OPACITY);
         portalColor = new Color(190/255f,95/255f,204/255f,OPACITY);
+        playerColor = new Color(1f,0f,0f,0.75f);
 
         Label title = new Label("MAP", UiStyles.label(titleFont));
         title.getStyle().fontColor = fontColor;
-        Label body = new Label("Press 'M' to resume", UiStyles.label(bodyFont));
+        Label body = new Label("Press 'M' to\nresume", UiStyles.label(bodyFont));
         body.getStyle().fontColor = fontColor;
 
         table.setFillParent(true);
         table.top().left();
         table.pad(20);
 
-        table.add(title).top().left();
+        table.add(title).top().left().spaceBottom(50);
         table.row();
-        table.add(body).bottom().left();
+    
+        Label playerText = new Label(Player.name, UiStyles.label(bodyFont));
+        playerText.getStyle().fontColor = playerColor;
+        table.add(playerText).top().left().spaceBottom(20);
+        table.row();
+
+        switch (phase) {
+            case 1:
+                Label keycardText = new Label("Locate the\nKeycard", UiStyles.label(bodyFont));
+                keycardText.getStyle().fontColor = keycardColor;
+                table.add(keycardText).top().left();
+                break;
+        
+            case 2:
+                Label magnetiserText = new Label("Locate the\nKeycard Magnetiser", UiStyles.label(bodyFont));
+                magnetiserText.getStyle().fontColor = magnetiserColor;
+                table.add(magnetiserText).top().left();
+                break;
+
+            case 3:
+                Label portalText = new Label("Locate the\nExit Portal", UiStyles.label(bodyFont));
+                portalText.getStyle().fontColor = portalColor;
+                table.add(portalText).top().left();
+                break;
+        }
+        
+        table.row();
+        table.add(body).expand().bottom().left();
 
         stage.addActor(table);
 
 
         playerIndicator = new Circle();
-        keycardZone = new Circle();
+        objectiveZone = new Circle();
         
-        keycardZone.setRadius(20*GameSession.difficulty_multiplier);
+        objectiveZone.setRadius(20*GameSession.difficulty_multiplier);
         playerIndicator.setRadius(10);
     }
 
@@ -137,13 +169,11 @@ public class MapOverlay {
         float portalY = y+ ((1000)* scale);
 
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-        shapeRenderer.setColor(Color.RED);
+        shapeRenderer.setColor(playerColor);
         shapeRenderer.circle(newX,newY,10);
         shapeRenderer.end();
 
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-
-        int phase = 3;
 
         switch (phase) {
             case 1:
@@ -172,6 +202,7 @@ public class MapOverlay {
 
     public void update(){
         playerIndicator.setPosition(x,y);
+        phase = ObjectiveSystem.getPhase();
     }
 
 
