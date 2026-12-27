@@ -306,4 +306,14 @@ public class SettingsMenu{
         skin.dispose();
     }
 
+    public TextButton getSelectEasy(){
+        return selectEasy;
+    }
+    public TextButton getSelectMedium(){
+        return selectMedium;
+    }
+    public TextButton getSelectHard(){
+        return selectHard;
+    }
+
 }
