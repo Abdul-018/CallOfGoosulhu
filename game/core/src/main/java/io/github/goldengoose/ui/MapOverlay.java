@@ -15,9 +15,12 @@ import io.github.goldengoose.world.ObjectiveSystem;
 import com.badlogic.gdx.graphics.Texture;
 import io.github.goldengoose.assets.Assets;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.math.Circle;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g3d.utils.ShapeCache;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public class MapOverlay {
 
@@ -32,7 +35,10 @@ public class MapOverlay {
 
     private final Color fontColor;
 
+    public static  float x;
+    public static float y;
 
+    private final Circle playerIndicator;
 
 
     public MapOverlay(Cog game, Viewport viewport) {
@@ -59,9 +65,14 @@ public class MapOverlay {
 
         stage.addActor(table);
 
+
+        playerIndicator = new Circle();
+        playerIndicator.setRadius(10);
+
     }
 
     public void draw(SpriteBatch batch) {
+        update();
 
         float screenWidth = viewport.getWorldWidth();
         float screenHeight = viewport.getWorldHeight();
@@ -86,8 +97,29 @@ public class MapOverlay {
         batch.end();
 
         stage.draw();
+
+
+        ShapeRenderer shapeRenderer = new ShapeRenderer();
+        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
+
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        
+        shapeRenderer.setColor(Color.RED);
+
+        float newX = (playerIndicator.x * scale)+110;
+        float newY = (playerIndicator.y*scale)-120;
+
+        shapeRenderer.circle(newX,newY,10);
+        System.out.println("X" + playerIndicator.x* scale + "Y" + playerIndicator.y* scale);
+        shapeRenderer.end();
     
     }
+
+    public void update(){
+        playerIndicator.setPosition(x,y);
+    }
+
+
 
     public void dispose() {
         map.dispose();

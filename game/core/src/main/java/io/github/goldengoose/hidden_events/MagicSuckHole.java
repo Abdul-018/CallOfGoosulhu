@@ -60,7 +60,7 @@ public class MagicSuckHole extends HiddenEvent {
     @Override
     protected void onUpdate(float deltaTime) {
         age += deltaTime;
-        System.out.println(session.getPlayer().getPosition().x+",  "+session.getPlayer().getPosition().y);
+        //System.out.println(session.getPlayer().getPosition().x+",  "+session.getPlayer().getPosition().y);
         if (canTrigger()){
             hole.setTexture(textures[(int)(age*3)%6]);
         }else{
