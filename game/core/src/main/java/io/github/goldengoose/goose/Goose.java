@@ -8,15 +8,16 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
-import io.github.goldengoose.player.Player;
+
 import io.github.goldengoose.assets.Assets;
+import io.github.goldengoose.audio.AudioManager;
+import io.github.goldengoose.player.Player;
+import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.Score;
-import io.github.goldengoose.util.Utilities;
-import io.github.goldengoose.audio.AudioManager;
 
 /**
  * Cthulhu goose on the map. Draws its walking and running animations. Where it goes and what it does
@@ -251,6 +252,10 @@ public class Goose extends Entity {
 
     public boolean isChasing(){
         return gooseAI.isChasing();
+    }
+
+    public boolean isDistracted(){
+        return gooseAI.isDistracted();
     }
 
     // true if theres no wall in the way between this goose and the player

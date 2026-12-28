@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+
 import io.github.goldengoose.lighting.GameLighting;
 
 /**
@@ -13,6 +14,7 @@ public abstract class Entity {
     protected final Vector2 position = new Vector2();
     protected Texture texture;
     private final Rectangle hitbox = new Rectangle();
+    public boolean isItem = false;
 
     //----------------
     // Game loop

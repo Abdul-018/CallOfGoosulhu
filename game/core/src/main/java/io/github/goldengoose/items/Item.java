@@ -56,12 +56,17 @@ public abstract class Item extends Entity {
     public Item(String id, String name, Vector2 worldPos, Texture texture, Inventory inventory, AudioManager audio) {
         this.id = id;
         this.name = name;
+        this.isItem = true;
         this.position.set(worldPos);
         this.texture = texture;
         this.inventory = inventory;
         this.audio = audio;
     }
 
+
+    public boolean isCollected() {
+        return collected;
+    }
     /**
      * Defines what happens when the player activates this item from their inventory.
      * @param player the player using the item
@@ -204,11 +209,12 @@ public abstract class Item extends Entity {
                 nearbyFrame = Gdx.graphics.getFrameId();
                 if (InputManager.interact()) tryBuy();
             } else if (nearbyItem == this) {
+                
                 nearbyItem = null;
             }
             return;
         }
-
+        
         itemBox.set(position.x, position.y, size, size);
         player.getHitbox(playerBox);
         if (itemBox.overlaps(playerBox) && inventory != null && inventory.pickup(this)) {

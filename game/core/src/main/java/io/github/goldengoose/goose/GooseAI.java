@@ -585,6 +585,10 @@ public class GooseAI {
         return state == GooseState.SWARMING;
     }
 
+    public boolean isDistracted() {
+        return state == GooseState.DISTRACTED;
+    }
+
     public void clearSeparation() {
         separation.setZero();
     }

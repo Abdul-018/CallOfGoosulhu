@@ -11,6 +11,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
@@ -29,7 +30,6 @@ import io.github.goldengoose.spells.PurificationSpell;
 import io.github.goldengoose.spells.SpellTome;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.world.Achievements.Achievement;
-import com.badlogic.gdx.utils.Array;
 
 /**
  * Stores persistent per playthrough info, like player, timer, spell tome, patience, objectives, audio
@@ -64,7 +64,7 @@ public class GameSession implements Disposable {
     private float pulseTime = 0f;
     private final Vector2 tmp = new Vector2();
 
-    private final Animation<TextureRegion> prompt;
+    private final Animation<TextureRegion> prompt; 
 
     private boolean debug;
 
@@ -94,6 +94,7 @@ public class GameSession implements Disposable {
 
         enter(startArea, startSpawn);
         Lantern.ActiveLanterns.clear();
+
     }
 
     public void update(float delta) {
@@ -238,6 +239,10 @@ public class GameSession implements Disposable {
         }else{
             difficulty_multiplier = 1f;
         }
+    }
+
+    public static Difficulty getDifficulty(){
+        return difficulty;
     }
 
 

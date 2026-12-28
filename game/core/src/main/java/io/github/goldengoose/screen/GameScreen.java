@@ -20,6 +20,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import io.github.goldengoose.GameTimer;
 
 import io.github.goldengoose.Cog;
 import io.github.goldengoose.assets.Assets;
@@ -202,8 +203,7 @@ public class GameScreen implements Screen {
                 }
             }
 
-            if (session.getTimer().isTimeUp() && !gameOver) {
-                gameOver = true;
+            if (checkTimer(session.getTimer())) {
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
                 gameOverTimer = 2f;
                 gameOverWon = false;
@@ -416,6 +416,15 @@ public class GameScreen implements Screen {
         shapes.end();
     }
 
+    public boolean checkTimer(GameTimer timer){
+        if (timer.isTimeUp() && !gameOver){
+            gameOver = true;
+            gameOverWon = false;
+            return true;
+        }
+        return false;
+    }
+
     @Override
     public void resize(int width, int height) {
         worldViewport.update(width, height);
@@ -425,6 +434,10 @@ public class GameScreen implements Screen {
     }
     public static Vector2 getMouseWorldPositionStatic(){
         return new Vector2(mouseWorldPositionStatic.x,mouseWorldPositionStatic.y);
+    }
+
+    public boolean getGameOverWon(){
+        return this.gameOverWon;
     }
 
     @Override

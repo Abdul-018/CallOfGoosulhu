@@ -1,5 +1,9 @@
 package io.github.goldengoose.world;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.maps.MapLayer;
@@ -8,19 +12,16 @@ import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
+
 import io.github.goldengoose.assets.Assets;
+import io.github.goldengoose.audio.AudioManager;
+import io.github.goldengoose.goose.Bread;
 import io.github.goldengoose.goose.Goose;
+import io.github.goldengoose.hidden_events.HiddenEvent;
 import io.github.goldengoose.items.CoffeeMug;
 import io.github.goldengoose.items.ItemSpawner;
 import io.github.goldengoose.lighting.GameLighting;
 import io.github.goldengoose.player.Player;
-import io.github.goldengoose.hidden_events.HiddenEvent;
-import io.github.goldengoose.goose.Bread;
-import io.github.goldengoose.audio.AudioManager;
-
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
 
 /**
  * All the entities in the current map (player, geese, bread, spell circles and pickups). Updates them,
@@ -158,6 +159,9 @@ public class GameWorld {
         }
     }
 
+    public List<Entity> getEntities() {
+        return entities;
+    }
     public List<Entity> getDepthEntities() {
         depthEntities.clear();
         for (Entity entity : entities) {
