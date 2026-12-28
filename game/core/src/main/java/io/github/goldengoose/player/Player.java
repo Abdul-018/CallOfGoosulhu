@@ -2,6 +2,7 @@ package io.github.goldengoose.player;
 
 import java.util.Arrays;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
@@ -18,7 +19,6 @@ import io.github.goldengoose.ui.PatienceRing;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
-import com.badlogic.gdx.Gdx;
 
 /**
  * UR_AVATAR: "The player will control an avatar representing an undergraduate student" <br>
@@ -239,6 +239,9 @@ public class Player extends Entity {
 
         // Legs move slower in mud so the feet don't look like they're sliding (FR_MUD)
         stateTime += deltaTime * (speed / SPEED);
+        System.out.println(position.x);
+        System.out.println(position.y);
+        System.err.println(isHidden());
         updateFootsteps();
     }
     private void updateFootsteps() {
