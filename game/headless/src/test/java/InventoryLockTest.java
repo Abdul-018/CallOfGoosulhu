@@ -60,9 +60,11 @@ public class InventoryLockTest {
         lock.interact(player);
     }
 
-    private void waitSeconds(float seconds) {
-        lock.update(seconds);
-        inventory.update(seconds);
+    private void waitSeconds(int seconds) {
+        for (int i = 0; i < seconds; i++) {
+            lock.update(1f);
+            inventory.update(1f);
+        }
     }
 
     @Test
@@ -113,7 +115,7 @@ public class InventoryLockTest {
         assertEquals(100, Score.get());
         assertNull(inventory.getItemAt(0));
 
-        waitSeconds(10f);
+        waitSeconds(10);
         coffee.interact(player);
         assertEquals(100 - CoffeeMug.PRICE, Score.get());
         assertSame(coffee, inventory.getItemAt(0));
@@ -123,10 +125,10 @@ public class InventoryLockTest {
     void inventoryUnlocksAfterTenSeconds() {
         touchPit();
 
-        waitSeconds(9f);
+        waitSeconds(9);
         assertTrue(inventory.isLocked());
 
-        waitSeconds(1f);
+        waitSeconds(1);
         assertFalse(inventory.isLocked());
         assertTrue(inventory.pickup(mock(Item.class)));
     }
@@ -135,15 +137,13 @@ public class InventoryLockTest {
     void pitCanLockAgainAfterTwentySeconds() {
         touchPit();
         leavePit();
-        waitSeconds(1f);
-        waitSeconds(14f);
+        waitSeconds(15);
 
         touchPit();
         assertFalse(inventory.isLocked());
 
         leavePit();
-        waitSeconds(1f);
-        waitSeconds(4f);
+        waitSeconds(5);
 
         touchPit();
         assertTrue(inventory.isLocked());
