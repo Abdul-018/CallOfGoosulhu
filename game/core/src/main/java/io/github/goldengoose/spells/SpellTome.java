@@ -380,6 +380,10 @@ public class SpellTome {
         return true;
     }
 
+    public int getSpellCount(){
+        return spells.size();
+    }
+
     public boolean addSpell(Spell spell) {
         if (spells.contains(spell)) return false;
         spells.add(spell);
