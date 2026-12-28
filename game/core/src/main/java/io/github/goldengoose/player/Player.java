@@ -212,6 +212,7 @@ public class Player extends Entity {
 
     @Override
     public void update(float deltaTime) {
+
         if (teleportTimer > 0f) teleportTimer = Math.max(0f, teleportTimer - deltaTime);
         if (speedBoostTimer > 0f) {
             speedBoostTimer = Math.max(0f, speedBoostTimer - deltaTime);
@@ -239,9 +240,6 @@ public class Player extends Entity {
 
         // Legs move slower in mud so the feet don't look like they're sliding (FR_MUD)
         stateTime += deltaTime * (speed / SPEED);
-        System.out.println(position.x);
-        System.out.println(position.y);
-        System.err.println(isHidden());
         updateFootsteps();
     }
     private void updateFootsteps() {

@@ -192,6 +192,10 @@ public class BreadDispenser extends HiddenEvent {
         return state == State.RISING;
     }
 
+    public boolean isHidden() {
+        return state == State.HIDDEN;
+    }
+
     public boolean isReady() {
         return state == State.READY;
     }
