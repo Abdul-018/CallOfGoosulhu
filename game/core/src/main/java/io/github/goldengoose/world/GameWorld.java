@@ -68,12 +68,6 @@ public class GameWorld {
 
         ItemSpawner.spawn(map, this, session, assets);
 
-        for (Entity e : this.getEntities()) {
-            System.out.println(e.getClass());
-            if (e.isItem) {
-                
-            }
-        }
         MapObject keyCard = spawns.getObjects().get("keyCard");
         if (keyCard == null) return;
         if (!(keyCard instanceof RectangleMapObject rect)) throw new IllegalStateException("'keyCard' is not a Rectangle");
