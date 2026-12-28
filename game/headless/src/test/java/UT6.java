@@ -33,7 +33,7 @@ import io.github.goldengoose.assets.Assets;
 import io.github.goldengoose.audio.AudioManager;
 import io.github.goldengoose.world.GameSession;
 
-public class UT2 {
+public class UT6 {
 
     private static Application app;
     private static GL20 gl;
