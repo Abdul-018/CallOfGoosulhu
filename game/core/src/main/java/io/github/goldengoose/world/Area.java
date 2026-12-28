@@ -58,6 +58,7 @@ public class Area implements Disposable {
     private final CollisionMap collision;
     private final Rectangle feet = new Rectangle();
     private Rectangle portal;
+    private BreadDispenser breadDispenserAddress = null;
 
     public Area(String name, GameSession session, Assets assets, Viewport viewport) {
         this.name = name;
@@ -206,7 +207,8 @@ public class Area implements Disposable {
         if (!(object instanceof RectangleMapObject rect)) throw new IllegalStateException("'bread_dispenser' is not a Rectangle");
 
         Rectangle r = rect.getRectangle();
-        eventManager.register(new BreadDispenser(world, assets.getAtlas(Assets.BREAD_DISPENSER), prompt, r.x, r.y, r.width, r.height));
+        breadDispenserAddress = new BreadDispenser(world, assets.getAtlas(Assets.BREAD_DISPENSER), prompt, r.x, r.y, r.width, r.height);
+        eventManager.register(breadDispenserAddress);
     }
 
     private void loadMagicHole(float centerX,float centerY,GameSession session){
@@ -227,6 +229,7 @@ public class Area implements Disposable {
     public List<Door> getDoors() { return doors; }
     public CollisionMap getCollision() { return collision; }
     public String getName() { return name; }
+    public BreadDispenser getBreadDispenser() { return breadDispenserAddress; }
     public Rectangle getPortal() { return portal; }
 
     public Rectangle getMapRect(String layerName, String objectName) {
