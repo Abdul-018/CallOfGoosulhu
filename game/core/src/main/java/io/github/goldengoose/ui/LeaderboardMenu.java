@@ -20,6 +20,8 @@ import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.Leaderboard;
 
 
+// New code
+// Book menu for the leaderboard
 public class LeaderboardMenu {
     private static final float SCALE_X = 6f;
     private static final float SCALE_Y = 4.5f;

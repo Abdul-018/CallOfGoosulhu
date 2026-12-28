@@ -11,6 +11,8 @@ public class Achievements {
     private static final String JSON_FILE = "achievements.json";
     private static final Json json = new Json(JsonWriter.OutputType.json);
 
+    //NEW class for achievements
+
     // persistent stats
     public static int geeseDispersed = 0;
     public static int itemsUsed = 0;

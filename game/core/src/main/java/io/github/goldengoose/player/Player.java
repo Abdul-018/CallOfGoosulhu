@@ -19,6 +19,7 @@ import io.github.goldengoose.ui.PatienceRing;
 import io.github.goldengoose.util.InputManager;
 import io.github.goldengoose.world.CollisionMap;
 import io.github.goldengoose.world.Entity;
+import io.github.goldengoose.ui.MapOverlay;
 
 /**
  * UR_AVATAR: "The player will control an avatar representing an undergraduate student" <br>
@@ -297,8 +298,14 @@ public class Player extends Entity {
             scale, scale, pulling * PULL_SPIN);
         if (invisibleLook) drawShimmer(batch, DRAW_WIDTH, DRAW_HEIGHT, scale, pulling * PULL_SPIN);
         batch.setColor(Color.WHITE);
+
+        MapOverlay.x = position.x; // Update the map interface's player indicator
+        MapOverlay.y = position.y;
+
     }
 
+    // New code
+    // Animation for the invisibility spell
     // tints the batch see through + purple while invisible, flashes back to normal near the end as a warning
     private boolean startInvisibleLook(SpriteBatch batch) {
         if (!isInvisible()) return false;

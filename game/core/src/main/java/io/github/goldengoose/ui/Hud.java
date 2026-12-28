@@ -21,6 +21,7 @@ import io.github.goldengoose.world.Score;
 /** Hourglass timer, patience ring and vignette. (UR_GAME_TIMER, UR_PATIENCE) */
 public class Hud implements Disposable {
 
+    // New code
     // red vignette that pulses in from the edges when ur losing patience. mess with these if it looks off,
     // i spent ages tweeking them and still not 100% sure lol
     private static final Color DAMAGE_COLOUR = new Color(0.8f, 0f, 0f, 1f);

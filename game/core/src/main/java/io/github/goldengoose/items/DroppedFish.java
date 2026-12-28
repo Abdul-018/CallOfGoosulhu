@@ -9,9 +9,8 @@ import com.badlogic.gdx.math.Vector2;
 import io.github.goldengoose.goose.Goose;
 import io.github.goldengoose.world.Entity;
 
-/**
- * A dropped fried fish on the ground that lures all geese to chase and watch it for 10 seconds.
- */
+ //New class for the dropped fried fish on the ground that lures all geese to chase and watch it for 10 seconds
+ 
 public class DroppedFish extends Entity {
     private static final float SIZE = 32f;
     private static final float DURATION = 10f;

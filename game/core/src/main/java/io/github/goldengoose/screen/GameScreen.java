@@ -40,6 +40,7 @@ import io.github.goldengoose.world.Achievements;
 import io.github.goldengoose.world.GameSession;
 import io.github.goldengoose.world.ObjectiveSystem;
 import io.github.goldengoose.world.Score;
+import io.github.goldengoose.ui.MapOverlay;
 
 /**
 - UR_WIN: "The player must get to the escape portal by dispersing the obstructing geese, before the timer ends, to win." (See portal)
@@ -86,10 +87,12 @@ public class GameScreen implements Screen {
 
 
     private final Inventory inventory;
+    private final MapOverlay map;
 
     private boolean paused = true;
     private boolean helping = false;
     private boolean tomeOpen = false;
+    private boolean mapOpen = false;
     private boolean debug = false;
     private boolean gameOver = false;
     private float surviveTime = 0f;
@@ -125,6 +128,8 @@ public class GameScreen implements Screen {
         easyDifficultyTexture = game.assets.getTexture(Assets.EASY_DIFFICULTY_ICON);
         mediumDifficultyTexture = game.assets.getTexture(Assets.MEDIUM_DIFFICULTY_ICON);
         hardDifficultyTexture = game.assets.getTexture(Assets.HARD_DIFFICULTY_ICON);
+
+        map = new MapOverlay(game, hudViewport);
     }
 
     @Override
@@ -134,6 +139,9 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float delta) {
+        InputManager.locked = session.getPlayer().isTransformed();
+        if (InputManager.locked) Gdx.input.setInputProcessor(null);
+
         if (!tomeOpen && InputManager.pause()) {
             opacity = 0.75f;
             paused = !paused;
@@ -152,6 +160,7 @@ public class GameScreen implements Screen {
             paused = tomeOpen;
         }
 
+
         if (Gdx.input.isKeyJustPressed(Input.Keys.F3)) {
             debug = !debug;
             session.setDebug(debug);
@@ -168,6 +177,17 @@ public class GameScreen implements Screen {
             helping = false;
             helpOverlay.setVisible(false);
         }
+
+        if (InputManager.map()){
+            mapOpen = !mapOpen;
+            opacity = 0.9f;
+            paused = mapOpen;
+        }
+
+        if (mapOpen && InputManager.escape()){
+            mapOpen = false;
+        }
+
 
         if (!paused) {
             session.update(delta);
@@ -186,6 +206,8 @@ public class GameScreen implements Screen {
             if (checkTimer(session.getTimer())) {
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
                 gameOverTimer = 2f;
+                gameOverWon = false;
+                //NEW to record score after game
                 Achievements.recordScore(Score.get());
             }
             if (session.getPatienceSystem().isTransformed() && !gameOver) {
@@ -193,6 +215,7 @@ public class GameScreen implements Screen {
                 session.getPlayer().transformIntoGoose(game.assets.getTexture(Assets.GOOSE_WALK));
                 gameOverTimer = 2f;
                 gameOverWon = false;
+                //NEW to record score after game
                 Achievements.recordScore(Score.get());
             }
             Player player = session.getPlayer();
@@ -200,6 +223,7 @@ public class GameScreen implements Screen {
             if (portal != null && !gameOver && portal.overlaps(player.getHitbox(playerFeet))) {
                 gameOver = true;
                 gameOverWon = true;
+                //NEW to reecord score after game won
                 Achievements.recordGameWon(Score.get());
                 pullTime = 0f;
                 pullStart.set(player.getPosition());
@@ -309,7 +333,12 @@ public class GameScreen implements Screen {
         hudViewport.apply();
         tentacleFade.draw(game.batch, hudViewport, tentacles);
 
-        AchievementPopup.draw();
+        AchievementPopup.draw(hudViewport);
+
+        if (mapOpen){
+            
+            map.draw(game.batch);
+        }
 
     }
 
@@ -422,6 +451,7 @@ public class GameScreen implements Screen {
         hud.dispose();
         tentacleFade.dispose();
         whitePixel.dispose();
+        map.dispose();
     }
 
     @Override public void pause() {}

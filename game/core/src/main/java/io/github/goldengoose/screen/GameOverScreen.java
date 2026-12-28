@@ -63,6 +63,8 @@ public class GameOverScreen implements Screen {
 
         finalScore = Score.get();
 
+        // New code
+        // Name entry for the global leaderboard
         board = new Label("Global Leaderboard\nLoading...", UiStyles.label(smallFont));
         board.setAlignment(Align.center);
         Leaderboard.fetchTop((entries, online) -> {

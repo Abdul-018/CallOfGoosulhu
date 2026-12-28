@@ -13,6 +13,7 @@ import io.github.goldengoose.util.Utilities;
 import io.github.goldengoose.world.Entity;
 import io.github.goldengoose.world.RenderLayer;
 
+// New code
 /**
  * one end of a portal from the portal spell. grows open, swirls about, then shrinks shut once u place
  * a new one of the same colour. PortalManager does the actual pairing + teleporting

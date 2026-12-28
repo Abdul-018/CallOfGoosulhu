@@ -134,6 +134,7 @@ public class GooseAI {
     }
 
     public void lureTo(Vector2 target, float duration) {
+        //NEW to record when a goose is dispersed
         if (lureTimer <= 0f) {
             Achievements.recordGooseDispersed();
         }
@@ -452,11 +453,13 @@ public class GooseAI {
             bread = newBread;
             eating = false;
             Score.add(5*(GameSession.difficulty_multiplier));
+           //NEW to record when a goose is dispersed
             Achievements.recordGooseDispersed();
         }
     }
 
     public void scareFrom(Vector2 source) {
+        //NEW to record when a goose is dispersed
         if (fleeTimer <= 0f) {
             Achievements.recordGooseDispersed();
         }

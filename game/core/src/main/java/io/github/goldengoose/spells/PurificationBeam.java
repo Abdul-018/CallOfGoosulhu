@@ -9,6 +9,8 @@ import io.github.goldengoose.goose.Goose;
 import io.github.goldengoose.lighting.GameLighting;
 import io.github.goldengoose.world.Entity;
 
+// New code
+// Beam for the purification spell
 public class PurificationBeam extends Entity {
     private static final int FRAME_WIDTH = 48;
     private static final int FRAME_HEIGHT = 96;
