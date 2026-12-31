@@ -6,8 +6,13 @@ import io.github.goldengoose.world.Achievements;
 
 import java.util.ArrayList;
 
-// New code
-// Added an inventory which players can pickup and use different items
+// New code!
+
+/**
+ * The Inventory stores each item the player picks up.
+ * Implemented as an ArrayList, storing instances of the Item class.
+ * Contains methods for adding and using items.
+ */
 
 public class Inventory {
     
