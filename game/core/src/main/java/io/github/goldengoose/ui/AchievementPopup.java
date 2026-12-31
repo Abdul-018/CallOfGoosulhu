@@ -11,8 +11,13 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 
 import io.github.goldengoose.assets.CogFonts;
 
-// New code
-// Creates popups when achievements are achieved
+// New code!
+
+/**
+ * The Achivement Popup is triggered when a new achievement is unlocked.
+ * A window is temporarily displayed showing the achievement and the condition.
+ */
+
 public class AchievementPopup {
     
     private static float XCOORD = 350;

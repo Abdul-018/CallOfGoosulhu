@@ -15,19 +15,19 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
 // New code
-// When 'H' is pressed, a help overlay is displayed
-// Overlay contains details about the different UI elements, alongside the current objective 
-// An arrow overlay is drawn, which shows the direction to the objective
-// The game pauses when the overlay is visible, and resumes when it's closed
+
+/**
+ * The Help Overlay, triggered by 'H' opens a menu showing all the game features.
+ * The Overlay contains details about each UI element, controls and the current objective.
+ * The game pauses when the overlay is visible.
+ */
+
 public class HelpOverlay {
     private final Stage stage;
     private final BitmapFont font = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 20);
     private final BitmapFont subFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 12);
     private final BitmapFont objectiveFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 20);
 
-
-    //private final Table table = new Table();
-    //private final GlyphLayout layout = new GlyphLayout();
     private final float x;
     private final float y;
 
