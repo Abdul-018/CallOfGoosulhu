@@ -1,10 +1,17 @@
 package io.github.goldengoose.hidden_events;
 
 import io.github.goldengoose.world.GameWorld;
-
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.viewport.Viewport;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import io.github.goldengoose.util.Utilities;
+import io.github.goldengoose.assets.CogFonts;
 
 /**
  * UR_HIDDEN_EVENTS: "The map contains 5 hidden events including: hiding spots, tall grass, mud, bread dispenser, boss event" (2 implement in A1 though).
@@ -14,7 +21,7 @@ import java.util.List;
  * currently though).
  */
 public class HiddenEventsHandler implements HiddenEvent.Listener {
-    private static final float MESSAGE_DURATION = 3f;
+    private static final float MESSAGE_DURATION = 5f;
 
     private final GameWorld world;
     private final List<HiddenEvent> events = new ArrayList<>();
@@ -24,6 +31,10 @@ public class HiddenEventsHandler implements HiddenEvent.Listener {
 
     private String message = "";
     private float messageTimer = 0f;
+
+    private final BitmapFont messageFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 32);
+    private final GlyphLayout layout = new GlyphLayout();
+
 
     public HiddenEventsHandler(GameWorld world) {
         this.world = world;
@@ -74,5 +85,24 @@ public class HiddenEventsHandler implements HiddenEvent.Listener {
     // Current feedback text
     public String getMessage() {
         return messageTimer > 0f ? message : "";
+    }
+
+    public void draw(SpriteBatch batch, Viewport viewport){
+
+        if (messageTimer <=0f) return;
+
+        float width = viewport.getWorldWidth();
+        float height = viewport.getWorldHeight();
+
+
+        layout.setText(messageFont, getMessage().toUpperCase());
+        float x = (width- layout.width)/2f;
+        float y = (height - layout.height)/2f;
+
+        messageFont.getColor().set(0.5f, 1f, 0.5f, 1f);
+       
+        messageFont.draw(batch, layout, x,y);
+
+
     }
 }

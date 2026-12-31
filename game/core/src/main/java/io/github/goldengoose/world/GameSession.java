@@ -104,10 +104,12 @@ public class GameSession implements Disposable {
         }
         currentArea.getWorld().update(delta);
         currentArea.update(delta);
+        currentArea.getEventManager().update(delta);
         spellTome.update(delta);
         audio.setListener(player.position.x + player.getWidth() / 2f, player.position.y + player.getHeight() / 2f);
         audio.update(delta);
         timer.update(delta);
+       
         inventory.update(delta);
         float damageMult = 1;
         if (player.isProtectedByLantern()){
