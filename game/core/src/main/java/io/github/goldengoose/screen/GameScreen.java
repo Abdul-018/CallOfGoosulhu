@@ -336,8 +336,7 @@ public class GameScreen implements Screen {
         AchievementPopup.draw(hudViewport);
 
         if (mapOpen){
-            
-            map.draw(game.batch);
+            map.draw(game.batch, session.getArea().getName());
         }
 
     }

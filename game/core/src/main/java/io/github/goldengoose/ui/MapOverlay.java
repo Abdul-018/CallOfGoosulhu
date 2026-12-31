@@ -65,8 +65,6 @@ public class MapOverlay {
     private final Circle objectiveZone;
 
     private int phase = 1;
-    private boolean inRonCooke = false;
-    private boolean inIanWand = true;
 
     private Label title;
     private Label body;
@@ -105,7 +103,7 @@ public class MapOverlay {
         table.pad(20);
     }
 
-    public void draw(SpriteBatch batch) {
+    public void draw(SpriteBatch batch, String currentArea) {
         update();
         table.clear();
         table.add(title).top().left().spaceBottom(50);
@@ -133,9 +131,19 @@ public class MapOverlay {
         float screenHeight = viewport.getWorldHeight();
         float scale = 1;
 
+        ShapeRenderer shapeRenderer = new ShapeRenderer();
+        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined); 
+        
+        Gdx.gl.glEnable(GL20.GL_BLEND);
+        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 
-        if (!inIanWand && !inRonCooke){ // Outside
+        
+
+        if (currentArea.equals("Outside_campus_cthulhu_props")){ // Outside
             scale = Math.min(screenWidth/MAP.getWidth(), screenHeight/MAP.getHeight());
+
+            float newX = x+ ((playerIndicator.x-325)* scale);
+            float newY = y+ ((playerIndicator.y -325) * scale);
 
             float width = MAP.getWidth()*scale;
             float height = MAP.getHeight()*scale;
@@ -143,13 +151,49 @@ public class MapOverlay {
             float x = (screenWidth-width) / 2f;
             float y = (screenHeight-height) /2f;
 
-
             batch.setProjectionMatrix(viewport.getCamera().combined);
             batch.begin();
             batch.draw(MAP, x, y, width, height);
             batch.end();
             stage.draw();
-        }else if (inIanWand && !inRonCooke){ // Ian Wand
+
+            float keycardX = x+ ((1250)* scale); 
+            float keycardY = y+ ((1550)* scale); 
+
+            float magnetiserX = x+ ((1400)* scale);
+            float magnetiserY = y+ ((1100)* scale); 
+
+            float portalX = x+ ((700)* scale);
+            float portalY = y+ ((1000)* scale);
+
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+            shapeRenderer.setColor(PLAYER_COLOR);
+            shapeRenderer.circle(newX,newY,10);
+            shapeRenderer.end();
+
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+
+            switch (phase) {
+                case 1:
+                    indicatorX = keycardX;
+                    indicatorY = keycardY;
+                    shapeRenderer.setColor(KEYCARD_COLOR);
+                    break;
+                case 2:
+                    indicatorX = magnetiserX;
+                    indicatorY = magnetiserY;
+                    shapeRenderer.setColor(MAGNETISER_COLOR);
+                    break;
+                case 3:
+                    indicatorX = portalX;
+                    indicatorY = portalY;
+                    shapeRenderer.setColor(PORTAL_COLOR);
+                    break;
+            }
+                
+            shapeRenderer.circle(indicatorX,indicatorY,GameSession.difficulty_multiplier*150);
+            
+        }else if (currentArea.equals("Ian_Wand_Interior_MAIN")){ // Ian Wand
             scale = 1.06f* Math.min(screenWidth/IAN_WAND.getWidth(), screenHeight/IAN_WAND.getHeight());
 
             float width = IAN_WAND.getWidth()*scale;
@@ -163,7 +207,7 @@ public class MapOverlay {
             batch.draw(IAN_WAND, x, y, width, height);
             batch.end();
             stage.draw();
-        }else if (!inIanWand && inRonCooke){ // Ron Cooke
+        }else if (currentArea.equals("Ron_Cooke_Interior_MAIN")){ // Ron Cooke
             scale = 0.85f* Math.min(screenWidth/RON_COOKE.getWidth(), screenHeight/RON_COOKE.getHeight());
 
             float width = RON_COOKE.getWidth()*scale;
@@ -180,50 +224,6 @@ public class MapOverlay {
             stage.draw();
         }
 
-        ShapeRenderer shapeRenderer = new ShapeRenderer();
-        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined); 
-        
-        Gdx.gl.glEnable(GL20.GL_BLEND);
-        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
-
-        float newX = x+ ((playerIndicator.x-325)* scale);
-        float newY = y+ ((playerIndicator.y -325) * scale);
-
-        float keycardX = x+ ((1250)* scale); 
-        float keycardY = y+ ((1550)* scale); 
-
-        float magnetiserX = x+ ((1400)* scale);
-        float magnetiserY = y+ ((1100)* scale); 
-
-        float portalX = x+ ((700)* scale);
-        float portalY = y+ ((1000)* scale);
-
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-        shapeRenderer.setColor(PLAYER_COLOR);
-        shapeRenderer.circle(newX,newY,10);
-        shapeRenderer.end();
-
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-
-        switch (phase) {
-            case 1:
-                indicatorX = keycardX;
-                indicatorY = keycardY;
-                shapeRenderer.setColor(KEYCARD_COLOR);
-                break;
-            case 2:
-                indicatorX = magnetiserX;
-                indicatorY = magnetiserY;
-                shapeRenderer.setColor(MAGNETISER_COLOR);
-                break;
-            case 3:
-                indicatorX = portalX;
-                indicatorY = portalY;
-                shapeRenderer.setColor(PORTAL_COLOR);
-                break;
-        }
-            
-        shapeRenderer.circle(indicatorX,indicatorY,GameSession.difficulty_multiplier*150);
         shapeRenderer.end();
         Gdx.gl.glDisable(GL20.GL_BLEND);
 
@@ -232,6 +232,8 @@ public class MapOverlay {
     public void update(){
         playerIndicator.setPosition(x,y);
         phase = ObjectiveSystem.getPhase();
+
+
     }
 
     public void dispose() {
