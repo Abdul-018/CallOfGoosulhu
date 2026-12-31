@@ -9,8 +9,6 @@ import io.github.goldengoose.assets.CogFonts;
 import io.github.goldengoose.spells.SpellTome;
 import com.badlogic.gdx.utils.Align;
 import io.github.goldengoose.util.Utilities;
-import io.github.goldengoose.world.ObjectiveSystem;
-
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
@@ -18,7 +16,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 
 /**
  * The Help Overlay, triggered by 'H' opens a menu showing all the game features.
- * The Overlay contains details about each UI element, controls and the current objective.
+ * The Overlay contains details about each UI element and controls.
  * The game pauses when the overlay is visible.
  */
 
@@ -26,12 +24,9 @@ public class HelpOverlay {
     private final Stage stage;
     private final BitmapFont font = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 20);
     private final BitmapFont subFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 12);
-    private final BitmapFont objectiveFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 20);
 
     private final float x;
     private final float y;
-
-    private String objective = ObjectiveSystem.getCurrentObjective();
 
     public HelpOverlay(Cog game, Viewport viewport) {
         stage = new Stage(new ExtendViewport(Utilities.UI_WIDTH, Utilities.UI_HEIGHT), game.batch);
@@ -48,20 +43,15 @@ public class HelpOverlay {
         stage.act(delta);
     }
     public void draw(SpriteBatch batch, Viewport hud, SpellTome tome) {
-        update();
 
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
 
         font.setColor(1,1,1,0.8f);
         subFont.setColor(1,1,1,0.8f);
-        objectiveFont.setColor(1,0,0.25f,1f);
 
         batch.setProjectionMatrix(stage.getCamera().combined);
         batch.begin();
-
-
-        objectiveFont.draw(batch, "OBJECTIVE: " + objective.toUpperCase(), (x*0.025f), (y*0.05f));
 
         // hud is in screen pixels so scale it to the stage
         float s = stage.getViewport().getWorldWidth() / hud.getWorldWidth();
@@ -93,12 +83,6 @@ public class HelpOverlay {
     }
 
     public void resize(int width, int height) { stage.getViewport().update(width, height, true); }
-
-    public void update(){
-        if (ObjectiveSystem.getCurrentObjective() != ""){
-            objective = ObjectiveSystem.getCurrentObjective();
-        }
-    }
 
 
     public void dispose() {

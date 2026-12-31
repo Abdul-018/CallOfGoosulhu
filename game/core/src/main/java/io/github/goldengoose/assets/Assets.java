@@ -90,6 +90,8 @@ public class Assets {
     public static final String INVENTORY_SLOT_SELECTED_3 = "ui/inventory-slot-selected-3.png";
 
     public static final String MAP = "map_2.png";
+    public static final String RON_COOKE_INTERIOR = "ron_cooke_interior.png";
+    public static final String IAN_WAND_INTERIOR = "ian_wand_interior.png";
 
 
     public static final String SHOP_POPUP = "ui/shop_popup.png";
@@ -258,7 +260,11 @@ public class Assets {
         manager.load(INVENTORY_SLOT_1, Texture.class);
         manager.load(INVENTORY_SLOT_2, Texture.class);
         manager.load(INVENTORY_SLOT_3, Texture.class);
+
         manager.load(MAP, Texture.class);
+        manager.load(RON_COOKE_INTERIOR, Texture.class);
+        manager.load(IAN_WAND_INTERIOR, Texture.class);
+
 
         manager.load(INVENTORY_SLOT_SELECTED_1, Texture.class);
         manager.load(INVENTORY_SLOT_SELECTED_2, Texture.class);

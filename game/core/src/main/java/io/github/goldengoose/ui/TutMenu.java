@@ -112,11 +112,12 @@ public class TutMenu {
                 "Change Slot",
                 "Use Item",
                 "Pause",
-                "Open Help Menu"
+                "Open Help Menu",
+                "Open Map"
             };
             
             String[] keybinds = {
-                "W", "A", "S", "D", "TAB", "LMB", "1/2/3", "RMB", "P/ESC", "H"
+                "W", "A", "S", "D", "TAB", "LMB", "1/2/3", "RMB", "P/ESC", "H", "M"
             };
 
             bodyFont.getData().setLineHeight(25);
@@ -180,11 +181,11 @@ public class TutMenu {
             titleFont.draw(batch, layout, leftPageX, pageTop);
             float leftBodyTop = pageTop - layout.height - 6f;
 
-            String mechanics = "Tall Grass:\nPrevents you from being spotted by geese\n\n\nMud Puddles:\nSlows player movement speed\n\n\nEnraged Geese:\nUsing spells on them leads to a swarm of geese!";
+            String mechanics = "Tall Grass:\nPrevents you from being spotted by geese\n\nMud Puddles:\nSlows player movement speed\n\nEnraged Geese:\nUsing spells on them leads to a swarm of geese!";
             layout.setText(bodyFont, mechanics, INK, pageWidth, Align.center, true);
             bodyFont.draw(batch, layout, leftPageX, (leftBodyTop + textBottom + layout.height) / 2f);
 
-            String mechanics2 = "Item Walls:\nAcquire items by approaching an item wall and pressing 'E'\nEach item purchase costs score!\n\n\nInventory Locking:\nWatch where you step! A wrong foot leads to a locked inventory!";
+            String mechanics2 = "Items:\nFind items and spend score to acquire new abilities!\n\nInventory Locking:\nWatch where you step! A wrong foot leads to a locked inventory!\n\nSpell Lock:\nLook out! A wrong step leads to spells locking and cooldowns resetting!";
             layout.setText(bodyFont, mechanics2, INK, pageWidth, Align.center, true);
             bodyFont.draw(batch, layout, rightPageX, (leftBodyTop+25 + textBottom + layout.height) / 2f);
 

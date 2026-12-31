@@ -281,7 +281,7 @@ public class GameScreen implements Screen {
 
         hudViewport.apply();
         drawTeleportFlash();
-        hud.draw(game.batch, hudViewport, hudFont, session.getSpellTome(), session.getKeyState(), session.getInventory(), session.getPlayer());
+        hud.draw(game.batch, hudViewport, hudFont, session.getSpellTome(), session.getKeyState(), session.getInventory(), session.getPlayer(), session.getEventManager());
         shapes.setProjectionMatrix(hudViewport.getCamera().combined);
         shapes.begin(ShapeRenderer.ShapeType.Filled);
         session.getSpellTome().drawShapes(shapes, hudViewport);
@@ -336,8 +336,7 @@ public class GameScreen implements Screen {
         AchievementPopup.draw(hudViewport);
 
         if (mapOpen){
-            
-            map.draw(game.batch);
+            map.draw(game.batch, session.getArea().getName());
         }
 
     }

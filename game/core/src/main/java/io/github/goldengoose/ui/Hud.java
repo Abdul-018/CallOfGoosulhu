@@ -17,6 +17,7 @@ import io.github.goldengoose.world.KeyState;
 import io.github.goldengoose.player.Inventory;
 import io.github.goldengoose.player.Player;
 import io.github.goldengoose.world.Score;
+import io.github.goldengoose.hidden_events.HiddenEventsHandler;
 
 /** Hourglass timer, patience ring and vignette. (UR_GAME_TIMER, UR_PATIENCE) */
 public class Hud implements Disposable {
@@ -96,7 +97,7 @@ public class Hud implements Disposable {
     }
 
     /** Draws the whole HUD on top of the game. (UR_GAME_TIMER, UR_PATIENCE) */
-    public void draw(SpriteBatch batch, Viewport viewport, BitmapFont font, SpellTome tome, KeyState keyState, Inventory inventory, Player player) {
+    public void draw(SpriteBatch batch, Viewport viewport, BitmapFont font, SpellTome tome, KeyState keyState, Inventory inventory, Player player, HiddenEventsHandler hiddenEventsHandler) {
         float width = viewport.getWorldWidth(), height = viewport.getWorldHeight();
         float pixel = Math.max(2, Math.round(height / HUD_SCALE));
         float margin = 3 * pixel;
@@ -121,23 +122,11 @@ public class Hud implements Disposable {
             shopPopup.draw(batch, font, inventoryUi, focused, inventory, pixel, slotsRight + gap,
                 tome.getLeft(viewport) - gap, 23, InventoryUi.HEIGHT * pixel + 50, clock);
         }
-        if (inventory != null && inventory.isLocked()) {
-            font.setColor(1f, 0.3f, 0.3f, 1f);
-            font.draw(batch, "INVENTORY LOCKED " + MathUtils.ceil(inventory.getLockTimeLeft()) + "s", 12f, 23f + InventoryUi.HEIGHT * pixel + 62f);
-            font.setColor(Color.WHITE);
-        }
 
         if (player != null && player.hasSpeedBoost()) {
             drawSpeedBoostTimer(batch, font, pixel, player);
         }
 
-        if (player != null && player.isHidden()) {
-            font.setColor(0.5f, 1f, 0.5f, 1f);
-            // sits above the speed boost bar so the two never overlap
-            float hiddenY = 23f + (InventoryUi.HEIGHT + 14f) * pixel + 62f + font.getLineHeight();
-            font.draw(batch, "HIDDEN IN TALL GRASS", 0, hiddenY, width, Align.center, false);
-            font.setColor(Color.WHITE);
-        }
 
         int seconds = MathUtils.ceil(secondsLeft);
 
@@ -173,6 +162,8 @@ public class Hud implements Disposable {
         float cardX = tome.getRight(viewport) - KeyCard.WIDTH * cardPixel;
         float cardY = tome.getTop(viewport) + 2 * cardPixel;   // 2 tome pixels of padding
         keyCard.draw(batch, keyState, cardX, cardY, cardPixel);
+
+        hiddenEventsHandler.draw(batch, viewport);
 
         batch.end();
     }
