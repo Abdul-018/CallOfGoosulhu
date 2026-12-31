@@ -72,6 +72,18 @@ public class MapOverlay {
         portalColor = new Color(190/255f,95/255f,204/255f,OPACITY);
         playerColor = new Color(1f,0f,0f,0.75f);
 
+
+        playerIndicator = new Circle();
+        objectiveZone = new Circle();
+        
+        objectiveZone.setRadius(20*GameSession.difficulty_multiplier);
+        playerIndicator.setRadius(10);
+    }
+
+    public void draw(SpriteBatch batch) {
+        update();
+        table.clear();
+
         Label title = new Label("MAP", UiStyles.label(titleFont));
         title.getStyle().fontColor = fontColor;
         Label body = new Label("Press 'M' to\nresume", UiStyles.label(bodyFont));
@@ -97,7 +109,7 @@ public class MapOverlay {
                 break;
         
             case 2:
-                Label magnetiserText = new Label("Locate the\nKeycard Magnetiser", UiStyles.label(bodyFont));
+                Label magnetiserText = new Label("Locate the\nKeycard\nMagnetiser", UiStyles.label(bodyFont));
                 magnetiserText.getStyle().fontColor = magnetiserColor;
                 table.add(magnetiserText).top().left();
                 break;
@@ -115,15 +127,6 @@ public class MapOverlay {
         stage.addActor(table);
 
 
-        playerIndicator = new Circle();
-        objectiveZone = new Circle();
-        
-        objectiveZone.setRadius(20*GameSession.difficulty_multiplier);
-        playerIndicator.setRadius(10);
-    }
-
-    public void draw(SpriteBatch batch) {
-        update();
 
         float screenWidth = viewport.getWorldWidth();
         float screenHeight = viewport.getWorldHeight();
@@ -203,6 +206,7 @@ public class MapOverlay {
     public void update(){
         playerIndicator.setPosition(x,y);
         phase = ObjectiveSystem.getPhase();
+        System.out.println(phase);
     }
 
 
