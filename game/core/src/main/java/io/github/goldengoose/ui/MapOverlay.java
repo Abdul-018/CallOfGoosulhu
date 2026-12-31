@@ -36,6 +36,9 @@ import com.badlogic.gdx.graphics.GL20;
 public class MapOverlay {
 
     private final Texture MAP = new Texture(Assets.MAP);
+    private final Texture IAN_WAND = new Texture(Assets.IAN_WAND_INTERIOR);
+    private final Texture RON_COOKE = new Texture(Assets.RON_COOKE_INTERIOR);
+
     private final Viewport viewport;
 
     private final BitmapFont titleFont = Utilities.createUiFont(CogFonts.UNCIALANTIQUA, 36);
@@ -62,6 +65,8 @@ public class MapOverlay {
     private final Circle objectiveZone;
 
     private int phase = 1;
+    private boolean inRonCooke = false;
+    private boolean inIanWand = true;
 
     private Label title;
     private Label body;
@@ -126,21 +131,54 @@ public class MapOverlay {
 
         float screenWidth = viewport.getWorldWidth();
         float screenHeight = viewport.getWorldHeight();
-
-        float scale = Math.min(screenWidth/MAP.getWidth(), screenHeight/MAP.getHeight());
-
-        float width = MAP.getWidth()*scale;
-        float height = MAP.getHeight()*scale;
-
-        float x = (screenWidth-width) / 2f;
-        float y = (screenHeight-height) /2f;
+        float scale = 1;
 
 
-        batch.setProjectionMatrix(viewport.getCamera().combined);
-        batch.begin();
-        batch.draw(MAP, x, y, width, height);
-        batch.end();
-        stage.draw();
+        if (!inIanWand && !inRonCooke){ // Outside
+            scale = Math.min(screenWidth/MAP.getWidth(), screenHeight/MAP.getHeight());
+
+            float width = MAP.getWidth()*scale;
+            float height = MAP.getHeight()*scale;
+
+            float x = (screenWidth-width) / 2f;
+            float y = (screenHeight-height) /2f;
+
+
+            batch.setProjectionMatrix(viewport.getCamera().combined);
+            batch.begin();
+            batch.draw(MAP, x, y, width, height);
+            batch.end();
+            stage.draw();
+        }else if (inIanWand && !inRonCooke){ // Ian Wand
+            scale = 1.06f* Math.min(screenWidth/IAN_WAND.getWidth(), screenHeight/IAN_WAND.getHeight());
+
+            float width = IAN_WAND.getWidth()*scale;
+            float height = IAN_WAND.getHeight()*scale;
+
+            float x = (screenWidth-width) / 2f;
+            float y = (screenHeight-height) /2f;
+
+            batch.setProjectionMatrix(viewport.getCamera().combined);
+            batch.begin();
+            batch.draw(IAN_WAND, x, y, width, height);
+            batch.end();
+            stage.draw();
+        }else if (!inIanWand && inRonCooke){ // Ron Cooke
+            scale = 0.85f* Math.min(screenWidth/RON_COOKE.getWidth(), screenHeight/RON_COOKE.getHeight());
+
+            float width = RON_COOKE.getWidth()*scale;
+            float height = RON_COOKE.getHeight()*scale;
+
+            float x = 1.9f* (screenWidth-width) / 2f;
+            float y = (screenHeight-height) /2f;
+
+
+            batch.setProjectionMatrix(viewport.getCamera().combined);
+            batch.begin();
+            batch.draw(RON_COOKE, x, y, width, height);
+            batch.end();
+            stage.draw();
+        }
 
         ShapeRenderer shapeRenderer = new ShapeRenderer();
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined); 
@@ -194,10 +232,11 @@ public class MapOverlay {
     public void update(){
         playerIndicator.setPosition(x,y);
         phase = ObjectiveSystem.getPhase();
-        System.out.println(phase);
     }
 
     public void dispose() {
         MAP.dispose();
+        RON_COOKE.dispose();
+        IAN_WAND.dispose();
     }
 }
