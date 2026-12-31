@@ -125,7 +125,7 @@ public class PauseMenu {
                 Label.LabelStyle style = new Label.LabelStyle();
                 style.font = duckFont;
                 
-                Label duckMessage = new Label("'Why are you gay?'", style);
+                Label duckMessage = new Label("Long boi says 'quack!'", style);
                 stage.addActor(duckMessage);
                 duckMessage.setPosition(650,460);
                 duckMessage.addAction(Actions.sequence(Actions.delay(2f), Actions.removeActor()));

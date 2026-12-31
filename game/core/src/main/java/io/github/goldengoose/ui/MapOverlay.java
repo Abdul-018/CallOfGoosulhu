@@ -31,6 +31,7 @@ import com.badlogic.gdx.graphics.GL20;
  * The current objective is marked by an area radius, showing the rough position of where the player needs to go.
  * The radius of the objective area indicator increases with difficulty.
  * The controls and key are displayed on the side of the map.
+ * When you enter a building, the relevant map is displayed.
  */
 
 public class MapOverlay {
@@ -72,6 +73,8 @@ public class MapOverlay {
     private Label keycardText;
     private Label magnetiserText;
     private Label portalText;
+
+    private final ShapeRenderer shapeRenderer = new ShapeRenderer();
 
     public MapOverlay(Cog game, Viewport viewport) {
         this.viewport = viewport;
@@ -131,25 +134,19 @@ public class MapOverlay {
         float screenHeight = viewport.getWorldHeight();
         float scale = 1;
 
-        ShapeRenderer shapeRenderer = new ShapeRenderer();
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined); 
         
-        Gdx.gl.glEnable(GL20.GL_BLEND);
-        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
-
-        
-
         if (currentArea.equals("Outside_campus_cthulhu_props")){ // Outside
             scale = Math.min(screenWidth/MAP.getWidth(), screenHeight/MAP.getHeight());
 
+            float width = MAP.getWidth()*scale;
+            float height = MAP.getHeight()*scale;
+        
+            float x = (screenWidth-width) / 2f;
+            float y = (screenHeight-height) /2f;
             float newX = x+ ((playerIndicator.x-325)* scale);
             float newY = y+ ((playerIndicator.y -325) * scale);
 
-            float width = MAP.getWidth()*scale;
-            float height = MAP.getHeight()*scale;
-
-            float x = (screenWidth-width) / 2f;
-            float y = (screenHeight-height) /2f;
 
             batch.setProjectionMatrix(viewport.getCamera().combined);
             batch.begin();
@@ -170,6 +167,10 @@ public class MapOverlay {
             shapeRenderer.setColor(PLAYER_COLOR);
             shapeRenderer.circle(newX,newY,10);
             shapeRenderer.end();
+
+
+            Gdx.gl.glEnable(GL20.GL_BLEND);
+            Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 
             shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
 
@@ -192,7 +193,9 @@ public class MapOverlay {
             }
                 
             shapeRenderer.circle(indicatorX,indicatorY,GameSession.difficulty_multiplier*150);
-            
+            shapeRenderer.end();
+            Gdx.gl.glDisable(GL20.GL_BLEND);
+
         }else if (currentArea.equals("Ian_Wand_Interior_MAIN")){ // Ian Wand
             scale = 1.06f* Math.min(screenWidth/IAN_WAND.getWidth(), screenHeight/IAN_WAND.getHeight());
 
@@ -202,11 +205,41 @@ public class MapOverlay {
             float x = (screenWidth-width) / 2f;
             float y = (screenHeight-height) /2f;
 
+            float newX = x+ ((playerIndicator.x+10)* scale);
+            float newY = y+ ((playerIndicator.y+10) * scale);
+
             batch.setProjectionMatrix(viewport.getCamera().combined);
             batch.begin();
             batch.draw(IAN_WAND, x, y, width, height);
             batch.end();
             stage.draw();
+
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+            shapeRenderer.setColor(PLAYER_COLOR);
+            shapeRenderer.circle(newX,newY,10);
+            shapeRenderer.end();
+
+            Gdx.gl.glEnable(GL20.GL_BLEND);
+            Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+            shapeRenderer.setColor(PLAYER_COLOR);
+            shapeRenderer.circle(newX,newY,10);
+            shapeRenderer.end();
+
+        
+            if (phase == 3 && GameSession.getDifficulty() == GameSession.Difficulty.EASY){
+                shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+
+                float portalX = x+ ((900)* scale);
+                float portalY = y+ ((900)* scale); 
+
+                shapeRenderer.setColor(PORTAL_COLOR);
+                shapeRenderer.circle(portalX,portalY,100);
+                shapeRenderer.end();
+            }
+
+
         }else if (currentArea.equals("Ron_Cooke_Interior_MAIN")){ // Ron Cooke
             scale = 0.85f* Math.min(screenWidth/RON_COOKE.getWidth(), screenHeight/RON_COOKE.getHeight());
 
@@ -215,13 +248,34 @@ public class MapOverlay {
 
             float x = 1.9f* (screenWidth-width) / 2f;
             float y = (screenHeight-height) /2f;
-
+            float newX = x+ ((playerIndicator.x+20)* scale);
+            float newY = y+ ((playerIndicator.y+10) * scale);
 
             batch.setProjectionMatrix(viewport.getCamera().combined);
             batch.begin();
             batch.draw(RON_COOKE, x, y, width, height);
             batch.end();
-            stage.draw();
+            stage.draw(); 
+
+            Gdx.gl.glEnable(GL20.GL_BLEND);
+            Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+            shapeRenderer.setColor(PLAYER_COLOR);
+            shapeRenderer.circle(newX,newY,10);
+            shapeRenderer.end();
+
+            if (phase == 2 && GameSession.getDifficulty() == GameSession.Difficulty.EASY){
+                shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+
+                float magnetiserX = x+ ((200)* scale);
+                float magnetiserY = y+ ((800)* scale);
+
+                shapeRenderer.setColor(MAGNETISER_COLOR);
+                shapeRenderer.circle(magnetiserX,magnetiserY,100);
+                shapeRenderer.end();
+            }
+            
         }
 
         shapeRenderer.end();
@@ -240,5 +294,6 @@ public class MapOverlay {
         MAP.dispose();
         RON_COOKE.dispose();
         IAN_WAND.dispose();
+        shapeRenderer.dispose();
     }
 }
